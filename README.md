@@ -1,8 +1,12 @@
 # Oyeah Relay
 
-**Give ChatGPT and Claude the same brief. Let each form an opinion before comparing notes.**
+**I got ChatGPT and Claude to give each other a second opinion. Automatically.**
 
-An experimental, file-based workflow for design reviews and other decisions. Start in either assistant. The other reads a neutral brief in Google Drive, writes a review, and the original assistant compares both positions. You keep the final call.
+I run [Oyeah](https://oyeah.it/#relay), a creative studio in Milan. I got tired of copying answers back and forth between ChatGPT and Claude. I also wanted to know what each would recommend before seeing the other's answer.
+
+So I built Relay. Start a design review in either assistant. It saves its own assessment separately from a neutral brief in Google Drive. On its next scheduled check, the other assistant reads just the brief and writes an independent review. The first assistant then compares both opinions on its next check and tells you where they disagree. You make the final call.
+
+**No API keys. No server to run. Open source.**
 
 [See the example](https://oyeah.it/#relay) · [Guida in italiano](GUIDA.md) · [Protocol](PROTOCOL.md) · [Privacy and reporting](SECURITY.md)
 
