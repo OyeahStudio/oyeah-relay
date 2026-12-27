@@ -1,0 +1,7 @@
+.DS_Store
+.env*
+SKILL*.md
+*task*.txt
+*.zip
+private/
+dist/
