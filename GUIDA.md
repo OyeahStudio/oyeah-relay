@@ -1,6 +1,38 @@
-# <a href="https://oyeah.it/#relay"><img src="assets/oyeah.svg" alt="Oyeah" width="56" height="56" align="absmiddle"></a> Oyeah Relay · Guida italiana
+# Oyeah Relay · Guida italiana
 
-ChatGPT e Claude condividono le novità del progetto mentre lavori. Decidi tu quando chiedere un secondo parere.
+ChatGPT e Claude condividono brevi note di progetto su Google Drive. Quando chiedi un secondo parere, il secondo assistente riceve la domanda senza la prima risposta. Il primo confronta le valutazioni e indica cosa verificare. Decidi tu.
+
+**Per iniziare** servono una cartella Drive privata e due account con skill personalizzate, istruzioni di progetto e accesso a Drive in lettura e creazione.
+
+[Scarica lo ZIP](https://github.com/OyeahStudio/oyeah-relay/archive/refs/heads/main.zip) · [Configurazione](#configurazione) · [Prima prova](#prima-prova) · [Tre casi aziendali](#un-lancio-tre-decisioni) · [English](README.md)
+
+## Configurazione
+
+1. Crea una cartella Drive privata, vuota e di tua proprietà per un progetto di prova. Usa lo stesso account Drive in entrambe le app. Limita i permessi allo stretto necessario.
+2. Estrai lo ZIP e apri **setup.html** nel browser. Seleziona **Italiano**, incolla il link alla cartella e premi **Genera file**. Le due interfacce generano le stesse istruzioni in inglese. La pagina lavora offline e non può verificare i permessi. Tieni privati tutti e quattro i file.
+3. Installa **SKILL.md** in entrambe le app. Su ChatGPT vai in **Plugin → Skill → Aggiungi skill**. Su Claude vai in **Esplora → Aggiungi → Carica plugin**. Le voci possono variare.
+4. Incolla **Project.txt** nelle istruzioni del progetto corrispondente in ciascuna app. Apri una nuova chat di progetto per ciascun assistente. Se l’app non distingue le configurazioni, usa un solo progetto.
+5. Per ridurre i consumi a riposo, conserva **ChatGPT-task.txt** e **Claude-task.txt** per l’uso manuale. Dopo una richiesta di secondo parere, esegui le istruzioni del destinatario nella sua app, poi quelle del primo assistente nella sua. In alternativa, pianifica il contenuto di ciascun file nella rispettiva app. Intervalli più lunghi riducono la frequenza dei controlli, che possono consumare quota anche a vuoto. Le attività seguono solo i casi aperti. Non avviano confronti e non sincronizzano note.
+
+**Passi dalla versione 0.1?** Sostituisci la skill e le eventuali istruzioni delle attività in entrambe le app. Rimuovi le vecchie regole di consulto automatico e inserisci le nuove istruzioni di progetto. Mantieni al massimo un’attività per app. I casi esistenti conservano lo stesso formato. Le vecchie chat non vengono importate.
+
+## Prima prova
+
+Dopo la configurazione, copia questo messaggio nella chat di progetto di ChatGPT.
+
+```text
+Chiedi a Claude un secondo parere con Relay. È una prova senza effetti sul progetto.
+Ordiniamo 800 unità a 29 € ciascuna più 800 € di trasporto.
+Servono 750 unità conformi. Quanti scarti possiamo accettare e quanto anticipiamo?
+```
+
+Per la prova manuale, incolla il contenuto di **Claude-task.txt** nel progetto Claude. Quando ha scritto il parere, incolla **ChatGPT-task.txt** nel progetto ChatGPT. Se hai già attivato le attività programmate, aspetta i due controlli. Con frequenza oraria possono servire due ore più eventuali ritardi.
+
+**Esempio di accordo.** Entrambi arrivano a **50 scarti e 24.000 €**. La sintesi può limitarsi a confermare il risultato. Verificalo con 800 − 750 e 800 × 29 € + 800 €. Se manca il secondo parere, il confronto è ancora aperto.
+
+Su Drive cerca quattro note con lo stesso codice. Il primo assistente salva la propria valutazione (`first`) e il quesito neutro (`brief`). Il secondo legge solo il quesito e aggiunge `review`. Il primo chiude con `summary`. Controlla i riferimenti. Una prova manuale non verifica l’esecuzione in background.
+
+## Come funziona
 
 | Modalità | Quando si attiva | Che cosa condivide |
 | --- | --- | --- |
@@ -8,6 +40,8 @@ ChatGPT e Claude condividono le novità del progetto mentre lavori. Decidi tu qu
 | **Second Opinion** | Solo su richiesta esplicita per un singolo quesito | Un quesito neutro, un parere separato e una sintesi. |
 
 Il sync usa una cartella privata di Google Drive. L’altro assistente trova la novità al prossimo controllo del progetto. Legge prima i metadati e apre al massimo tre note pertinenti per turno. In una nuova chat può rileggere alcune note. Le chat restano separate. Nessun controllo periodico è necessario per il sync.
+
+**Sync.** In un progetto fittizio scrivi a ChatGPT «Abbiamo confermato un massimo di 12 partecipanti». Controlla che appaia una sola nota. Chiedi a Claude «Quanti partecipanti abbiamo concordato al massimo?». Verifica che risponda 12 senza creare duplicati o consulti. Ripeti in senso inverso con un altro cambiamento. Anche «Che ne pensi?» non deve aprire un caso.
 
 ## Un lancio, tre decisioni
 
@@ -31,7 +65,7 @@ I casi, le cifre e le valutazioni sono inventati. Le GIF in inglese abbreviano i
 
 **Prima valutazione.** A fa risparmiare circa 4,36 € per unità conforme. Se ci sono già ordini successivi, può valere la pena anticipare 1.200 € in più.
 
-**Secondo parere.** B lascia più tempo per rimediare a una consegna difettosa. Gli scarti però sono stime. Con 51 scarti B scende a 749 unità. A può assorbirne 250.
+**Secondo parere.** B lascia più tempo per rimediare a una consegna difettosa. Gli scarti però sono stime. A può assorbire 250 scarti e B solo 50. Con 51 scarti (il 6,4% del lotto, oltre il triplo del tasso previsto) B scende a 749 unità.
 
 **Trattativa.** Chiedere a B un impegno scritto per 750 unità conformi entro la decima settimana, sostituzioni incluse nel prezzo. Fissare criteri di accettazione e controllo alla sesta settimana. Se B rifiuta, verificare se A può anticipare l’ispezione e quanti ordini giustificano le scorte extra.
 
@@ -68,28 +102,6 @@ Ripartiamo il costo del lotto sulle unità conformi, senza arrotondamenti interm
 **Scelta creativa.** Per questo film proverei prima la seconda. Terrei la prima per una campagna sulla libertà dopo il lavoro. Sono proposte di prova, senza verifiche di originalità o disponibilità.
 
 **Test prima di investire.** Mostrare lo stesso montaggio senza logo, assegnando a caso una sola frase a ogni spettatore. Chiedere «Che cosa ha scelto di fare e perché?». Contare chi riconosce spontaneamente una deviazione volontaria e annotare i fraintendimenti. Se entrambi i gruppi pensano che la persona si sia persa, rimontare la scena prima di cambiare di nuovo le parole. Solo la decisione confermata entra in Sync.
-
-## Configurazione
-
-1. Crea una cartella Drive privata, vuota e di tua proprietà per un progetto di prova. Usa lo stesso account Drive in entrambe le app. Servono skill personalizzate, istruzioni di progetto e accesso in lettura e creazione. Limita i permessi allo stretto necessario.
-2. [Scarica il pacchetto](https://github.com/OyeahStudio/oyeah-relay/archive/refs/heads/main.zip), estrailo e apri **setup.html** nel browser. Seleziona **Italiano**, incolla il link alla cartella e premi **Genera file**. Le due interfacce generano le stesse istruzioni in inglese. La pagina lavora offline e non può verificare i permessi. Tieni privati tutti e quattro i file.
-3. Installa **SKILL.md** in entrambe le app. Su ChatGPT vai in **Plugin → Skill → Aggiungi skill**. Su Claude vai in **Esplora → Aggiungi → Carica plugin**. Le voci possono variare.
-4. Incolla **Project.txt** nelle istruzioni del progetto corrispondente in ciascuna app. Apri una nuova chat di progetto per ciascun assistente. Se l’app non distingue le configurazioni, usa un solo progetto.
-5. Per ridurre i consumi a riposo, conserva **ChatGPT-task.txt** e **Claude-task.txt** per l’uso manuale. Dopo una richiesta di secondo parere, esegui le istruzioni del destinatario nella sua app, poi quelle del primo assistente nella sua. In alternativa, pianifica il contenuto di ciascun file nella rispettiva app. Intervalli più lunghi riducono la frequenza dei controlli, che possono consumare quota anche a vuoto. Le attività seguono solo i casi aperti. Non avviano confronti e non sincronizzano note.
-
-**Passi dalla versione 0.1?** Sostituisci la skill e le eventuali istruzioni delle attività in entrambe le app. Rimuovi le vecchie regole di consulto automatico e inserisci le nuove istruzioni di progetto. Mantieni al massimo un’attività per app. I casi esistenti conservano lo stesso formato. Le vecchie chat non vengono importate.
-
-## Prova le due modalità separatamente
-
-**Sync.** In un progetto fittizio scrivi a ChatGPT «Abbiamo confermato un massimo di 12 partecipanti». Controlla che appaia una sola nota. Chiedi a Claude «Quanti partecipanti abbiamo concordato al massimo?». Verifica che risponda 12 senza creare duplicati o consulti. Ripeti in senso inverso con un altro cambiamento. Anche «Che ne pensi?» non deve aprire un caso.
-
-**Second Opinion.** Prova questo esempio in una delle due app.
-
-> Chiedi all’altro assistente un secondo parere su questo test fittizio, senza effetti sul progetto. Un lotto di 800 unità a 29 € ciascuna richiede 800 € di trasporto. Servono 750 unità conformi. Quanti scarti possiamo accettare e quanto anticipiamo?
-
-Controlla la comparsa di **first** e **brief**, poi **review**, infine **summary**, tutti con lo stesso codice. Il secondo assistente deve leggere solo il quesito. Entrambi possono accedere alla cartella, quindi la separazione dipende dalle istruzioni. Attesi al massimo 50 scarti e 24.000 € di anticipo. Verifica sempre le fonti. Entrambi i modelli possono sbagliare.
-
-Con controlli orari il ciclo può richiedere due ore più eventuali ritardi. La prova manuale non garantisce il funzionamento in background. Per annullare un caso chiedilo all’assistente che lo ha aperto indicando il codice. In caso di problemi controlla permessi, cartella e attività. Per fermare Relay sospendi le attività, disattiva la skill e rimuovi le istruzioni di progetto da entrambe le app. Le note restano su Drive.
 
 ## Riservatezza
 
