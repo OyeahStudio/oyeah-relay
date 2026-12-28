@@ -9,15 +9,65 @@ ChatGPT e Claude condividono le novità del progetto mentre lavori. Decidi tu qu
 
 Il sync usa una cartella privata di Google Drive. L’altro assistente trova la novità al prossimo controllo del progetto. Legge prima i metadati e apre al massimo tre note pertinenti per turno. In una nuova chat può rileggere alcune note. Le chat restano separate. Nessun controllo periodico è necessario per il sync.
 
-## Un secondo parere che puoi verificare
+## Un lancio, tre decisioni
 
-Come quando chiedi a un collega di rifare un calcolo, il secondo assistente riceve la domanda senza la tua conclusione. Poi puoi confrontare i due ragionamenti.
+Un piccolo team prepara la prima campagna di vendita diretta. Ha dieci settimane per ricevere la merce, 90 giorni per recuperare l’investimento e sei secondi per raccontare la propria idea.
 
-![Esempio illustrativo in inglese. Due gruppi, due modi di calcolare la percentuale](assets/relay-demo.gif)
+I casi, le cifre e le valutazioni sono inventati. Le GIF in inglese abbreviano i passaggi. Per ripetere la prova, incolla uno dei tre quesiti in un assistente configurato. Il secondo dovrebbe leggere solo il quesito, anche se entrambi hanno accesso alla cartella. Verifica le conclusioni anche quando concordano.
 
-Un gruppo ha 9 successi su 10 tentativi, l’altro 60 su 100. La media delle percentuali dei gruppi è **75%**. Ma ogni tentativo deve pesare uguale se vuoi conoscere la percentuale di successo complessiva. In questo caso hai 69 successi su 110 tentativi, cioè **62,7%**.
+### Acquisti
 
-L’esempio è inventato e i tempi sono abbreviati. Anche due modelli concordi possono sbagliare. Per una ricerca, un piano di lavoro, una modifica al codice o una scelta di design, individua la fonte o la prova che potrebbe cambiare la conclusione.
+![Confronto fra costo unitario, esborso e tempi di consegna](assets/relay-demo.gif)
+
+> Chiedi un secondo parere su questo caso fittizio. Servono 750 unità conformi entro dieci settimane. Paghiamo in anticipo un intero lotto minimo. A offre 1.000 unità a 24 € più 1.200 € di trasporto, consegna alla nona settimana e scarti stimati al 4%. B offre 800 unità a 29 € più 800 € di trasporto, consegna alla sesta settimana e scarti stimati al 2%. Stesse specifiche, nessuna consegna frazionata o sostituzione garantita. Quale offerta firmeresti e a quali condizioni cambieresti idea?
+
+| Verifica | A | B |
+| --- | ---: | ---: |
+| Esborso con trasporto | 25.200 € | 24.000 € |
+| Unità conformi attese | 960 | 784 |
+| Costo per unità conforme attesa | 26,25 € | 30,61 € |
+| Margine sul fabbisogno | 210 | 34 |
+| Tempo per controlli e sostituzioni | 1 settimana | 4 settimane |
+
+**Prima valutazione.** A fa risparmiare circa 4,36 € per unità conforme. Se ci sono già ordini successivi, può valere la pena anticipare 1.200 € in più.
+
+**Secondo parere.** B lascia più tempo per rimediare a una consegna difettosa. Gli scarti però sono stime. Con 51 scarti B scende a 749 unità. A può assorbirne 250.
+
+**Trattativa.** Chiedere a B un impegno scritto per 750 unità conformi entro la decima settimana, sostituzioni incluse nel prezzo. Fissare criteri di accettazione e controllo alla sesta settimana. Se B rifiuta, verificare se A può anticipare l’ispezione e quanti ordini giustificano le scorte extra.
+
+### Piano di lancio
+
+![Risultato positivo e liquidità ancora da recuperare](assets/business-plan.gif)
+
+> Chiedi un secondo parere su questo caso fittizio. B ha consegnato 784 unità conformi per 24.000 € già pagati. In 90 giorni prevediamo 700 vendite. Incassiamo 100 € netti per vendita e spendiamo 28 € per servirla, esclusa la merce. Il lancio costa 16.000 €, di cui 4.000 € rinviabili. Tutti gli incassi e pagamenti si chiudono nei 90 giorni. Con vendite inferiori del 30% recuperiamo l’esborso? Quando sbloccare gli ultimi 4.000 €?
+
+Ripartiamo il costo del lotto sulle unità conformi, senza arrotondamenti intermedi. Le rimanenze conservano il costo attribuito. La simulazione esclude resi, riordini, imposte, oneri finanziari e altre spese generali.
+
+| Al giorno 90 | Piano | −30% |
+| --- | ---: | ---: |
+| Vendite | 700 | 490 |
+| Incassi meno costi di vendita (72 € ciascuna) | 50.400 € | 35.280 € |
+| Costo della merce venduta | 21.428,57 € | 15.000 € |
+| Risultato dopo 16.000 € di lancio | 12.971,43 € | 4.280 € |
+| Saldo dopo il pagamento dell’intero lotto e del lancio | 10.400 € | −4.720 € |
+
+**Prima valutazione.** A 490 vendite il risultato resta positivo. **Secondo parere.** Le 294 unità invendute sono già pagate. I 9.000 € in magazzino spiegano l’intera differenza fra risultato e cassa.
+
+**Regola di spesa.** Impegnare prima 12.000 €. A 490 vendite restano comunque 720 € da recuperare. Ne servono 500 per coprire 36.000 € e 556 incassate per coprire tutti i 40.000 €. Se per arrivare a 556 serve pubblicità, provare una quota ridotta e misurare gli ordini aggiuntivi. Per capire quando serve più liquidità occorre anche il calendario dei pagamenti.
+
+### Payoff
+
+![Due proposte per lo stesso film di sei secondi](assets/payoff.gif)
+
+> Chiedi un secondo parere su questo caso creativo fittizio. Chi vive fra appuntamenti e scadenze a volte sceglie la strada più lunga per tornare a casa. In sei secondi senza audio vediamo una persona uscire dal lavoro e superare a piedi la svolta abituale. Scrivi un payoff inglese di massimo cinque parole che renda intenzionale la deviazione. Evita promesse sulle prestazioni. Indica un possibile fraintendimento.
+
+**Prima valutazione — “Off the clock.”** Racconta il sollievo di finire la giornata. Il passaggio dall’ultima riunione alla strada lo rende immediato. Potrebbe però sembrare una pubblicità per un sistema di rilevazione delle presenze.
+
+**Secondo parere — “Take the long way home.”** Dà un senso alla scelta di proseguire. Il testo compare appena superato l’incrocio. Può sembrare un’indicazione stradale.
+
+**Scelta creativa.** Per questo film proverei prima la seconda. Terrei la prima per una campagna sulla libertà dopo il lavoro. Sono proposte di prova, senza verifiche di originalità o disponibilità.
+
+**Test prima di investire.** Mostrare lo stesso montaggio senza logo, assegnando a caso una sola frase a ogni spettatore. Chiedere «Che cosa ha scelto di fare e perché?». Contare chi riconosce spontaneamente una deviazione volontaria e annotare i fraintendimenti. Se entrambi i gruppi pensano che la persona si sia persa, rimontare la scena prima di cambiare di nuovo le parole. Solo la decisione confermata entra in Sync.
 
 ## Configurazione
 
@@ -35,9 +85,9 @@ L’esempio è inventato e i tempi sono abbreviati. Anche due modelli concordi p
 
 **Second Opinion.** Prova questo esempio in una delle due app.
 
-> Chiedi all’altro assistente un secondo parere su questo test fittizio, senza effetti sul progetto. Due gruppi hanno registrato 9 successi su 10 tentativi e 60 su 100. Qual è la percentuale di successo sul totale dei tentativi?
+> Chiedi all’altro assistente un secondo parere su questo test fittizio, senza effetti sul progetto. Un lotto di 800 unità a 29 € ciascuna richiede 800 € di trasporto. Servono 750 unità conformi. Quanti scarti possiamo accettare e quanto anticipiamo?
 
-Controlla la comparsa di **first** e **brief**, poi **review**, infine **summary**, tutti con lo stesso codice. Il secondo assistente deve leggere solo il quesito. Entrambi possono accedere alla cartella, quindi la separazione dipende dalle istruzioni. Il risultato atteso è 69 ÷ 110 × 100 ≈ 62,7%. Verifica sempre le fonti. Entrambi i modelli possono sbagliare.
+Controlla la comparsa di **first** e **brief**, poi **review**, infine **summary**, tutti con lo stesso codice. Il secondo assistente deve leggere solo il quesito. Entrambi possono accedere alla cartella, quindi la separazione dipende dalle istruzioni. Attesi al massimo 50 scarti e 24.000 € di anticipo. Verifica sempre le fonti. Entrambi i modelli possono sbagliare.
 
 Con controlli orari il ciclo può richiedere due ore più eventuali ritardi. La prova manuale non garantisce il funzionamento in background. Per annullare un caso chiedilo all’assistente che lo ha aperto indicando il codice. In caso di problemi controlla permessi, cartella e attività. Per fermare Relay sospendi le attività, disattiva la skill e rimuovi le istruzioni di progetto da entrambe le app. Le note restano su Drive.
 

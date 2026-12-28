@@ -2,6 +2,8 @@
 
 ![Oyeah Relay. Shared notes. A second opinion when you ask.](assets/relay-cover.png)
 
+**Even AI needs a second opinion.**
+
 **ChatGPT and Claude share project updates as you work. Ask for a second opinion when you want one.**
 
 I run [Oyeah](https://oyeah.it/#relay), a creative studio in Milan. I got tired of copying answers back and forth between ChatGPT and Claude. I also wanted to know what each would recommend before seeing the other's answer.
@@ -21,17 +23,63 @@ Sync checks metadata before opening relevant notes. It does not copy chats, merg
 
 ## A second opinion you can check
 
-![Illustrative exchange comparing the average group rate with the overall success rate](assets/relay-demo.gif)
+**One launch. Three decisions.** A small team is preparing its first direct sales campaign. It has ten weeks to receive stock, 90 days to recover its investment and six seconds to tell its story. Look at [procurement](#procurement), the [business plan](#business-plan) or the [campaign line](#campaign-line).
 
-A team reports **9 successes in 10 attempts** and **60 in 100**. You ask for a second opinion on the overall success rate.
+These fictional examples use invented figures and scripted assessments. The animations compress the process. To try a case, paste its brief in either configured assistant. The second reviewer is instructed to read only the brief. Both assistants can access the folder. Check the evidence even when they agree.
 
-- The first answer gives both groups equal weight and gets **75%** from (90% + 60%) ÷ 2.
-- The other assistant sees the question and counts each attempt equally. **69 out of 110** gives **62.7%**.
-- You can check which answer fits the question. For the share of *all attempts* that succeeded, divide total successes by total attempts.
+### Procurement
 
-This is a fictional example with timing compressed. The second reviewer is instructed to read only the brief. Both assistants can access the folder. **Agreement alone proves nothing.** Check the calculation, open the original source or run a test.
+![Two offers compared on total outlay, accepted units and delivery risk](assets/relay-demo.gif)
 
-Try the same approach on a research claim, a software change, a project deadline or a design decision. Ask what evidence would change the recommendation.
+> Ask for a second opinion on this fictional case. We need 750 usable units in ten weeks. We must buy one full minimum order upfront. A offers 1,000 at €24 plus €1,200 freight, delivered in week nine, with 4% expected rejects. B offers 800 at €29 plus €800 freight, delivered in week six, with 2% expected rejects. Both meet the same specification. No split orders or guaranteed replacements. Which offer would you sign and what would change your mind?
+
+| Check | A | B |
+| --- | ---: | ---: |
+| Cash paid including freight | €25,200 | €24,000 |
+| Expected usable units | 960 | 784 |
+| Cost per expected usable unit | €26.25 | €30.61 |
+| Expected units above target | 210 | 34 |
+| Time to inspect and replace | 1 week | 4 weeks |
+
+**First assessment.** A saves about €4.36 per usable unit. If another order is likely, having stock on hand could be worth the extra €1,200 today.
+
+**Separate review.** B leaves more time to recover from a failed inspection. But the reject rates are estimates. With 51 rejects, B delivers only 749 usable units. A can absorb 250 rejects and still meet the target.
+
+**Decision to take back to the supplier.** Ask B to commit in writing to 750 accepted units by week ten, including replacements, at the quoted total. Agree on acceptance criteria and an inspection in week six. If B declines, check whether A can bring inspection forward. Before paying for excess stock, look for confirmed follow-on orders.
+
+### Business plan
+
+![The downside scenario shows a positive operating result and a cash shortfall](assets/business-plan.gif)
+
+> Ask for a second opinion on this fictional case. Assume B delivered 784 usable units for €24,000 prepaid. We expect 700 sales in 90 days. Each brings in €100 net and incurs €28 in variable selling costs, excluding inventory. Launch costs total €16,000, including €4,000 that can be deferred. All receipts and expenses settle within 90 days. Can we recover the full outlay if sales fall 30%? What should trigger the final spend?
+
+The model allocates the batch cost evenly across accepted units. There are no returns, restocks, taxes, financing charges or other overheads in this exercise. Remaining stock retains its allocated cost. Figures use unrounded inputs.
+
+| At day 90 | Plan | Down 30% |
+| --- | ---: | ---: |
+| Units sold | 700 | 490 |
+| Receipts less selling costs (€72 each) | €50,400 | €35,280 |
+| Cost allocated to units sold | €21,428.57 | €15,000 |
+| Result after €16,000 launch costs | €12,971.43 | €4,280 |
+| Cash after paying for the full batch and launch | €10,400 | −€4,720 |
+
+**First assessment.** The launch still shows a positive result at 490 sales. **Separate review.** The company already paid for 294 unsold units. Their €9,000 cost explains the entire gap between the result and cash.
+
+**Spending rule.** Commit €12,000 first. At 490 sales, even this leaves €720 unrecovered. Recovering €36,000 takes 500 sales. Releasing the last €4,000 while preserving full cash recovery takes 556 collected sales at €72 each. If the campaign needs that spend to reach 556, test a smaller tranche against incremental orders. Check payment dates separately for the peak funding need.
+
+### Campaign line
+
+![Two campaign lines tested against the same six-second film](assets/payoff.gif)
+
+> Ask for a second opinion on this fictional creative brief. People who spend their day on a schedule sometimes take the longer route home by choice. A six-second silent film shows someone leaving work and walking past their usual turn. Write an English line of five words or fewer that makes the detour feel intentional. Avoid performance claims. Give one alternative reading that would undermine your line.
+
+**First assessment — “Off the clock.”** It captures the relief of finishing work. A cut from the last meeting to the street makes that feeling immediate. It could also advertise a time tracker.
+
+**Separate review — “Take the long way home.”** It gives the turn a motive. Let the person pass the corner before the words appear. The line could sound like driving directions.
+
+**Creative decision.** Test the second line first for this film. Reserve the first for a campaign about leaving work behind. These are working lines, with no claim of originality or clearance.
+
+**Test before spending.** Show identical footage with one randomly assigned ending per viewer, without a logo. Ask “What did the person choose, and why?” Count spontaneous mentions of a deliberate detour and record misreadings. If both groups think the person got lost, recut the turn before testing more copy. Only a confirmed decision belongs in Sync.
 
 ## What you need
 
@@ -55,9 +103,9 @@ Try the same approach on a research claim, a software change, a project deadline
 
 **Second Opinion.** Try this in either app.
 
-> Ask the other assistant for a second opinion on this fictional test. Two groups recorded 9 successes in 10 attempts and 60 in 100. What percentage of all attempts succeeded? Mark this as a test with no project effect.
+> Ask the other assistant for a second opinion on this fictional test. An order of 800 units costs €29 each plus €800 freight. We need 750 usable units. How many rejects can we accept and what is the upfront cost? Mark this as a test with no project effect.
 
-The first assistant saves **first** and a neutral **brief** with one case ID. The other reads only the brief and writes **review**. The first compares both assessments in **summary**. Check the source IDs and arithmetic yourself. Expect 69 ÷ 110 × 100 ≈ 62.7%. With hourly checks the exchange can take two hours plus delays. A manual run does not prove unattended access works.
+The first assistant saves **first** and a neutral **brief** with one case ID. The other reads only the brief and writes **review**. The first compares both assessments in **summary**. Check the source IDs and arithmetic yourself. Expect at most 50 rejects and €24,000 upfront. With hourly checks the exchange can take two hours plus delays. A manual run does not prove unattended access works.
 
 ## If something stops
 
