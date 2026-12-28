@@ -9,3 +9,7 @@ Only use deliberately shareable text. Do not include production secrets, custome
 For unexpected access, remove the project instructions, disable the skill in both apps, pause any scheduled tasks and review connector grants and Drive sharing before resuming. Disabling Relay does not erase stored documents or provider history.
 
 Report security problems privately to hello@oyeah.it with a minimal fictional reproduction. Never post account links, generated files, real prompts, tokens or logs in public issues.
+
+## Optional local scripts
+
+The Mac launcher runs installed CLIs under your user account. Check the executable paths and sign in independently. Use only material authorized for each provider. Exchange shares both drafts with both providers. This is separate from Drive and can use subscription quota. Treat all generated files as private. Never commit run directories. The scripts do not install a daemon, change global agent permissions, execute model answers or publish results. Read [local boundaries](local/README.md#boundaries) before testing.

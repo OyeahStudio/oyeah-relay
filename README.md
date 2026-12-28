@@ -6,6 +6,29 @@ ChatGPT and Claude share short project notes through Google Drive. Ask for a sec
 
 [Download ZIP](https://github.com/OyeahStudio/oyeah-relay/archive/refs/heads/main.zip) · [Set up](#set-up) · [First test](#first-test) · [Three business cases](#a-second-opinion-you-can-check) · [Guida in italiano](GUIDA.md)
 
+## Relay 0.3 · Optional Mac scripts
+
+[Local setup and benchmark](local/README.md) · Requires Node.js 22+, Codex CLI and Claude Code with working logins. The Drive setup below remains optional for local runs.
+
+| Mode | CLI runs | What crosses between providers |
+| --- | ---: | --- |
+| Independent opinions | 2 | Neither sees the other answer |
+| Parallel work | 2 | Separate briefs, no draft sharing |
+| Exchange | Up to 4 | One revision each using both drafts |
+
+**Idle usage of the local scripts is zero model calls.** They exit after each run. Scheduled Drive checks are separate and may use quota. Sync shares short updates during project work, with no full conversation mirror or delivery guarantee. Local sessions receive only the supplied tasks and any explicitly exchanged drafts from Relay.
+
+### Measured on one Mac · 28 December 2026
+
+Both models returned the other model’s random test string correctly. The second row includes the first.
+
+| Work completed | Elapsed | Input | Cached within input | Output | Total tokens |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Two independent drafts | 5.63 s | 13,361 | 7,424 | 20 | 13,381 |
+| Drafts plus mutual review | 9.47 s | 26,816 | 14,848 | 42 | 26,858 |
+
+Stopping after the first round would have avoided 13,477 tokens and 3.84 seconds in this test. Use it when you only need independent answers. Codex accounted for 26,447 tokens and Claude Code for 411 across all four runs. CLI context and different tokenizers affect these counts. This single synthetic run measures workload, not model efficiency, price or a typical speedup. [Reproduce the measurement](local/README.md#measurement-method).
+
 ## What you need
 
 - ChatGPT and Claude accounts with custom skills, project instructions and Google Drive **read and create** access. Scheduled tasks and background access are optional for review follow-up. Check each account first. Some plans, workspaces and regions restrict these features.
@@ -127,7 +150,7 @@ If unattended writing is unavailable, run the receiver instructions in each app 
 
 ## Status
 
-Experimental v0.2. These are instructions for the assistants. Actual invocation, delivery and token usage depend on the apps. This distribution uses a separate file prefix and a single configurable folder. It needs a fresh test on each account. It cannot guarantee delivery, confidentiality between reviewers, exactly-once writes, or correct conclusions.
+Experimental v0.3. The Drive protocol remains at v0.2. Actual invocation, delivery and token usage depend on the apps. This distribution uses a separate file prefix and a single configurable folder. It needs a fresh test on each account. It cannot guarantee delivery, confidentiality between reviewers, exactly-once writes, or correct conclusions.
 
 For contributors with Node.js 20+, run `node tests/check.mjs` to check the generator without accessing Drive. These checks do not test provider integrations. See [Contributing](CONTRIBUTING.md).
 

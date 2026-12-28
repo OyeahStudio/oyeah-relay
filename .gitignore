@@ -9,3 +9,5 @@ dist/
 Project.txt
 sync-*.md
 relay-*.md
+
+relay-run-*/

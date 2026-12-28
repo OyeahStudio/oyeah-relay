@@ -8,6 +8,18 @@ Servono Node.js 22 o successivo, Codex CLI e Claude Code già autenticati. Il pr
 
 Dopo il collaudo apri Avvia-Relay.command per scegliere la modalità e inserire i testi su una riga. Solo VIA conferma l’avvio. Lo scambio invia entrambe le bozze ai due fornitori.
 
+## Misurare lo scambio
+
+Apri Test-Scambio.command e premi Invio. Ogni modello riceve una stringa casuale diversa. Nel secondo turno deve restituire esattamente quella ricevuta dall’altro. Il test supera il controllo solo se tutte e quattro le risposte corrispondono. Il file benchmark.json contiene misure aggregate e l’esito. Controlla questo esito anche quando il report indica che le richieste sono complete.
+
+## Measurement method
+
+Run `node local/benchmark.mjs` for one exchange with random, non-sensitive strings. Up to four CLI invocations may use quota. No background polling. Compare firstMs with elapsedMs for the extra round within this one run. Both clocks start after the login check and output folder creation. They include worker setup and response file writes and exclude HTML rendering. Concurrent times overlap. Avoid inferring speedup versus serial work or a typical latency from one observation.
+
+Codex JSONL turn usage already includes cached input. Claude JSON usage adds uncached input, cache writes and cache reads to obtain input. Total is input plus output. Never add cache hits or reasoning twice. Missing counters remain unavailable. Distinct tokenizers, CLI system context and cache state affect totals. Actual model requests may differ from the CLI invocation count. See [Codex events](https://github.com/openai/codex/blob/main/sdk/typescript/src/events.ts) and [Claude caching](https://platform.claude.com/docs/en/build-with-claude/prompt-caching).
+
+To limit usage, prompts request at most 100 words, Codex uses low reasoning effort and Claude uses a short system prompt. The word target is advisory. Exchange stops before forwarding either draft if one exceeds 2,048 UTF-8 bytes. No automatic retries or summarization calls.
+
 ## Manual runs
 
 From the repository root, use a private output directory outside any shared project. Each invocation starts new CLI sessions. These sessions do not read an existing desktop conversation. Use only fictional or deliberately shareable text.
@@ -34,7 +46,7 @@ Workers have separate temporary working directories. CLI restrictions reduce ava
 
 ```sh
 node tests/check.mjs
-node --test tests/local.test.mjs
+node --test tests/*.test.mjs
 ```
 
-Offline tests simulate provider responses. Before release, verify both real logins, separate projects, quota consumption, cancellation and all three modes on the intended Mac.
+Offline tests simulate provider responses. The reported exchange ran on macOS with Node.js 26.15.0, Claude Code 2.1.87 and Codex CLI 0.180.0-alpha.5.1. Default model selections were not recorded. Timings and token counts vary by machine, account and version.
