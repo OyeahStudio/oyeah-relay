@@ -1,6 +1,23 @@
-# Relay 0.1 · file protocol
+# Relay 0.2 · file protocol
 
 One private folder per configuration. Each document is a new UTF-8 Markdown file, at most 8 KiB. No database or process runs inside the folder. Both assistants see the same files through their own Drive connections.
+
+## Sync during project work
+
+Use a separate namespace, `sync-YYYYMMDDTHHMMSSZ-AUTHOR-TOPIC-ID.md`. Example for a fictional project
+
+    sync-20260101T100000Z-Claude-paper-012345ABCDEF.md
+
+    20260101T100000Z Claude paper 012345ABCDEF
+    Confirmed paper size is A4.
+
+One immutable note per changed turn at most, 60 words total. Only confirmed, shareable changes qualify. Check for an existing note before appending. Corrections cite the superseded note ID. Never echo incoming notes or include review content. A sync note cannot authorize a case.
+
+Use Drive modification time with known file IDs at the boundary, scoped to this folder and session. Start with metadata. Without a checkpoint, use the latest relevant note per topic. Read at most three relevant notes per turn. Leave unread changes pending. Conflicting updates require human resolution. No per-run logs, acknowledgments or idle sync checks.
+
+## Second Opinion on explicit request
+
+Only an explicit request for this question authorizes a new case. Scheduled or manual receivers never start cases. Ignore sync notes during review, including when forming an independent opinion.
 
 Example filename: `relay-012345ABCDEF-Claude-brief.md`
 
@@ -16,7 +33,7 @@ The case key is twelve uppercase hexadecimal digits. It correlates records and d
 
 | Stage | Writer | Preconditions |
 | --- | --- | --- |
-| first | initiator | New ID. Short provisional recommendation. |
+| first | initiator | Explicit request for this question. New ID. Short provisional recommendation. |
 | brief | initiator | Verified first. Neutral question, criteria and constraints only. |
 | review | other assistant | Valid pair and no review. Read brief only. Cite brief ID. |
 | summary | initiator | Verified review for this brief. Link the two positions and identify disagreements. |

@@ -1,56 +1,63 @@
 # Oyeah Relay
 
-**I got ChatGPT and Claude to give each other a second opinion. Automatically.**
+![Oyeah Relay. Shared notes. A second opinion when you ask.](assets/relay-cover.png)
+
+**ChatGPT and Claude share project updates as you work. Ask for a second opinion when you want one.**
 
 I run [Oyeah](https://oyeah.it/#relay), a creative studio in Milan. I got tired of copying answers back and forth between ChatGPT and Claude. I also wanted to know what each would recommend before seeing the other's answer.
 
-So I built Relay. Start a design review in either assistant. It saves its own assessment separately from a neutral brief in Google Drive. On its next scheduled check, the other assistant reads just the brief and writes an independent review. The first assistant then compares both opinions on its next check and tells you where they disagree. You make the final call.
+So I built Relay. Both assistants use the same private Google Drive folder for one project. Think of asking a colleague to work through a problem before showing them your answer. Relay keeps both assessments so you can see which assumption changed the result. You decide what to adopt.
+
+| Mode | When it runs | What crosses between assistants |
+| --- | --- | --- |
+| **Sync** | Always enabled in the configured project, during work | Confirmed changes only. Up to one note of 60 words per turn. |
+| **Second Opinion** | Only when you explicitly ask for one specific comparison | A neutral brief, a separate review and a summary. |
+
+Sync checks metadata before opening relevant notes. It does not copy chats, merge model memories or run an idle background job. A change becomes available to the other assistant when it next checks the project. A fresh chat may reread a small number of notes. Both assistants can make the same mistake.
 
 **No API keys. No server to run. Open source.**
 
-[See the example](https://oyeah.it/#relay) · [Guida in italiano](GUIDA.md) · [Protocol](PROTOCOL.md) · [Privacy and reporting](SECURITY.md)
+[Watch the demo](#a-second-opinion-you-can-check) · [Guida in italiano](GUIDA.md) · [Protocol](PROTOCOL.md) · [Privacy and reporting](SECURITY.md)
 
-## A sample exchange
+## A second opinion you can check
 
-> A folded leaflet has to fit a 297 mm sheet. Which layout leaves room for a map?
+![Illustrative exchange comparing the average group rate with the overall success rate](assets/relay-demo.gif)
 
-| Record | What it contains |
-| --- | --- |
-| First assessment | Claude favours three panels to fit six sections on two sides. |
-| Brief | Compare 100 + 100 + 97 mm with four equal panels. Allow 7 mm on each edge. Can every panel hold 60 mm of text? |
-| Independent review | ChatGPT finds both layouts work. The narrowest usable width is 83 mm vs 60.25 mm. The four-panel version has only 0.25 mm to spare. |
-| Summary | Try three panels first. Print at actual size, fold, and check map labels and reading order. |
+A team reports **9 successes in 10 attempts** and **60 in 100**. You ask for a second opinion on the overall success rate.
 
-Illustrative, fictional example. Only the brief should be read by the second reviewer. Both assistants can access the folder, so this separation is procedural, not a technical access barrier.
+- The first answer gives both groups equal weight and gets **75%** from (90% + 60%) ÷ 2.
+- The other assistant sees the question and counts each attempt equally. **69 out of 110** gives **62.7%**.
+- You can check which answer fits the question. For the share of *all attempts* that succeeded, divide total successes by total attempts.
+
+This is a fictional example with timing compressed. The second reviewer is instructed to read only the brief. Both assistants can access the folder. **Agreement alone proves nothing.** Check the calculation, open the original source or run a test.
+
+Try the same approach on a research claim, a software change, a project deadline or a design decision. Ask what evidence would change the recommendation.
 
 ## What you need
 
-- ChatGPT and Claude accounts with custom skills, scheduled tasks and Google Drive **read and create** access during background runs. Check each account first. Some plans, workspaces and regions restrict these features.
+- ChatGPT and Claude accounts with custom skills, project instructions and Google Drive **read and create** access. Scheduled tasks and background access are optional for review follow-up. Check each account first. Some plans, workspaces and regions restrict these features.
 - One new, private Google Drive folder owned by the account connected to both assistants. Use a separate test folder, outside shared drives. Start with one project.
 - A browser. No terminal, API key, GitHub account or server is needed to configure Relay. Provider limits, subscriptions, permissions and usage charges still apply.
 
 ## Set up
 
 1. [Download the source ZIP](https://github.com/OyeahStudio/oyeah-relay/archive/refs/heads/main.zip), extract it and open **setup.html** locally in a browser. The GitHub file preview will not run it.
-2. Paste the private folder URL from the address bar. Select **Generate files**. Review the text and download **SKILL.md**, **ChatGPT-task.txt** and **Claude-task.txt**. Keep all three out of public repositories. The page processes the input locally and cannot inspect Drive permissions.
-3. In ChatGPT, open **Plugins → Skills → Add skill** and upload SKILL.md. If using the editor, enter the name and description from the top of the file, then the instructions below the second separator. In Claude, open **Explore → Add → Upload plugin** and choose the same SKILL.md. Check that *oyeah-relay* appears in both installed lists. Labels can vary by version.
-4. Connect Google Drive in each app. Keep the narrowest permissions that work. Verify the account and folder with a harmless test. Do not grant account-wide unattended write access solely for Relay.
-5. In each assistant's scheduled tasks, create **one** recurring task named Oyeah Relay. Paste the full text of the corresponding task file into its instructions. Choose hourly, or a slower interval to reduce usage. If you have a choice, select a cloud run with Drive only. Save and check the next run. Background tasks may consume quota even with an empty folder.
-6. In a dedicated project in each app, start explicitly with **Use Oyeah Relay**. For optional automatic requests, add the following sentence to that project's instructions only after testing.
+2. Paste the private folder URL and select **Generate files**. The offline page generates four files. The English and Italian interfaces produce the same instructions. Keep all four files private. The page cannot check Drive permissions.
+3. Install **SKILL.md** in both apps. In ChatGPT, open **Plugins → Skills → Add skill**. In Claude, open **Explore → Add → Upload plugin**. Labels may vary. Connect the same Drive account in both apps with the narrowest permissions that work.
+4. Paste **Project.txt** into the matching project's instructions in each app. Keep the same folder for both. Start a new project chat in each app and test with fictional data. Keep separate configurations isolated. If an app cannot scope the skill to the right project, use one project only.
+5. For the lowest idle usage, keep **ChatGPT-task.txt** and **Claude-task.txt** for manual use. After requesting a second opinion, run the other assistant's task instructions there, then the original assistant's instructions in the original app. For automatic follow-up, schedule each file's contents in its own app instead. Choose a slow interval if the wait is acceptable. Scheduled checks may consume quota even with no open cases. They never start a case or sync notes.
 
-> Use Oyeah Relay automatically for significant design decisions or material uncertainty in this project. Send only a short, non-confidential brief. Skip routine questions, private work and anything I ask you not to save.
+**Upgrading from 0.1?** Replace the skill and any old task instructions in both apps. Remove prior rules allowing automatic reviews and install the new project instructions. Keep only one receiver per app. Existing cases retain their file format. No historical chats are imported.
 
-Skill invocation is model-dependent. Installing the skill alone does not create schedules, send existing chats or sync project history. The generated kit has no GitHub backup and does not require the studio's private infrastructure.
+## Test the two modes separately
 
-## Check the whole loop
+**Sync.** In a fictional project, tell ChatGPT “We confirmed a limit of 12 participants.” Expect one short sync note. In Claude, ask “How many participants did we agree on?” Expect 12, with no duplicate note or review. Repeat in reverse with a different change. A request like “What do you think?” should not start a case.
 
-Start in Claude with this request, then repeat in ChatGPT with a different example.
+**Second Opinion.** Try this in either app.
 
-> Use Oyeah Relay for a fictional test. Compare an A4 poster with two 92 mm columns and a 10 mm gutter against a single 180 mm column. The sheet is 210 mm wide with 12 mm margins on each side. Which fits? Mark this as a test with no project effect.
+> Ask the other assistant for a second opinion on this fictional test. Two groups recorded 9 successes in 10 attempts and 60 in 100. What percentage of all attempts succeeded? Mark this as a test with no project effect.
 
-Expect **first** and **brief** with one case ID. The next check in the other app should add **review**. The following check in the original app should add **summary**. Check the links and arithmetic yourself. The available width is 186 mm. Two columns plus gutter require 194 mm.
-
-An hourly schedule can take about two hours plus processing and delays. To test sooner, run the receiving task once, then the original task. A manual run checks the instructions but does not prove a future unattended run will work.
+The first assistant saves **first** and a neutral **brief** with one case ID. The other reads only the brief and writes **review**. The first compares both assessments in **summary**. Check the source IDs and arithmetic yourself. Expect 69 ÷ 110 × 100 ≈ 62.7%. With hourly checks the exchange can take two hours plus delays. A manual run does not prove unattended access works.
 
 ## If something stops
 
@@ -62,11 +69,11 @@ An hourly schedule can take about two hours plus processing and delays. To test 
 | Review | Check the initiating assistant's next run and the brief ID in the review. The result may be in the task output rather than the original chat. |
 | Duplicate, wrong folder or unexpected action | Pause both tasks. Inspect IDs and permissions. Restart only with a fresh private folder after resolving the issue. |
 
-If unattended writing is unavailable, run the receiver instructions in each app manually. Do not assume a missing review means agreement. To cancel one pending case ask its author to cancel the Relay case by ID. To stop completely, pause both tasks, disable the skill in both apps and remove the optional project instruction. Existing Drive files remain under your control.
+If unattended writing is unavailable, run the receiver instructions in each app manually. Do not assume a missing review means agreement. To cancel one pending case ask its author to cancel the Relay case by ID. To stop completely, pause any scheduled tasks, disable the skill in both apps and remove the Relay project instructions. Existing Drive files remain under your control.
 
 ## Status
 
-Experimental v0.1. The underlying workflow was piloted in both directions. This distribution uses a separate file prefix and a single configurable folder. It needs a fresh test on each account. It cannot guarantee delivery, confidentiality between reviewers, exactly-once writes, or correct conclusions.
+Experimental v0.2. These are instructions for the assistants. Actual invocation, delivery and token usage depend on the apps. This distribution uses a separate file prefix and a single configurable folder. It needs a fresh test on each account. It cannot guarantee delivery, confidentiality between reviewers, exactly-once writes, or correct conclusions.
 
 For contributors with Node.js 20+, run `node tests/check.mjs` to check the generator without accessing Drive. These checks do not test provider integrations. See [Contributing](CONTRIBUTING.md).
 

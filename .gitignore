@@ -5,3 +5,7 @@ SKILL*.md
 *.zip
 private/
 dist/
+
+Project.txt
+sync-*.md
+relay-*.md
