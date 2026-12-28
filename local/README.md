@@ -2,7 +2,7 @@
 
 ## Prova sul Mac
 
-Apri Prova-Relay.command e premi Invio. Se Claude Code risulta disconnesso, scrivi LOGIN e completa l’accesso nel browser con il tuo abbonamento. Il controllo si ripete prima di avviare i modelli. Il test chiede a entrambi i programmi di sommare 12 e 23. La prova passa solo con due risposte pari a 35. I risultati restano in una nuova cartella relay-run- nella Home. Il test può consumare quota su entrambi gli account.
+Apri Prova-Relay.command e premi Invio. Puoi anche scrivere login e premere Invio. Se Claude Code risulta disconnesso, completa l’accesso nel browser con il tuo abbonamento e torna al Terminale. Il controllo si ripete prima di avviare i modelli. Il test chiede a entrambi i programmi di sommare 12 e 23. La prova passa solo con due risposte pari a 35. I risultati restano in una nuova cartella relay-run- nella Home. Il test può consumare quota su entrambi gli account.
 
 Servono Node.js 22 o successivo, Codex CLI e Claude Code già autenticati. Il prototipo cerca prima Codex incluso nell’app ChatGPT e Claude Code in ~/.local/bin, poi usa il PATH. Le versioni devono supportare tutte le opzioni indicate in relay.mjs. L'accesso dalle app desktop da solo non garantisce quello dai comandi.
 
