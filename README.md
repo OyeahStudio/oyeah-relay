@@ -1,4 +1,4 @@
-# Oyeah Relay
+# <a href="https://oyeah.it/#relay"><img src="assets/oyeah.svg" alt="Oyeah" width="56" height="56" align="absmiddle"></a> Oyeah Relay
 
 ![Oyeah Relay. Shared notes. A second opinion when you ask.](assets/relay-cover.png)
 

@@ -1,4 +1,4 @@
-# Oyeah Relay · Guida italiana
+# <a href="https://oyeah.it/#relay"><img src="assets/oyeah.svg" alt="Oyeah" width="56" height="56" align="absmiddle"></a> Oyeah Relay · Guida italiana
 
 ChatGPT e Claude condividono le novità del progetto mentre lavori. Decidi tu quando chiedere un secondo parere.
 
