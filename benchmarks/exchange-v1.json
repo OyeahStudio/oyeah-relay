@@ -1,0 +1,71 @@
+{
+  "test": "exchange-v1",
+  "sampleSize": 1,
+  "date": "2026-12-28",
+  "platform": "macOS",
+  "passed": true,
+  "firstMs": 5632,
+  "elapsedMs": 9472,
+  "firstTokens": {
+    "input": 13361,
+    "output": 20,
+    "cacheRead": 7424,
+    "total": 13381
+  },
+  "tokens": {
+    "input": 26816,
+    "output": 42,
+    "cacheRead": 14848,
+    "total": 26858
+  },
+  "workers": [
+    {
+      "name": "codex",
+      "phase": "first",
+      "ms": 5631,
+      "tokens": {
+        "input": 13190,
+        "output": 10,
+        "cacheRead": 7424,
+        "cacheWrite": null,
+        "total": 13200
+      }
+    },
+    {
+      "name": "claude",
+      "phase": "first",
+      "ms": 2507,
+      "tokens": {
+        "input": 171,
+        "output": 10,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "total": 181
+      }
+    },
+    {
+      "name": "codex",
+      "phase": "reply",
+      "ms": 3838,
+      "tokens": {
+        "input": 13236,
+        "output": 11,
+        "cacheRead": 7424,
+        "cacheWrite": null,
+        "total": 13247
+      }
+    },
+    {
+      "name": "claude",
+      "phase": "reply",
+      "ms": 1428,
+      "tokens": {
+        "input": 219,
+        "output": 11,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "total": 230
+      }
+    }
+  ]
+}

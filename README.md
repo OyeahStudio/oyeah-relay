@@ -27,7 +27,7 @@ Both models returned the other model’s random test string correctly. The secon
 | Two independent drafts | 5.63 s | 13,361 | 7,424 | 20 | 13,381 |
 | Drafts plus mutual review | 9.47 s | 26,816 | 14,848 | 42 | 26,858 |
 
-Stopping after the first round would have avoided 13,477 tokens and 3.84 seconds in this test. Use it when you only need independent answers. Codex accounted for 26,447 tokens and Claude Code for 411 across all four runs. CLI context and different tokenizers affect these counts. This single synthetic run measures workload, not model efficiency, price or a typical speedup. [Reproduce the measurement](local/README.md#measurement-method).
+Stopping after the first round would have avoided 13,477 tokens and 3.84 seconds in this test. Use it when you only need independent answers. Codex accounted for 26,447 tokens and Claude Code for 411 across all four runs. CLI context and different tokenizers affect these counts. This single synthetic run measures workload, not model efficiency, price or a typical speedup. [Reproduce the measurement](local/README.md#measurement-method). [Benchmark data](benchmarks/exchange-v1.json).
 
 ## What you need
 

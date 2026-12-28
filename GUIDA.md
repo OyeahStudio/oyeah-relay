@@ -27,7 +27,7 @@ Entrambi i modelli hanno restituito il codice casuale dell’altro. La seconda r
 | Due bozze indipendenti | 5,63 s | 13.361 | 7.424 | 20 | 13.381 |
 | Bozze e revisione reciproca | 9,47 s | 26.816 | 14.848 | 42 | 26.858 |
 
-In questa prova fermarsi al primo turno avrebbe evitato 13.477 token e 3,84 secondi. Conviene quando bastano due risposte indipendenti. Sulle quattro esecuzioni Codex ha registrato 26.447 token e Claude Code 411. I conteggi dipendono anche dal contesto delle CLI e dai diversi sistemi di tokenizzazione. Una singola prova sintetica non permette di confrontare l’efficienza dei modelli, stimare il prezzo o prevedere il tempo medio. [Come ripetere la prova](local/README.md#misurare-lo-scambio).
+In questa prova fermarsi al primo turno avrebbe evitato 13.477 token e 3,84 secondi. Conviene quando bastano due risposte indipendenti. Sulle quattro esecuzioni Codex ha registrato 26.447 token e Claude Code 411. I conteggi dipendono anche dal contesto delle CLI e dai diversi sistemi di tokenizzazione. Una singola prova sintetica non permette di confrontare l’efficienza dei modelli, stimare il prezzo o prevedere il tempo medio. [Come ripetere la prova](local/README.md#misurare-lo-scambio). [Dati della prova](benchmarks/exchange-v1.json).
 
 ## Configurazione
 
