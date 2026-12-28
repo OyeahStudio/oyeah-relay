@@ -50,3 +50,11 @@ node --test tests/*.test.mjs
 ```
 
 Offline tests simulate provider responses. The reported exchange ran on macOS with Node.js 26.15.0, Claude Code 2.1.87 and Codex CLI 0.180.0-alpha.5.1. Default model selections were not recorded. Timings and token counts vary by machine, account and version.
+
+## Compact Codex profile experiment
+
+For standalone text work, Relay asks Codex to skip its automatic skill catalog and use the short reviewer instructions in text-mode.md for this invocation. These two CLI settings leave the installed skills, user configuration, model selection, low reasoning effort, output target and read-only sandbox untouched. No CLI session is reused between providers or rounds. For tasks requiring tools, project files or specialist skills, use a normal project session.
+
+On macOS open Confronta-Consumi.command. It runs the original four-call exchange with fresh random strings, then submits the same fictional Italian quality brief to the original and compact Codex profiles. The second test uses two additional Codex calls. Look for benchmark.json and quality.json in the newly created folders under your home directory. Keep these files private.
+
+The quality check covers supplier choice, cost, surplus, lateness, page fit, an unsupported claim and a short explanation. Read the explanations as well as the scores. One trial cannot establish equal performance on other work. The original published exchange did not pin the model or cache state. Compare input and output totals, cache reads and noncached input separately. Timing changes include network and provider variability.
