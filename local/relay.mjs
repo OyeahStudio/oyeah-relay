@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 import {render} from './report.mjs';
-import {spawn} from 'node:child_process';
+import {spawn,spawnSync} from 'node:child_process';
 import {existsSync} from 'node:fs';
 import {mkdtemp, writeFile, rm} from 'node:fs/promises';
 import {homedir,tmpdir} from 'node:os';
@@ -18,14 +18,31 @@ const commands={
     '--strict-mcp-config','--no-session-persistence','--disable-slash-commands','--setting-sources','','--output-format','text']
 };
 
+function workerEnv(){
+  const allowed=['HOME','PATH','USER','LOGNAME','LANG','LC_ALL','TMPDIR','SHELL','TERM','TZ','__CF_USER_TEXT_ENCODING'];
+  return Object.fromEntries(allowed.filter(k=>process.env[k]!==undefined).map(k=>[k,process.env[k]]));
+}
+
+export function checkClaude(execute=spawnSync){
+  const r=execute(commands.claude[0],['auth','status','--json'],{
+    env:workerEnv(),cwd:tmpdir(),encoding:'utf8',timeout:12000,killSignal:'SIGKILL',maxBuffer:65536
+  });
+  if(r.error?.code==='ENOENT')throw Error('Claude Code non trovato.');
+  let status;
+  try{status=JSON.parse(r.stdout)}catch{}
+  if(r.status===0&&status?.loggedIn===true)return;
+  if(r.status===1&&status?.loggedIn===false)
+    throw Error('Claude Code non connesso. Apri Prova-Relay.command per accedere.');
+  throw Error('Accesso Claude Code non verificabile. Controlla claude auth status nel Terminale.');
+}
+
 export async function invoke(name,input,signal,command=commands[name],ms=120000){
   signal.throwIfAborted();
   const cwd=await mkdtemp(join(tmpdir(),'relay-worker-'));
   try{
     return await new Promise((resolve,reject)=>{
       const [bin,...args]=command;
-      const allowed=['HOME','PATH','USER','LOGNAME','LANG','LC_ALL','TMPDIR','SHELL','TERM','TZ','__CF_USER_TEXT_ENCODING'];
-      const env=Object.fromEntries(allowed.filter(k=>process.env[k]!==undefined).map(k=>[k,process.env[k]]));
+      const env=workerEnv();
       const child=spawn(bin,args,{cwd,env,detached:true,stdio:'pipe',shell:false});
       let reason,bytes=0;
       const chunks=[];
@@ -69,6 +86,7 @@ export async function run(mode,job,root,worker=invoke,signal=new AbortController
   if(!job||Object.keys(job).length!==keys.length||keys.some(k=>typeof job[k]!=='string'||!job[k].trim()||Buffer.byteLength(job[k])>8192))
     throw Error('Expected only nonempty fields up to 8192 bytes each: '+keys.join(', '));
   signal.throwIfAborted();
+  if(worker===invoke)checkClaude();
   const dir=await mkdtemp(join(resolve(root),'relay-run-'));
   const save=(file,data)=>writeFile(join(dir,file),data,{flag:'wx',mode:0o600});
   const prompts=names.map(n=>'Answer in plain text. No tools or side effects. Keep under 300 words.\n'+(job.brief??job[n]));

@@ -5,7 +5,8 @@ import {readFile} from 'node:fs/promises';
 import {execFileSync} from 'node:child_process';
 const control=new AbortController();
 for(const sig of ['SIGINT','SIGTERM'])process.once(sig,()=>control.abort());
-const result=await run('opinion',{brief:'Fictional Relay test. What is 12 + 23? Reply with digits only.'},homedir(),invoke,control.signal);
+let result;
+try{result=await run('opinion',{brief:'Fictional Relay test. What is 12 + 23? Reply with digits only.'},homedir(),invoke,control.signal)}catch(e){console.error(e.message);process.exit(1)}
 console.log(result.dir);
 for(const item of result.results)console.log(item.name,item.ok?'Risposta ricevuta':item.error);
 const answers=await Promise.all(result.results.filter(r=>r.ok).map(r=>readFile(join(result.dir,r.name+'-first.txt'),'utf8')));

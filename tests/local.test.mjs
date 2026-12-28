@@ -92,3 +92,11 @@ test('worker does not inherit arbitrary secrets or echo private stderr',async()=
     await assert.rejects(invoke('codex','test',signal,fake('process.stdin.resume();console.error("private-string Operation not permitted");process.exitCode=1')),/^Error: codex permission denied$/);
   }finally{delete process.env.RELAY_FAKE_SECRET}
 });
+test('Claude login is verified before use, no identity or raw error exposed',async()=>{
+  const {checkClaude}=await import('../local/relay.mjs');
+  const auth=(status,loggedIn)=>()=>({status,stdout:JSON.stringify({loggedIn,email:'private'})});
+  assert.doesNotThrow(()=>checkClaude(auth(0,true)));
+  assert.throws(()=>checkClaude(auth(1,false)),/^Error: Claude Code non connesso\. Apri Prova-Relay.command per accedere\.$/);
+  assert.throws(()=>checkClaude(()=>({status:1,stdout:'private'})),/non verificabile/);
+  assert.throws(()=>checkClaude(auth(0,false)),/non verificabile/);
+});

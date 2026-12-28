@@ -5,7 +5,7 @@ const escape=text=>text.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAl
 export async function render(dir,{mode,complete,results}){
   const blocks=await Promise.all(results.map(async r=>{
     const file=r.name+'-'+r.phase+'.txt';
-    const text=r.ok?await readFile(join(dir,file),'utf8'):'No result';
+    const text=r.ok?await readFile(join(dir,file),'utf8'):'Nessuna risposta. '+r.error;
     return '<article><h2>'+r.name+' · '+r.phase+'</h2><pre dir="auto">'+escape(text)+'</pre></article>';
   }));
   const html=`<!doctype html><html lang="en"><meta charset="utf-8">
