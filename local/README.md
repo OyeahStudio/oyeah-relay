@@ -6,6 +6,8 @@ Apri Prova-Relay.command e premi Invio. Il test chiede a entrambi i programmi di
 
 Servono Node.js 22 o successivo, Codex CLI e Claude Code già autenticati. Il prototipo cerca prima Codex incluso nell’app ChatGPT e Claude Code in ~/.local/bin, poi usa il PATH. Le versioni devono supportare tutte le opzioni indicate in relay.mjs. L'accesso dalle app desktop da solo non garantisce quello dai comandi.
 
+Dopo il collaudo apri Avvia-Relay.command per scegliere la modalità e inserire i testi su una riga. Solo VIA conferma l’avvio. Lo scambio invia entrambe le bozze ai due fornitori.
+
 ## Manual runs
 
 From the repository root, use a private output directory outside any shared project. Each invocation starts new CLI sessions. These sessions do not read an existing desktop conversation. Use only fictional or deliberately shareable text.
