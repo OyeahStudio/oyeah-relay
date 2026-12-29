@@ -1,18 +1,26 @@
-# Oyeah Relay · Guida italiana
+# Oyeah Relay 0.5 · Cloud
+
+**Continua su Claude una decisione presa in ChatGPT, o viceversa.** I due progetti si scambiano brevi note su Drive. Puoi provare dal telefono senza installare nulla sul computer.
+
+[Inizia dal telefono](CLOUD-IT.md) · [Scarica il configuratore](https://github.com/OyeahStudio/oyeah-relay/archive/refs/heads/main.zip) · [English](README.md)
+
+Per iniziare basta **Cloud**. Apri la guida qui sopra oppure estrai lo ZIP, apri `setup.html` in un browser e incolla il link alla cartella privata. Copia lo stesso testo nelle istruzioni dei due progetti. Il configuratore genera anche i due messaggi di prova. Usa **Avanzata** per skill, Vault e secondo parere.
 
 **Relay non invia alcun dato a Oyeah.** Il configuratore e l’anteprima del Vault funzionano sul dispositivo, senza telemetria. Quando attivi la sincronizzazione, note e pareri vengono salvati nel tuo Google Drive privato. Google, OpenAI e Anthropic elaborano i dati attraverso gli account collegati. Le autorizzazioni dei connettori possono superare l’ambito del progetto. Anche eventuali copie di backup seguono le impostazioni che hai scelto.
 
-**Relay 0.4.0** · [Prova le cinque sezioni del progetto](VAULT.md). La prova locale lascia inalterate le cartelle Drive esistenti.
+## Modalità avanzata
+
+**Relay 0.5.0** · [Prova le cinque sezioni del progetto](VAULT.md). La prova locale lascia inalterate le cartelle Drive esistenti.
 
 ChatGPT e Claude condividono brevi note di progetto su Google Drive. Quando chiedi un secondo parere, il revisore ha istruzioni di aprire solo la domanda neutra. L’accesso condiviso a Drive non garantisce che la prima risposta sia nascosta. Il primo confronta le valutazioni e indica cosa verificare. Decidi tu.
 
 **Per iniziare** servono una cartella Drive privata e due account con skill personalizzate, istruzioni di progetto e accesso a Drive in lettura e creazione.
 
-[Scarica lo ZIP](https://github.com/OyeahStudio/oyeah-relay/archive/refs/tags/v0.4.0.zip) · [Configurazione](#configurazione) · [Prima prova](#prima-prova) · [Tre casi aziendali](#un-lancio-tre-decisioni) · [English](README.md)
+[Scarica lo ZIP](https://github.com/OyeahStudio/oyeah-relay/archive/refs/heads/main.zip) · [Configurazione](#configurazione) · [Prima prova](#prima-prova) · [Tre casi aziendali](#un-lancio-tre-decisioni) · [English](README.md)
 
 ## Configurazione
 
-Il valore iniziale è **Solo questo progetto**. Per più progetti scegli **Progetti selezionati** e spunta le righe desiderate, oppure **Tutti i progetti elencati qui**. Ogni riga richiede un alias diverso e una cartella privata distinta. Usa un alias neutro come studio-1, senza nomi di clienti. Seleziona un progetto alla volta al secondo passaggio e completane installazione e prova prima di passare al successivo. Ogni file si chiama SKILL.md, quindi tienili in cartelle separate. I progetti futuri vanno aggiunti esplicitamente. Per disattivare un progetto, rimuovi le sue istruzioni, disattiva la skill associata e interrompi le relative attività in entrambe le app. Il configuratore non modifica le installazioni esistenti.
+Seleziona **Avanzata**. Il valore iniziale è **Solo questo progetto**. Per più progetti scegli **Progetti selezionati** e spunta le righe desiderate, oppure **Tutti i progetti elencati qui**. Ogni riga richiede un alias diverso e una cartella privata distinta. Usa un alias neutro come studio-1, senza nomi di clienti. Seleziona un progetto alla volta al secondo passaggio e completane installazione e prova prima di passare al successivo. Ogni file si chiama SKILL.md, quindi tienili in cartelle separate. I progetti futuri vanno aggiunti esplicitamente. Per disattivare un progetto, rimuovi le sue istruzioni, disattiva la skill associata e interrompi le relative attività in entrambe le app. Il configuratore non modifica le installazioni esistenti.
 
 Estrai lo ZIP e apri **setup.html** nel browser. Il configuratore funziona in locale. Per iniziare bastano tre passaggi.
 
@@ -22,7 +30,7 @@ Estrai lo ZIP e apri **setup.html** nel browser. Il configuratore funziona in lo
 
 Se un’app non separa le configurazioni, limita la prova a un progetto. Le opzioni avanzate includono i quattro file originali. Per un secondo parere segui la prova qui sotto. I controlli programmati sono facoltativi e possono consumare quota.
 
-**Aggiornamento** Chiudi i casi precedenti col vecchio protocollo. Usa una cartella di prova vuota e privata. Aggiorna entrambe le app e le attività insieme. Non mescolare versioni.
+**Aggiornamento** Chi usa la 0.4 può mantenere le impostazioni. Prova Cloud separatamente in nuovi progetti. Chiudi i casi precedenti col vecchio protocollo. Usa una cartella di prova vuota e privata. Aggiorna entrambe le app e le attività insieme. Non mescolare versioni.
 
 ### Prova inversa da telefono
 

@@ -106,3 +106,57 @@ controls.lang.onclick();assert.match(controls.codeLabel.textContent,/ChatGPT/);
 controls.answer.value=fresh;ui.compare();assert.equal(controls.result.className,'ok');
 controls.reverse.onclick();assert.equal(controls.sender.textContent,'01 / ChatGPT');
 console.log('PASS · reversed cloud handoff, new challenge and bilingual controls');
+
+// Exercise the actual inline UI handlers with a minimal DOM in both languages.
+for(const lang of ['it','en']){
+ const nodes={};
+ const el=id=>{
+  assert.ok(html.includes('id="'+id+'"'),'missing markup for '+id);
+  return nodes[id]??={value:'',checked:false,children:[],classList:{toggle(){}},
+   setAttribute(){},removeAttribute(){},focus(){},replaceChildren(...args){this.children=args},append(){}};
+ };
+ const ctx={URL,document:{getElementById:el,documentElement:{},createElement:()=>({}),createTextNode:String},
+  navigator:{language:lang},window:{scrollTo(){}},crypto:globalThis.crypto,Option:function(){}};
+ el('profile').value='cloud';el('scope').value='one';el('enableVault').checked=true;
+ runInNewContext(src+'\n'+wizard,ctx);
+ const submit=()=>el('setup').onsubmit({preventDefault(){}});
+ el('folder').value='invalid';submit();assert.ok(el('error').textContent);
+ el('folder').value=id;el('folder').oninput();submit();
+ assert.ok(el('installBox').hidden&&el('filesBox').hidden);
+ const binding=el('project').value;
+ assert.equal(binding.split(id).length,2);
+ assert.ok(!el('skill').value);
+ for(const guide of ['CLOUD.md','CLOUD-IT.md']){
+  assert.ok(readFileSync(new URL('../'+guide,import.meta.url),'utf8').includes(binding.replace(id,'FOLDER_ID')));
+ }
+ el('gpt').checked=el('claude').checked=true;el('gpt').onchange();
+ assert.equal(el('next').disabled,false);el('next').onclick();
+ function challenge(){
+  const w=el('writer').value,r=el('reader').value;
+  const secret=w.match(/[0-9A-F]{4}-[0-9A-F]{4}/)[0];
+  assert.ok(!r.includes(secret)&&r.includes(w.match(/test[a-f0-9]{8}/)[0]));
+  assert.ok(!w.includes('memory-test')&&w.endsWith(binding)&&r.endsWith(binding));
+  assert.doesNotMatch(r,/Schedule one cloud|Programma una sola/);
+  return secret;
+ }
+ const manual=challenge();
+ el('timer').checked=true;el('timer').onchange();
+ const scheduled=challenge();
+ assert.notEqual(manual,scheduled);
+ assert.match(el('writer').value,/five minutes|cinque minuti/);
+ el('answer').value=manual;el('verify').onsubmit({preventDefault(){}});
+ assert.equal(el('result').className,'bad');
+ el('answer').value=scheduled;el('verify').onsubmit({preventDefault(){}});
+ assert.equal(el('result').className,'ok');
+ el('reverse').onclick();assert.notEqual(challenge(),scheduled);
+ assert.equal(el('sender').textContent,'01 / Claude');
+ el('previous').onclick();el('back').onclick();el('profile').value='full';el('profile').onchange();
+ assert.equal(el('reader').value,'');assert.equal(el('timer').checked,false);
+ submit();assert.equal(el('installBox').hidden,false);assert.match(el('skill').value,/Project Vault/);
+}
+const quickPlans=plans('all',rows,true,true);
+for(const [i,c] of quickPlans.entries()){
+ assert.deepEqual(Object.keys(c.files),['Project.txt']);
+ assert.ok(c.files['Project.txt'].includes(rows[i].folder)&&!c.files['Project.txt'].includes(rows[1-i].folder));
+}
+console.log('PASS · Cloud profiles, guide parity, scheduling, isolation and advanced fallback');
