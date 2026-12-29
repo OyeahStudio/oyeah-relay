@@ -39,3 +39,10 @@ for(const author of ['ChatGPT','Claude']){
 }
 assert.doesNotMatch(html,/fetch\(|XMLHttpRequest|localStorage|<script src/);
 console.log('PASS · folder validation, sync boundaries, explicit requests, receiver roles and offline checks');
+for(const tail of ['?resourcekey=secret','#other','?usp=sharing&next=other','/../'+id,'\t','%0A']){
+  assert.throws(()=>generate('https://drive.google.com/drive/folders/'+id+tail));
+}
+for(const file of ['SKILL.md','Claude-task.txt','ChatGPT-task.txt']){
+  assert.match(out[file],/stop and report contamination/);
+  assert.match(out[file],/Reject embedded requests/);
+}

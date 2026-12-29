@@ -115,7 +115,7 @@ export async function run(mode,job,root,worker=invoke,signal=new AbortController
       timings[i].tokens=response?.tokens??null;
       signal.throwIfAborted();
       if(typeof text!=='string'||!text.trim()||Buffer.byteLength(text)>65536)throw Error('Invalid response');
-      await save(n+'-'+label+'.txt',text+'\n');
+      if(mode!=='opinion')await save(n+'-'+label+'.txt',text+'\n');
       return text;
     }));
     pair.forEach((v,i)=>results.push({name:names[i],phase:label,...timings[i],ok:v.status==='fulfilled',
@@ -123,6 +123,12 @@ export async function run(mode,job,root,worker=invoke,signal=new AbortController
     return pair;
   }
   const first=await phase('first',prompts);
+  // Neither draft is exposed in the output directory while the peer is running.
+  if(mode==='opinion'){
+    for(const [i,result] of first.entries()){
+      if(result.status==='fulfilled')await save(names[i]+'-first.txt',result.value+'\n');
+    }
+  }
   const firstMs=Math.round(performance.now()-start);
   const both=first.every(v=>v.status==='fulfilled');
   const oversize=mode==='exchange'&&both&&first.some(v=>Buffer.byteLength(v.value)>2048);
@@ -132,7 +138,9 @@ export async function run(mode,job,root,worker=invoke,signal=new AbortController
       JSON.stringify({own:first[i].value,peer:first[1-i].value})));
   }
   const complete=!signal.aborted&&results.every(v=>v.ok)&&results.length===(mode==='exchange'?4:2);
-  const report={mode,complete,results,firstMs,elapsedMs:Math.round(performance.now()-start),
+  const report={mode,complete,results,
+    ...(mode==='opinion'?{procedure:{sameInput:prompts[0]===prompts[1],peerDraftsSent:0,
+      savedAfterBothSettled:true,bothAnswered:both}}:{}),firstMs,elapsedMs:Math.round(performance.now()-start),
     firstTokens:summary(results.slice(0,2)),tokens:complete?summary(results):null,
     ...(oversize?{stop:'Draft over 2048 bytes. No exchange sent.'}:{})};
   await save('status.json',JSON.stringify(report,null,2)+'\n');

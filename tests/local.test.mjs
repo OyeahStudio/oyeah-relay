@@ -100,3 +100,18 @@ test('Claude login is verified before use, no identity or raw error exposed',asy
   assert.throws(()=>checkClaude(()=>({status:1,stdout:'private'})),/non verificabile/);
   assert.throws(()=>checkClaude(auth(0,false)),/non verificabile/);
 });
+test('opinion delays disk writes and does not include answers in status',async t=>{
+  const root=await temp(t);
+  const r=await run('opinion',{brief:'Neutral question'},root,async(n,input)=>{
+    assert.doesNotMatch(input,/CANARY/);
+    if(n==='claude'){
+      await new Promise(resolve=>setTimeout(resolve,60));
+      const [dir]=await readdir(root);
+      assert.deepEqual(await readdir(join(root,dir)),[]);
+    }
+    return 'CANARY-'+n;
+  });
+  assert.ok(r.complete && r.procedure.sameInput && r.procedure.bothAnswered);
+  assert.doesNotMatch(await readFile(join(r.dir,'status.json'),'utf8'),/CANARY|Neutral question/);
+  assert.equal(await readFile(join(r.dir,'codex-first.txt'),'utf8'),'CANARY-codex\n');
+});

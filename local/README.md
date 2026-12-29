@@ -58,3 +58,25 @@ For standalone text work, Relay asks Codex to skip its automatic skill catalog a
 On macOS open Confronta-Consumi.command. It runs the original four-call exchange with fresh random strings, then submits the same fictional Italian quality brief to the original and compact Codex profiles. The second test uses two additional Codex calls. Look for benchmark.json and quality.json in the newly created folders under your home directory. Keep these files private.
 
 The quality check covers supplier choice, cost, surplus, lateness, page fit, an unsupported claim and a short explanation. Read the explanations as well as the scores. One trial cannot establish equal performance on other work. The original published exchange did not pin the model or cache state. Compare input and output totals, cache reads and noncached input separately. Timing changes include network and provider variability.
+
+## Manual brief
+
+For work that needs context beyond a short update, supply an approved project snapshot only when needed. Include sources, reasons, constraints and open questions. Keep this out of automatic Sync. Never include a prior answer in an independent review.
+
+Run this example locally. The converter reads stdin and prints a draft. It never calls a model. Output may remain in terminal history. Use fictional or approved non-sensitive data only.
+
+```sh
+node local/brief.mjs marketing <<'JSON'
+{"approved":true,"question":"Draft one 9-second notebook video","facts":"Fictional example. The notebook lies flat.","constraints":"No durability claims","criteria":"Spontaneous recall of flat opening","dependencies":"Same landing page for both openings"}
+JSON
+```
+
+Use the inner brief for a single author. Only on an explicit request, change the mode to opinion, inspect the neutral inputs and submit the resulting JSON to the local opinion command. The approval flag is a manual declaration. The converter cannot reliably identify private data or bias. For a future third provider, manually use only this fictional example in a fresh session without connectors. Compare unsupported claims and missed constraints before considering integration. No third provider is enabled.
+
+Opinion gives both workers the same user input and waits for both to settle before writing answers. The status report records procedure only. Provider instructions and account state may differ. Separate temporary directories do not isolate OS permissions. A shared Drive review cannot provide the same delivery control.
+
+## Release checks
+
+Run from the root of a clean checkout. Use Node 26. Run `node tests/check.mjs`, `node --test tests/*.test.mjs` and `node local/preflight.mjs`. Inspect the exact diff and media manually. The allowlist and pattern checks cannot certify absence of secrets. Use only a reviewed commit with git archive. Verify actual connector grants per app and scheduled task, independent brief handling and a fictional Vault correction in both directions before release.
+
+`node local/compare30.mjs --live` makes 60 real Codex calls, alternating original and compact order across 30 synthetic questions. It reports exact-answer accuracy, paired regressions, elapsed milliseconds and reported tokens. A failed call or missing token count invalidates the run. Record CLI and model versions separately. Synthetic scores do not establish creative quality or Claude performance. Do not promote a profile if any correct answer regresses.

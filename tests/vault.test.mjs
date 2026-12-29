@@ -53,3 +53,17 @@ test('withdrawn, malformed and oversized records fail without stale fallback',as
 test('no remote dependencies, persistence, HTML injection or model invocation',()=>{
  assert.doesNotMatch(page('vault'),/fetch\(|XMLHttpRequest|localStorage|innerHTML|<script src|https?:|child_process/);
 });
+test('simulated handoff in both directions keeps the corrected fact only',async()=>{
+ for(const [a,b] of [['ChatGPT','Claude'],['Claude','ChatGPT']]){
+  function authored(f,author){
+   return {...f,name:f.name.replace('Claude',author),text:async()=>(await f.text()).replace('Claude',author)};
+  }
+  const first=authored(note(1,'root','ACTIVE A5'),a);
+  const next=authored(note(2,'000000000001','ACTIVE A4'),b);
+  const read=async files=>JSON.parse(await preview(catalog(files).tips,['memory-colour'])).records[0];
+  assert.equal((await read([first])).fact,'A5');
+  const current=await read([next,first]);
+  assert.equal(current.fact,'A4');
+  assert.equal(current.source,b);
+ }
+});

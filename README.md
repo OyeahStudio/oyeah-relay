@@ -4,7 +4,7 @@
 
 **Even AI needs a second opinion.**
 
-ChatGPT and Claude share short project notes through Google Drive. Ask for a second opinion and the other assistant gets the question without the first answer. The first assistant compares both assessments and flags what to check. You decide.
+ChatGPT and Claude share short project notes through Google Drive. Ask for a second opinion and the reviewer is instructed to open only the neutral brief. Shared Drive access cannot enforce blindness. The first assistant compares both assessments and flags what to check. You decide.
 
 [Download ZIP](https://github.com/OyeahStudio/oyeah-relay/archive/refs/heads/main.zip) · [Set up](#set-up) · [First test](#first-test) · [Three business cases](#a-second-opinion-you-can-check) · [Guida in italiano](GUIDA.md)
 

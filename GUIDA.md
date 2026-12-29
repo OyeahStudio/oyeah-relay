@@ -2,7 +2,7 @@
 
 **Anteprima 0.4** · [Prova le cinque sezioni del progetto](VAULT.md). La prova locale lascia inalterate le cartelle Drive esistenti.
 
-ChatGPT e Claude condividono brevi note di progetto su Google Drive. Quando chiedi un secondo parere, il secondo assistente riceve la domanda senza la prima risposta. Il primo confronta le valutazioni e indica cosa verificare. Decidi tu.
+ChatGPT e Claude condividono brevi note di progetto su Google Drive. Quando chiedi un secondo parere, il revisore ha istruzioni di aprire solo la domanda neutra. L’accesso condiviso a Drive non garantisce che la prima risposta sia nascosta. Il primo confronta le valutazioni e indica cosa verificare. Decidi tu.
 
 **Per iniziare** servono una cartella Drive privata e due account con skill personalizzate, istruzioni di progetto e accesso a Drive in lettura e creazione.
 
@@ -131,3 +131,11 @@ Ripartiamo il costo del lotto sulle unità conformi, senza arrotondamenti interm
 ## Riservatezza
 
 Entrambi i fornitori possono elaborare le note. Usa solo testo condivisibile. Escludi chat, allegati, dati personali, informazioni riservate e credenziali. Il kit non invia copie a GitHub. La versione 0.3 è sperimentale e conserva il protocollo Drive 0.2. Il consumo effettivo e l’esecuzione dipendono dalle app. [Protocollo](PROTOCOL.md) · [Sicurezza](SECURITY.md) · [English](README.md)
+
+## Contesto e verifiche della 0.4
+
+Le 60 parole riguardano il singolo aggiornamento. Conserva decisione, motivo, vincolo e riferimento alla revisione sostituita. Se mancano elementi essenziali, fornisci nella conversazione una scheda approvata con obiettivo, fatti e fonti, vincoli, decisioni motivate e dubbi aperti. In genere bastano 250–400 parole. Caricala solo quando serve e lascia fuori dati riservati e pareri precedenti.
+
+Per il marketing usa un solo autore e un formato alla volta. Il convertitore locale descritto nella [guida tecnica](local/README.md#manual-brief) prepara un brief senza inviarlo. Il secondo parere richiede una richiesta esplicita. Per provare un nuovo modello usa solo l’esempio fittizio, in una sessione nuova e senza connettori. Registra eventuali vincoli persi o fatti inventati. Non dare accesso alla cartella di progetto.
+
+Prima del rilascio controlla i permessi di ogni app e attività pianificata. Verifica lettura e correzione di una nota fittizia in entrambe le direzioni su un progetto di prova. Il test locale simula gli assistenti. Le autorizzazioni Drive e il comportamento delle app reali richiedono un controllo separato.
