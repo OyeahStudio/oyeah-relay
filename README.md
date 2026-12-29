@@ -8,29 +8,6 @@ ChatGPT and Claude share short project notes through Google Drive. Ask for a sec
 
 [Download ZIP](https://github.com/OyeahStudio/oyeah-relay/archive/refs/heads/prototype/relay-0.4.zip) · [Set up](#set-up) · [First test](#first-test) · [Three business cases](#a-second-opinion-you-can-check) · [Guida in italiano](GUIDA.md)
 
-## Relay 0.3 · Optional Mac scripts
-
-[Local setup and benchmark](local/README.md) · Requires Node.js 22+, Codex CLI and Claude Code with working logins. The Drive setup below remains optional for local runs.
-
-| Mode | CLI runs | What crosses between providers |
-| --- | ---: | --- |
-| Independent opinions | 2 | Neither sees the other answer |
-| Parallel work | 2 | Separate briefs, no draft sharing |
-| Exchange | Up to 4 | One revision each using both drafts |
-
-**Idle usage of the local scripts is zero model calls.** They exit after each run. Scheduled Drive checks are separate and may use quota. Sync shares short updates during project work, with no full conversation mirror or delivery guarantee. Local sessions receive only the supplied tasks and any explicitly exchanged drafts from Relay.
-
-### Measured on one Mac · 28 December 2026
-
-Both models returned the other model’s random test string correctly. The second row includes the first.
-
-| Work completed | Elapsed | Input | Cached within input | Output | Total tokens |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| Two independent drafts | 5.63 s | 13,361 | 7,424 | 20 | 13,381 |
-| Drafts plus mutual review | 9.47 s | 26,816 | 14,848 | 42 | 26,858 |
-
-Stopping after the first round would have avoided 13,477 tokens and 3.84 seconds in this test. Use it when you only need independent answers. Codex accounted for 26,447 tokens and Claude Code for 411 across all four runs. CLI context and different tokenizers affect these counts. This single synthetic run measures workload, not model efficiency, price or a typical speedup. [Reproduce the measurement](local/README.md#measurement-method). [Benchmark data](benchmarks/exchange-v1.json).
-
 ## What you need
 
 - ChatGPT and Claude accounts with custom skills, project instructions and Google Drive **read and create** access. Scheduled tasks and background access are optional for review follow-up. Check each account first. Some plans, workspaces and regions restrict these features.
@@ -39,11 +16,13 @@ Stopping after the first round would have avoided 13,477 tokens and 3.84 seconds
 
 ## Set up
 
-1. Extract the ZIP and open **setup.html** locally in a browser. The GitHub file preview will not run it.
-2. Paste the private folder URL and select **Generate files**. The offline page generates four files. The English and Italian interfaces produce the same instructions. Keep all four files private. The page cannot check Drive permissions.
-3. Install **SKILL.md** in both apps. In ChatGPT, open **Plugins → Skills → Add skill**. In Claude, open **Explore → Add → Upload plugin**. Labels may vary. Connect the same Drive account in both apps with the narrowest permissions that work.
-4. Paste **Project.txt** into the matching project's instructions in each app. Keep the same folder for both. Start a new project chat in each app and test with fictional data. Keep separate configurations isolated. If an app cannot scope the skill to the right project, use one project only.
-5. Run the other assistant’s task after a request. Return to the original chat and run the initiating task there to compare. Scheduled receivers are optional, consume quota and can flag a pending comparison. They cannot reconstruct a private first answer.
+Extract the ZIP and open **setup.html** locally in your browser. The GitHub preview cannot run the wizard.
+
+1. **Connect.** Connect the same Google Drive account in both apps. Create a private, empty folder you own and paste its link into the wizard. Leave Project Vault enabled for a new project.
+2. **Set up.** Download **SKILL.md** once and install it in both apps. Copy the instructions into two new projects, one in each app. Save and tick both boxes. Keep the file and instructions private.
+3. **Test.** Send the first prompt to ChatGPT, then the second to Claude in a fresh project chat. Enter only the code Claude returns. Verify that both links point to the same Drive file. The wizard compares the code locally. It cannot verify permissions, accounts or background tasks.
+
+If an app cannot scope different configurations, use only one project. Advanced settings include all four original files. See the example below for a separate review. Scheduled checks are optional and can use quota.
 
 **Upgrading** Finish old cases with their original instructions. Use an empty, private test folder for 0.4 and update both apps and receivers together. Do not mix protocols or migrate historical chats.
 
@@ -137,6 +116,29 @@ The model allocates the batch cost evenly across accepted units. There are no re
 **Creative decision.** Test the second line first for this film. Reserve the first for a campaign about leaving work behind. These are working lines, with no claim of originality or clearance.
 
 **Test before spending.** Show identical footage with one randomly assigned ending per viewer, without a logo. Ask “What did the person choose, and why?” Count spontaneous mentions of a deliberate detour and record misreadings. If both groups think the person got lost, recut the turn before testing more copy. Only a confirmed decision belongs in Sync.
+
+## Relay 0.3 · Optional Mac scripts
+
+[Local setup and benchmark](local/README.md) · Requires Node.js 22+, Codex CLI and Claude Code with working logins. The Drive setup below remains optional for local runs.
+
+| Mode | CLI runs | What crosses between providers |
+| --- | ---: | --- |
+| Independent opinions | 2 | Neither sees the other answer |
+| Parallel work | 2 | Separate briefs, no draft sharing |
+| Exchange | Up to 4 | One revision each using both drafts |
+
+**Idle usage of the local scripts is zero model calls.** They exit after each run. Scheduled Drive checks are separate and may use quota. Sync shares short updates during project work, with no full conversation mirror or delivery guarantee. Local sessions receive only the supplied tasks and any explicitly exchanged drafts from Relay.
+
+### Measured on one Mac · 28 December 2026
+
+Both models returned the other model’s random test string correctly. The second row includes the first.
+
+| Work completed | Elapsed | Input | Cached within input | Output | Total tokens |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Two independent drafts | 5.63 s | 13,361 | 7,424 | 20 | 13,381 |
+| Drafts plus mutual review | 9.47 s | 26,816 | 14,848 | 42 | 26,858 |
+
+Stopping after the first round would have avoided 13,477 tokens and 3.84 seconds in this test. Use it when you only need independent answers. Codex accounted for 26,447 tokens and Claude Code for 411 across all four runs. CLI context and different tokenizers affect these counts. This single synthetic run measures workload, not model efficiency, price or a typical speedup. [Reproduce the measurement](local/README.md#measurement-method). [Benchmark data](benchmarks/exchange-v1.json).
 
 ## If something stops
 

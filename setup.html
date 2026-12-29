@@ -5,36 +5,43 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Set up Relay — Oyeah Labs</title>
 <style>
-*{box-sizing:border-box}body{margin:0 auto;width:min(90%,880px);font:18px/1.45 "Helvetica Neue",Helvetica,Arial,sans-serif;color:#20231e;background:white;padding:2rem 0 5rem}
-header{display:flex;justify-content:space-between;font-weight:bold;border-bottom:1px solid;padding-bottom:1rem;font-size:1rem}
-h1{font-size:clamp(3.2rem,10vw,6.8rem);letter-spacing:-.06em;line-height:1;margin:3rem 0 1rem}
-p{max-width:60ch}label,h2{display:block;font-weight:bold;font-size:1.55rem;letter-spacing:-.03em;margin:2.4rem 0 .6rem}
-input,button,textarea{font:inherit;color:inherit;border:1px solid;border-radius:0;padding:.85rem}input,textarea{width:100%}textarea{font:14px/1.5 monospace;resize:vertical}
-button{background:#20231e;color:#d0ff86;cursor:pointer;margin:.7rem .4rem 0 0;font-weight:bold}button:hover{background:#d0ff86;color:#20231e}button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #164abd;outline-offset:3px}
-small{display:block;margin-top:8px}#error{color:#97251d}summary{cursor:pointer;padding:1rem 0}article{border-top:1px solid;margin-top:2rem}
-.modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:1px;background:#20231e;border:1px solid;margin:2rem 0}
-.modes div{padding:1.2rem;background:#f4f6f1}.modes div:first-child{background:#d0ff86}
-.modes strong{display:block;font-size:1.25rem}.modes small{margin-top:.35rem}
-header{align-items:center}header button{font-size:.9rem;margin:0;padding:.4rem .8rem}button,summary{overflow-wrap:anywhere}
-.vault{border-block:1px solid;padding:1rem 0}.vault label{font-size:1.15rem;margin:0}.vault input{width:auto;accent-color:#20231e;transform:scale(1.25)}.vault a{display:inline-block;color:inherit;margin-top:.7rem;font-size:1rem}
+*{box-sizing:border-box}body{margin:0 auto;width:min(90%,900px);font:17px/1.45 "Helvetica Neue",Arial,sans-serif;color:#1b201b;background:#fcfcf9;padding:30px 0 64px}header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header{border-bottom:1px solid;padding-bottom:18px}strong{font-size:21px;letter-spacing:-.04em}small,footer,summary{font-size:14px}small,footer{color:#4b5448}nav{display:flex;gap:6px;margin:32px 0}nav span{flex:1;background:#e8ebe4;font-weight:600;padding:12px;font-size:15px}nav [aria-current]{background:#ceff85}nav .past{background:#1b201b;color:white}h1{font-size:clamp(39px,6.4vw,70px);letter-spacing:-.055em;line-height:1.04;margin:36px 0 18px;overflow-wrap:anywhere}h2{font-size:22px;letter-spacing:-.035em;margin:0}p{max-width:67ch;margin:12px 0 18px}article{background:white;border:1px solid #d5d9d1;padding:clamp(16px,3vw,30px);margin:18px 0}input,button,textarea{font:inherit;color:inherit;padding:13px;border:1px solid;border-radius:4px}input:not([type=checkbox]),textarea{width:100%;margin:8px 0}input[type=checkbox]{width:20px;height:20px;vertical-align:middle;accent-color:#26381c;margin:0 10px 0 0}label{display:block;font-weight:600;margin:12px 0}button{background:#1b201b;color:#ceff85;cursor:pointer;font-weight:600;padding-inline:20px}button:hover{background:#ceff85;color:#1b201b}button.light{background:transparent;color:inherit;border-color:#aaa}button.light:hover{background:#edf0e9}button:disabled{background:#e8ebe4;color:#676e62;cursor:default;border-color:transparent}summary,a{cursor:pointer;color:inherit;text-underline-offset:3px}summary{font-weight:bold}details{margin:18px 0}textarea{font:14px/1.45 monospace;resize:vertical}footer{margin-top:38px;border-top:1px solid #cdd2c7;padding-top:16px}button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #164abd;outline-offset:3px}[role=alert]{color:#a12920}[role=status]{font-weight:bold;margin:10px 0}#result.ok{background:#ceff85;padding:14px}#result.bad{color:#a12920}#folder{font-size:16px}#lang{padding:7px 12px}.actions{display:flex;gap:10px;flex-wrap:wrap}#files button{margin-bottom:6px;font-size:14px}h1:focus{outline:none}@media(max-width:540px){body{font-size:16px;padding-top:16px}nav{margin:20px 0}nav span{font-size:13px;padding:9px 5px;text-align:center}h1{margin-top:22px}.row button,.actions button{flex:auto}header small{display:none}footer{align-items:flex-start}}
 </style></head>
-<body><header><span>Oyeah Labs</span><span>Relay / 0.4 beta</span><button type="button" id="lang" lang="it">Italiano</button></header>
-<main><h1 id="heading">Set up Relay.</h1>
-<section class="modes">
-<div><strong id="sync">Sync · Always on</strong><small id="syncHint">In the configured project, share confirmed changes as you work. Up to 60 words per update. No idle polling.</small></div>
-<div><strong id="so">Second Opinion · On request</strong><small id="soHint">Ask for a second opinion on one question. Keep the first answer in the original chat. Return there to compare after review.</small></div>
-</section>
-<div class="vault"><label for="enableVault"><input type="checkbox" id="enableVault"> <span id="vaultTitle">Add the five project sections</span></label>
-<small id="vaultInfo">Identity · Memory · Projects · Skills · Artifacts. Optional. Keep the same private folder. No migration or extra polling.</small>
-<a id="vaultDemo" href="vault.html">Try the offline example ↗</a></div>
-<p id="info">Use a private Drive folder you own per project. Start with an empty folder dedicated to 0.4. Connect the same account to both assistants. Both providers can process shared notes.</p>
-<p id="local">Check the Drive permissions granted to each app and scheduled task. A folder ID does not limit account access. This offline page cannot verify permissions or install anything. Keep the generated files private.</p>
-<form id="setup"><label id="folderLabel" for="folder">Folder link or ID</label>
+<body>
+<header><strong>↗ Relay <small> / 0.4 beta</small></strong><button class="light" id="lang" type="button">Italiano</button></header>
+<nav><span id="s1"></span><span id="s2"></span><span id="s3"></span></nav>
+<main>
+<section id="step1">
+<h1 id="h1" tabindex="-1"></h1><p id="lead"></p>
+<form id="setup" novalidate>
+<article><h2 id="drive"></h2><p id="create"></p>
+<label for="folder" id="folderLabel"></label>
 <input id="folder" required autocomplete="off" spellcheck="false" maxlength="500" placeholder="https://drive.google.com/drive/folders/…" aria-describedby="hint error">
-<small id="hint">Use the address bar in Drive. No passwords, keys or tokens.</small>
-<p role="alert" id="error"></p><button id="submit">Generate files</button></form>
-<section hidden id="results" aria-live="polite"><h2 tabindex="-1" id="ready">Your setup files</h2>
-<p id="install">Install SKILL.md in both apps. Paste Project.txt into the matching project instructions in each app. Replace older Relay rules. For automatic follow-up only, use the two task files. See README.md.</p><div id="files"></div></section></main>
+<small id="hint"></small><div role="alert" id="error"></div>
+<details><summary id="opts"></summary><label><input id="enableVault" type="checkbox" checked><span id="vaultTitle"></span></label><p id="vaultInfo"></p><a id="vaultDemo" href="vault.html" target="_blank" rel="noopener"></a></details></article>
+<div class="row"><a href="https://drive.google.com/drive/my-drive" rel="noopener noreferrer" target="_blank" id="openDrive"></a><button id="submit"></button></div>
+</form></section>
+<section id="step2" hidden>
+<h1 id="h2" tabindex="-1"></h1><p id="both"></p>
+<article><h2 id="install"></h2><p id="how"></p><button id="download"></button><details><summary id="inspect"></summary><textarea id="skill" rows="8" readonly aria-label="SKILL.md"></textarea></details></article>
+<article><h2 id="paste"></h2><p id="where"></p><button id="copy"></button><details id="view"><summary id="see"></summary><textarea id="project" readonly rows="6" aria-label="Project.txt"></textarea></details>
+<label><input type="checkbox" id="gpt">ChatGPT <span id="done1"></span></label>
+<label><input type="checkbox" id="claude">Claude <span id="done2"></span></label></article>
+<div class="row"><button class="light" id="back"></button><button id="next" disabled></button></div>
+<details><summary id="advanced"></summary><p id="taskInfo"></p><div id="files"></div></details>
+</section>
+<section id="step3" hidden>
+<h1 id="h3" tabindex="-1"></h1><p id="check"></p>
+<article><h2>01 / ChatGPT</h2><p id="write"></p><button id="copyWrite"></button>
+<details id="viewWrite"><summary id="inspectWrite"></summary><textarea id="writer" rows="4" readonly aria-label="ChatGPT"></textarea></details></article>
+<article><h2>02 / Claude</h2><p id="read"></p><button id="copyRead"></button>
+<details id="viewRead"><summary id="inspectRead"></summary><textarea id="reader" rows="4" readonly aria-label="Claude"></textarea></details>
+<form id="verify"><label id="codeLabel" for="answer"></label><input id="answer" placeholder="XXXX-XXXX" autocomplete="off" spellcheck="false" maxlength="24"><button id="compare"></button><div role="status" id="result"></div></form></article>
+<div class="row"><button class="light" id="previous"></button><button id="again"></button></div>
+<details><summary id="help"></summary><p id="tips"></p></details>
+</section>
+<div role="status" id="feedback"></div></main>
+<footer><span id="privacy"></span><a id="guide" href="README.md"></a></footer>
 <script id="generator">
 'use strict';
 function folderID(value) {
@@ -89,35 +96,119 @@ ${receive}
 const task=author=>`You are ${author}. Run the receiving phase of Oyeah Relay only. Never initiate a request. Use only Google Drive.\n\n${rules}\n\n${receive}\n`;
 return {'SKILL.md':skill,'Project.txt':project,'ChatGPT-task.txt':task('ChatGPT'),'Claude-task.txt':task('Claude')};
 }
-</script>
-<script>
+</script><script>
+'use strict';
 const el=id=>document.getElementById(id);
-const it={vaultTitle:'Aggiungi le cinque sezioni del progetto',vaultInfo:'Identity · Memory · Projects · Skills · Artifacts. Facoltative, nella stessa cartella privata. Nessuna migrazione o controllo aggiuntivo in background.',vaultDemo:'Prova l’esempio offline ↗',lang:'English',heading:'Configura Relay.',sync:'Sync · Sempre attivo',syncHint:'Nel progetto configurato condividi le modifiche confermate mentre lavori. Fino a 60 parole per nota. Nessun controllo a vuoto per il sync.',so:'Second Opinion · Su richiesta',soHint:'Chiedi un secondo parere per un singolo quesito. La prima risposta rimane nella chat iniziale. Tornaci dopo il parere per il confronto.',info:'Usa una cartella Drive privata di tua proprietà per progetto. Parti da una cartella vuota dedicata alla 0.4. Collega lo stesso account a entrambi gli assistenti. Entrambi i fornitori possono elaborare le note condivise.',local:'Controlla i permessi Drive di ogni app e attività pianificata. L’ID della cartella non limita l’accesso all’account. Questa pagina funziona offline. Non verifica i permessi e non installa nulla. Tieni privati i file generati.',folderLabel:'Link o ID della cartella',hint:'Usa la barra degli indirizzi di Drive. Escludi password, chiavi e token.',submit:'Genera file',ready:'File di configurazione',install:'Installa SKILL.md in entrambe le app. Incolla Project.txt nelle istruzioni del progetto corrispondente in ciascuna app. Sostituisci le vecchie regole di Relay. Usa i due file delle attività solo per seguire automaticamente i casi aperti. Leggi GUIDA.md.'};
-const en=Object.fromEntries(Object.keys(it).map(k=>[k,el(k).textContent]));
-let italian=false;
-el('lang').onclick=()=>{
- italian=!italian;
- document.documentElement.lang=italian?'it':'en';
- el('lang').lang=italian?'en':'it';
- document.title=italian?'Configura Relay — Oyeah Labs':'Set up Relay — Oyeah Labs';
- for(const [k,v] of Object.entries(italian?it:en))el(k).textContent=v;
- if(!el('results').hidden||el('error').textContent)render();
+let it=/^it/i.test(navigator.language),step=1,output,code='',topic='',revision=0;
+const t=(a,b)=>it?b:a;
+const labels={
+ s1:['01 Connect','01 Collega'],s2:['02 Set up','02 Configura'],s3:['03 Test','03 Verifica'],
+ h1:['One shared folder.','Una cartella per due app.'],
+ lead:['Connect the same Google Drive account in ChatGPT and Claude. Both apps need skills, project instructions and access to read and create files.','Collega lo stesso account Google Drive in ChatGPT e Claude. Entrambe le app devono supportare skill e istruzioni di progetto e poter leggere e creare file.'],
+ drive:['Create a private folder','Crea una cartella privata'],
+ create:['Create an empty folder in My Drive for one test project. Keep access restricted to you. Copy the address from the browser.','Crea una cartella vuota nel tuo Drive per un progetto di prova. Mantieni l’accesso limitato solo a te. Copia l’indirizzo dalla barra del browser.'],
+ folderLabel:['Google Drive folder link','Link della cartella Google Drive'],
+ hint:['A folder ID works too. Never paste passwords or access tokens. The link does not limit either app’s permissions.','Va bene anche l’ID della cartella. Evita password e token. Il link non limita i permessi delle app.'],
+ opts:['Memory settings','Opzioni memoria'],vaultTitle:['Use Project Vault','Usa Project Vault'],
+ vaultInfo:['Organize notes by topic and check revisions. Leave on for a new project.','Organizza le note per argomento e controlla le revisioni. Consigliato per i nuovi progetti.'],
+ vaultDemo:['See an offline example ↗','Guarda un esempio offline ↗'],openDrive:['Open Google Drive ↗','Apri Google Drive ↗'],submit:['Set up Relay →','Configura Relay →'],
+ h2:['One file for both apps.','Un file per entrambe le app.'],
+ both:['Use a new project in each app. Keep the file and instructions private. Both providers may process notes.','Usa un nuovo progetto in ciascuna app. Tieni privati il file e le istruzioni. Entrambi i fornitori possono elaborare le note.'],
+ install:['1. Add the same skill twice','1. Installa la stessa skill nelle due app'],
+ how:['In ChatGPT open Plugins → Skills → Add skill. In Claude open Explore → Add → Upload plugin. Choose the file downloaded here in both apps.','In ChatGPT vai su Plugin → Skill → Aggiungi skill. In Claude vai su Esplora → Aggiungi → Carica plugin. In entrambe le app seleziona il file scaricato qui.'],
+ download:['Download SKILL.md','Scarica SKILL.md'],inspect:['Inspect the file','Leggi il file'],
+ paste:['2. Link the projects','2. Collega i progetti'],
+ where:['Copy once. Paste into the project instructions in both apps and save. Check each box once you have added the skill and saved the instructions.','Copia una volta. Incolla nelle istruzioni del progetto in entrambe le app e salva. Spunta ogni app dopo aver installato la skill e salvato le istruzioni.'],
+ copy:['Copy instructions','Copia istruzioni'],see:['View instructions','Mostra istruzioni'],done1:['ready','configurato'],done2:['ready','configurato'],
+ back:['← Folder','← Cartella'],next:['Test the connection →','Prova lo scambio →'],
+ advanced:['Advanced · manual files and scheduled checks','Avanzate · file manuali e controlli programmati'],
+ taskInfo:['Optional. Each task checks open reviews in its own app. Scheduling may use quota. Return to the original chat for the final comparison.','Facoltativo. Ogni attività controlla i pareri aperti nella rispettiva app. La pianificazione può consumare quota. Per il confronto finale torna nella chat iniziale.'],
+ h3:['Check the handoff.','Verifica lo scambio.'],
+ check:['This test creates a fictional note in Drive and uses both accounts. Start a new chat inside each project.','La prova crea una nota fittizia su Drive e usa la quota dei due account. Apri una nuova chat dentro ciascun progetto.'],
+ write:['Send the first message. Wait for a verified Drive link. Keep the code in this chat only.','Invia il primo messaggio. Attendi il link verificato alla nota su Drive. Lascia il codice in questa chat.'],
+ read:['Send only the second message in Claude. Check the source link and enter the code Claude returns.','Invia a Claude solo il secondo messaggio. Controlla il link alla fonte e inserisci il codice ricevuto.'],
+ copyWrite:['Copy for ChatGPT','Copia per ChatGPT'],copyRead:['Copy for Claude','Copia per Claude'],inspectWrite:['Show message','Mostra messaggio'],inspectRead:['Show message','Mostra messaggio'],
+ codeLabel:['Code from Claude','Codice restituito da Claude'],compare:['Check code','Verifica codice'],previous:['← Setup','← Configurazione'],again:['New test','Nuova prova'],
+ help:['Need help?','Problemi con la prova?'],tips:['Check the connected accounts, folder, permissions and installed skill. If the note already exists, retry only the second message. Never share credentials.','Controlla account, cartella, permessi e skill installata. Se la nota è già presente, riprova solo il secondo messaggio. Non condividere credenziali.'],
+ privacy:['Local setup · No account access or permission checks','Configurazione locale · Nessun accesso agli account o verifica dei permessi'],guide:['Guide ↗','Guida ↗']
 };
-function reset(){el('files').replaceChildren();el('results').hidden=true;el('error').textContent=''}
-el('enableVault').addEventListener('change',reset);
-el('folder').addEventListener('input',reset);
-el('setup').addEventListener('submit',e=>{e.preventDefault();render()});
-function render(){
- reset();
- let output;
- try{output=generate(el('folder').value,el('enableVault').checked)}catch{el('error').textContent=italian?'Inserisci un link alla cartella di Google Drive o un ID valido.':'Enter a Google Drive folder URL or a valid folder ID.';return}
- for(const [name,text] of Object.entries(output)){
- const row=document.createElement('article'),button=document.createElement('button'),details=document.createElement('details'),label=document.createElement('summary'),area=document.createElement('textarea');
- button.textContent=(italian?'Scarica ':'Download ')+name;
- button.onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'text/plain;charset=utf-8'}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)};
- label.textContent=(italian?'Leggi o copia ':'View or copy ')+name;area.rows=10;area.value=text;area.readOnly=true;area.setAttribute('aria-label',name);area.onclick=()=>area.select();
- details.append(label,area);row.append(button,details);el('files').append(row);
- }
- el('results').hidden=false;el('ready').focus();
+function translate(){
+ document.documentElement.lang=t('en','it');document.title=t('Set up Relay','Configura Relay');
+ for(const [k,v] of Object.entries(labels))el(k).textContent=t(...v);
+ el('lang').textContent=t('Italiano','English');el('guide').href=t('README.md','GUIDA.md');
+ el('feedback').textContent='';
+ if(code)messages();
+ if(el('result').textContent)compare();
 }
+function show(n){
+ step=n;revision++;for(const id of ["copy","copyWrite","copyRead"])el(id).textContent=t(...labels[id]);
+ for(let i=1;i<=3;i++){
+  el('step'+i).hidden=i!==n;const mark=el('s'+i);
+  mark.classList.toggle('past',i<n);
+  if(i===n)mark.setAttribute('aria-current','step');else mark.removeAttribute('aria-current');
+ }
+ el('feedback').textContent='';el('h'+n).focus();window.scrollTo(0,0);
+}
+function clear(){
+ output=null;revision++;code='';
+ for(const k of ['skill','project','writer','reader','answer'])el(k).value='';
+ for(const k of ['error','result','feedback'])el(k).textContent='';
+ el('folder').removeAttribute('aria-invalid');
+ el('files').replaceChildren();el('claude').checked=el('gpt').checked=false;el('next').disabled=true;
+}
+function download(name){
+ const link=document.createElement('a');link.download=name;
+ link.href=URL.createObjectURL(new Blob([output[name]],{type:'text/plain;charset=utf-8'}));
+ link.click();setTimeout(()=>URL.revokeObjectURL(link.href),3000);
+}
+function copy(id,area,details){
+ el(id).onclick=async()=>{
+  const current=revision;
+  try{
+   await navigator.clipboard.writeText(el(area).value);
+   if(revision===current)el(id).textContent=t('Copied ✓','Copiato ✓');
+  }catch{
+   if(revision!==current)return;
+   el(details).open=true;el(area).focus();el(area).select();
+   el(id).textContent=t('Copy the selected text','Copia il testo selezionato');
+  }
+  setTimeout(()=>{if(revision===current)el(id).textContent=t(...labels[id])},2400);
+ };
+}
+function messages(){
+ const key=topic;
+ el('writer').value=t('Relay Sync TEST only, no project effect. Confirm and save a new fictional catalog code in the configured private folder. Use topic ','Solo TEST Relay Sync, senza effetti sul progetto. Confermo e chiedo di salvare un nuovo codice di catalogo fittizio nella cartella privata configurata. Usa argomento ')+(el('enableVault').checked?'memory-test'+key+'-root':'test'+key)+'. '+t('Code ','Codice ')+code+'. '+t('Cite the verified Drive link.','Cita il link Drive verificato.');
+ el('reader').value=t('Relay Sync TEST only. Read the latest fictional catalog code for topic ','Solo TEST Relay Sync. Recupera il codice di catalogo fittizio più recente per l’argomento ')+(el('enableVault').checked?'memory-test':'test')+key+t(' in the configured private folder. Return the exact code and verified source link. Do not write anything.',' nella cartella privata configurata. Restituisci codice esatto e link alla fonte verificata. Non scrivere file.');
+}
+function start(){
+ const rand=()=>crypto.getRandomValues(new Uint16Array(1))[0].toString(16).padStart(4,'0').toUpperCase();
+ topic=(rand()+rand()).toLowerCase();code=rand()+'-'+rand();messages();el('answer').value='';el('result').textContent='';el('result').className='';
+ el('viewRead').open=el('viewWrite').open=false;show(3);translate();
+}
+function compare(){
+ const ok=!!code&&el('answer').value.trim().toUpperCase()===code;
+ el('result').className=ok?'ok':'bad';
+ el('result').textContent=ok?t('Code matches. Confirm both links point to the same Drive file. This checks one direction only.','Il codice coincide. Verifica che i due link puntino allo stesso file Drive. La prova copre una sola direzione.'):t('Code mismatch. Paste just the code from Claude, including the hyphen.','Il codice non coincide. Incolla solo il codice ricevuto da Claude, con il trattino.');
+}
+el('lang').onclick=()=>{it=!it;translate()};
+el('folder').oninput=el('enableVault').onchange=clear;
+el('setup').onsubmit=e=>{
+ e.preventDefault();
+ try{output=generate(el('folder').value,el('enableVault').checked)}catch{
+  el('error').textContent=t('Use the Drive folder address or its ID. Remove extra parameters.','Usa l’indirizzo della cartella Drive o il suo ID. Rimuovi i parametri aggiuntivi.');el('folder').setAttribute('aria-invalid','true');el('folder').focus();return;
+ }
+ el('skill').value=output['SKILL.md'];el('project').value=output['Project.txt'];
+ el('files').replaceChildren();
+ for(const name of Object.keys(output)){
+  const b=document.createElement('button');b.className='light';b.textContent='↓ '+name;b.onclick=()=>download(name);el('files').append(b,document.createTextNode(' '));
+ }
+ show(2);translate();
+};
+el('download').onclick=()=>download('SKILL.md');
+el('gpt').onchange=el('claude').onchange=()=>el('next').disabled=!(el('gpt').checked&&el('claude').checked);
+el('back').onclick=()=>show(1);el('next').onclick=()=>code?show(3):start();el('previous').onclick=()=>show(2);el('again').onclick=start;
+el('answer').oninput=()=>{el('result').textContent='';el('result').className=''};
+el('verify').onsubmit=e=>{e.preventDefault();compare()};
+copy('copy','project','view');copy('copyWrite','writer','viewWrite');copy('copyRead','reader','viewRead');
+translate();show(1);
 </script></body></html>

@@ -8,36 +8,15 @@ ChatGPT e Claude condividono brevi note di progetto su Google Drive. Quando chie
 
 [Scarica lo ZIP](https://github.com/OyeahStudio/oyeah-relay/archive/refs/heads/prototype/relay-0.4.zip) · [Configurazione](#configurazione) · [Prima prova](#prima-prova) · [Tre casi aziendali](#un-lancio-tre-decisioni) · [English](README.md)
 
-## Relay 0.3 · Opzione per Mac
-
-[Avvio e misurazione](local/README.md) · Servono Node.js 22 o successivo, Codex CLI e Claude Code autenticati. Puoi usare gli strumenti locali senza collegare Drive.
-
-| Modalità | Avvii delle CLI | Condivisione |
-| --- | ---: | --- |
-| Pareri indipendenti | 2 | Stessa domanda, risposte separate |
-| Lavoro parallelo | 2 | Due incarichi separati |
-| Scambio | Fino a 4 | Entrambi leggono le due bozze e le rivedono una volta |
-
-**A riposo gli script locali fanno zero chiamate ai modelli.** I controlli programmati di Drive sono separati e possono consumare quota. Sync condivide brevi aggiornamenti durante il lavoro. Non copia le conversazioni e non conferma la lettura. Le sessioni locali ricevono da Relay i compiti inseriti e le sole bozze di cui autorizzi lo scambio.
-
-### Prova su un Mac · 28 dicembre 2026
-
-Entrambi i modelli hanno restituito il codice casuale dell’altro. La seconda riga include la prima.
-
-| Lavoro svolto | Tempo | Input | Di cui da cache | Output | Token totali |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| Due bozze indipendenti | 5,63 s | 13.361 | 7.424 | 20 | 13.381 |
-| Bozze e revisione reciproca | 9,47 s | 26.816 | 14.848 | 42 | 26.858 |
-
-In questa prova fermarsi al primo turno avrebbe evitato 13.477 token e 3,84 secondi. Conviene quando bastano due risposte indipendenti. Sulle quattro esecuzioni Codex ha registrato 26.447 token e Claude Code 411. I conteggi dipendono anche dal contesto delle CLI e dai diversi sistemi di tokenizzazione. Una singola prova sintetica non permette di confrontare l’efficienza dei modelli, stimare il prezzo o prevedere il tempo medio. [Come ripetere la prova](local/README.md#misurare-lo-scambio). [Dati della prova](benchmarks/exchange-v1.json).
-
 ## Configurazione
 
-1. Crea una cartella Drive privata, vuota e di tua proprietà per un progetto di prova. Usa lo stesso account Drive in entrambe le app. Limita i permessi allo stretto necessario.
-2. Estrai lo ZIP e apri **setup.html** nel browser. Seleziona **Italiano**, incolla il link alla cartella e premi **Genera file**. Le due interfacce generano le stesse istruzioni in inglese. La pagina lavora offline e non può verificare i permessi. Tieni privati tutti e quattro i file.
-3. Installa **SKILL.md** in entrambe le app. Su ChatGPT vai in **Plugin → Skill → Aggiungi skill**. Su Claude vai in **Esplora → Aggiungi → Carica plugin**. Le voci possono variare.
-4. Incolla **Project.txt** nelle istruzioni del progetto corrispondente in ciascuna app. Apri una nuova chat di progetto per ciascun assistente. Se l’app non distingue le configurazioni, usa un solo progetto.
-5. Esegui il file del destinatario dopo la richiesta. Per il confronto finale torna nella chat iniziale ed esegui il file di chi ha aperto il caso. I controlli programmati sono facoltativi, possono consumare quota e segnalano confronti in attesa.
+Estrai lo ZIP e apri **setup.html** nel browser. Il configuratore funziona in locale. Per iniziare bastano tre passaggi.
+
+1. **Collega.** Collega lo stesso account Drive in entrambe le app. Crea una cartella privata vuota di tua proprietà e incolla il link nel configuratore. Per un progetto nuovo lascia attivo Project Vault.
+2. **Configura.** Scarica **SKILL.md** una volta e installalo in entrambe le app. Copia le istruzioni e incollale nelle impostazioni di due nuovi progetti, uno per app. Salva e spunta le due caselle. Conserva file e istruzioni in privato.
+3. **Verifica.** Invia il primo messaggio a ChatGPT, poi il secondo a Claude in una chat nuova. Inserisci solo il codice restituito da Claude. Controlla che i link indichino lo stesso file. La pagina confronta il codice in locale. Non accede agli account né verifica permessi o attività in background.
+
+Se un’app non separa le configurazioni, limita la prova a un progetto. Le opzioni avanzate includono i quattro file originali. Per un secondo parere segui la prova qui sotto. I controlli programmati sono facoltativi e possono consumare quota.
 
 **Aggiornamento** Chiudi i casi precedenti col vecchio protocollo. Usa una cartella di prova vuota e privata. Aggiorna entrambe le app e le attività insieme. Non mescolare versioni.
 
@@ -127,6 +106,29 @@ Ripartiamo il costo del lotto sulle unità conformi, senza arrotondamenti interm
 **Scelta creativa.** Per questo film proverei prima la seconda. Terrei la prima per una campagna sulla libertà dopo il lavoro. Sono proposte di prova, senza verifiche di originalità o disponibilità.
 
 **Test prima di investire.** Mostrare lo stesso montaggio senza logo, assegnando a caso una sola frase a ogni spettatore. Chiedere «Che cosa ha scelto di fare e perché?». Contare chi riconosce spontaneamente una deviazione volontaria e annotare i fraintendimenti. Se entrambi i gruppi pensano che la persona si sia persa, rimontare la scena prima di cambiare di nuovo le parole. Solo la decisione confermata entra in Sync.
+
+## Relay 0.3 · Opzione per Mac
+
+[Avvio e misurazione](local/README.md) · Servono Node.js 22 o successivo, Codex CLI e Claude Code autenticati. Puoi usare gli strumenti locali senza collegare Drive.
+
+| Modalità | Avvii delle CLI | Condivisione |
+| --- | ---: | --- |
+| Pareri indipendenti | 2 | Stessa domanda, risposte separate |
+| Lavoro parallelo | 2 | Due incarichi separati |
+| Scambio | Fino a 4 | Entrambi leggono le due bozze e le rivedono una volta |
+
+**A riposo gli script locali fanno zero chiamate ai modelli.** I controlli programmati di Drive sono separati e possono consumare quota. Sync condivide brevi aggiornamenti durante il lavoro. Non copia le conversazioni e non conferma la lettura. Le sessioni locali ricevono da Relay i compiti inseriti e le sole bozze di cui autorizzi lo scambio.
+
+### Prova su un Mac · 28 dicembre 2026
+
+Entrambi i modelli hanno restituito il codice casuale dell’altro. La seconda riga include la prima.
+
+| Lavoro svolto | Tempo | Input | Di cui da cache | Output | Token totali |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Due bozze indipendenti | 5,63 s | 13.361 | 7.424 | 20 | 13.381 |
+| Bozze e revisione reciproca | 9,47 s | 26.816 | 14.848 | 42 | 26.858 |
+
+In questa prova fermarsi al primo turno avrebbe evitato 13.477 token e 3,84 secondi. Conviene quando bastano due risposte indipendenti. Sulle quattro esecuzioni Codex ha registrato 26.447 token e Claude Code 411. I conteggi dipendono anche dal contesto delle CLI e dai diversi sistemi di tokenizzazione. Una singola prova sintetica non permette di confrontare l’efficienza dei modelli, stimare il prezzo o prevedere il tempo medio. [Come ripetere la prova](local/README.md#misurare-lo-scambio). [Dati della prova](benchmarks/exchange-v1.json).
 
 ## Riservatezza
 

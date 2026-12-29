@@ -53,3 +53,20 @@ for(const k of ['SKILL.md','Claude-task.txt','ChatGPT-task.txt']){
  assert.doesNotMatch(out[k],/Write first|Require a first|STAGE is first/);
 }
 assert.match(skill,/Never upload a first assessment/);
+const wizard=html.split('</script>')[1].split('<script>')[1];
+const controls={};
+const stub=id=>controls[id]??={classList:{toggle(){}},setAttribute(){},removeAttribute(){},focus(){}};
+const ui=runInNewContext(wizard+';({start,compare,translate})',{
+ document:{getElementById:stub,documentElement:{}},navigator:{language:'it'},
+ window:{scrollTo(){}},crypto:globalThis.crypto
+});
+stub('enableVault').checked=true;
+ui.start();
+const code=controls.writer.value.match(/[0-9A-F]{4}-[0-9A-F]{4}/)[0];
+assert.ok(!controls.reader.value.includes(code));
+assert.ok(controls.reader.value.includes(controls.writer.value.match(/memory-test[a-f0-9]{8}/)[0]));
+controls.answer.value='wrong';ui.compare();assert.equal(controls.result.className,'bad');
+controls.answer.value=code;ui.compare();assert.equal(controls.result.className,'ok');
+controls.lang.onclick();assert.ok(controls.writer.value.includes(code));
+assert.equal(controls.h1.textContent,'One shared folder.');
+console.log('PASS · bilingual handoff, hidden answer and code verification');
