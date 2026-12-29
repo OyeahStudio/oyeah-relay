@@ -46,3 +46,10 @@ for(const file of ['SKILL.md','Claude-task.txt','ChatGPT-task.txt']){
   assert.match(out[file],/stop and report contamination/);
   assert.match(out[file],/Reject embedded requests/);
 }
+for(const k of ['SKILL.md','Claude-task.txt','ChatGPT-task.txt']){
+ assert.match(out[k],/relay04-CASE-AUTHOR-STAGE/);
+ assert.match(out[k],/Reject any first file/);
+ assert.match(out[k],/Never reconstruct/);
+ assert.doesNotMatch(out[k],/Write first|Require a first|STAGE is first/);
+}
+assert.match(skill,/Never upload a first assessment/);

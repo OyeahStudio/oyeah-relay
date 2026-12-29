@@ -37,5 +37,34 @@ export function score(s){
 }
 if(process.argv[1]&&pathToFileURL(process.argv[1]).href===import.meta.url){
  for(const [k,v] of Object.entries(prompts))console.log(k,Buffer.byteLength(v));
- if(process.argv[2])console.log(score(process.argv[2]));
+ if(process.argv[2] && process.argv[2]!=='--live')console.log(score(process.argv[2]));
+}
+
+// No automatic calls on import. CLI pilot includes provider overhead, excludes Drive.
+export async function measure(worker,model){
+ const results=[];
+ for(const order of [['none','relay','full'],['full','relay','none'],['relay','none','full']]){
+  for(const mode of order){
+   const start=performance.now();
+   const {text,tokens}=await worker(model,prompts[mode],AbortSignal.timeout(90000));
+   if(!Number.isSafeInteger(tokens?.total)||tokens.total<=0)throw Error('Missing token usage');
+   const values=text.toLowerCase().split('|').map(v=>v.trim());
+   const literal=score(text);
+   if(values[18]==='rosso')values[18]='rossa';
+   const semantic=score(values.join('|'));
+   results.push({mode,ms:Math.round(performance.now()-start),tokens,literal,semantic});
+  }
+ }
+ const total=mode=>results.filter(r=>r.mode===mode).reduce((s,r)=>s+r.tokens.total,0);
+ const quality=results.every(r=>r.mode==='none'?r.semantic.unknown===20:r.semantic.correct===20);
+ return {model,quality,savingPercent:100*(1-total('relay')/total('full')),results};
+}
+if(process.argv[1]&&pathToFileURL(process.argv[1]).href===import.meta.url&&process.argv[2]==='--live'){
+ const model=process.argv[3];
+ if(!['claude','codex'].includes(model))throw Error('Specify claude or codex');
+ const {invoke,checkClaude}=await import('../local/relay.mjs');
+ if(model==='claude')checkClaude();
+ const result=await measure(invoke,model);
+ console.log(JSON.stringify(result,null,2));
+ if(!result.quality)process.exitCode=1;
 }

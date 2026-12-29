@@ -1,12 +1,12 @@
 # Oyeah Relay
 
-**0.4 preview** · [Try the five project sections offline](VAULT.md). Optional, with no change to existing Drive folders.
+**0.4 beta** · [Try the five project sections offline](VAULT.md). Optional, with no change to existing Drive folders.
 
 **Even AI needs a second opinion.**
 
 ChatGPT and Claude share short project notes through Google Drive. Ask for a second opinion and the reviewer is instructed to open only the neutral brief. Shared Drive access cannot enforce blindness. The first assistant compares both assessments and flags what to check. You decide.
 
-[Download ZIP](https://github.com/OyeahStudio/oyeah-relay/archive/refs/heads/main.zip) · [Set up](#set-up) · [First test](#first-test) · [Three business cases](#a-second-opinion-you-can-check) · [Guida in italiano](GUIDA.md)
+[Download ZIP](https://github.com/OyeahStudio/oyeah-relay/archive/refs/heads/prototype/relay-0.4.zip) · [Set up](#set-up) · [First test](#first-test) · [Three business cases](#a-second-opinion-you-can-check) · [Guida in italiano](GUIDA.md)
 
 ## Relay 0.3 · Optional Mac scripts
 
@@ -43,9 +43,9 @@ Stopping after the first round would have avoided 13,477 tokens and 3.84 seconds
 2. Paste the private folder URL and select **Generate files**. The offline page generates four files. The English and Italian interfaces produce the same instructions. Keep all four files private. The page cannot check Drive permissions.
 3. Install **SKILL.md** in both apps. In ChatGPT, open **Plugins → Skills → Add skill**. In Claude, open **Explore → Add → Upload plugin**. Labels may vary. Connect the same Drive account in both apps with the narrowest permissions that work.
 4. Paste **Project.txt** into the matching project's instructions in each app. Keep the same folder for both. Start a new project chat in each app and test with fictional data. Keep separate configurations isolated. If an app cannot scope the skill to the right project, use one project only.
-5. For the lowest idle usage, keep **ChatGPT-task.txt** and **Claude-task.txt** for manual use. After requesting a second opinion, run the other assistant's task instructions there, then the original assistant's instructions in the original app. For automatic follow-up, schedule each file's contents in its own app instead. Choose a slow interval if the wait is acceptable. Scheduled checks may consume quota even with no open cases. They never start a case or sync notes.
+5. Run the other assistant’s task after a request. Return to the original chat and run the initiating task there to compare. Scheduled receivers are optional, consume quota and can flag a pending comparison. They cannot reconstruct a private first answer.
 
-**Upgrading from 0.1?** Replace the skill and any old task instructions in both apps. Remove prior rules allowing automatic reviews and install the new project instructions. Keep only one receiver per app. Existing cases retain their file format. No historical chats are imported.
+**Upgrading** Finish old cases with their original instructions. Use an empty, private test folder for 0.4 and update both apps and receivers together. Do not mix protocols or migrate historical chats.
 
 ## First test
 
@@ -57,11 +57,11 @@ We’re ordering 800 units at €29 each plus €800 freight.
 We need 750 usable units. How many rejects can we accept and what do we pay upfront?
 ```
 
-For a manual test, paste the contents of **Claude-task.txt** into the Claude project. Once Claude writes its review, paste the contents of **ChatGPT-task.txt** into the ChatGPT project. If you already scheduled both tasks, wait for the two checks instead. Hourly checks can take two hours plus delays.
+Run Claude-task.txt in a fresh Claude session. Once the review is verified, use ChatGPT-task.txt in the original ChatGPT chat.
 
 **Example of agreement.** Both assistants get **50 rejects and €24,000 upfront**. The summary can simply confirm the result. Check it yourself with 800 − 750 and 800 × €29 + €800. A missing review means the comparison is still pending.
 
-Look for four Drive notes with one case ID. The first assistant saves its assessment (`first`) and a neutral question (`brief`). The other reads only the question and adds `review`. The first writes `summary`. Check the source IDs. A manual test does not verify unattended delivery.
+Expect three files in order, brief, review and summary. The dated first answer remains in the initiating chat until comparison. A manual test does not verify scheduling.
 
 ## How it works
 
@@ -143,16 +143,16 @@ The model allocates the batch cost evenly across accepted units. There are no re
 | Last record | Check |
 | --- | --- |
 | None | Confirm the skill is enabled, you asked for Relay, and both accounts can verify the folder owner and privacy. |
-| First only | The brief did not arrive. Check Drive and the original chat before retrying. Never fabricate a missing record. |
+| Initial answer only | Check for a verified brief in Drive before retrying. |
 | Brief | Check the other assistant's task history, connector access, account, file type and approvals. |
-| Review | Check the initiating assistant's next run and the brief ID in the review. The result may be in the task output rather than the original chat. |
+| Review | Return to the original chat. If the original assessment is lost, cancel and start a fresh case. |
 | Duplicate, wrong folder or unexpected action | Pause both tasks. Inspect IDs and permissions. Restart only with a fresh private folder after resolving the issue. |
 
 If unattended writing is unavailable, run the receiver instructions in each app manually. Do not assume a missing review means agreement. To cancel one pending case ask its author to cancel the Relay case by ID. To stop completely, pause any scheduled tasks, disable the skill in both apps and remove the Relay project instructions. Existing Drive files remain under your control.
 
 ## Status
 
-Experimental v0.3. The Drive protocol remains at v0.2. Actual invocation, delivery and token usage depend on the apps. This distribution uses a separate file prefix and a single configurable folder. It needs a fresh test on each account. It cannot guarantee delivery, confidentiality between reviewers, exactly-once writes, or correct conclusions.
+Beta 0.4 uses a separate review protocol. Actual invocation, delivery and token usage depend on the apps. This distribution uses a separate file prefix and a single configurable folder. It needs a fresh test on each account. It cannot guarantee delivery, confidentiality between reviewers, exactly-once writes, or correct conclusions.
 
 For contributors with Node.js 20+, run `node tests/check.mjs` to check the generator without accessing Drive. These checks do not test provider integrations. See [Contributing](CONTRIBUTING.md).
 

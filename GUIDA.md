@@ -1,12 +1,12 @@
 # Oyeah Relay · Guida italiana
 
-**Anteprima 0.4** · [Prova le cinque sezioni del progetto](VAULT.md). La prova locale lascia inalterate le cartelle Drive esistenti.
+**Beta 0.4** · [Prova le cinque sezioni del progetto](VAULT.md). La prova locale lascia inalterate le cartelle Drive esistenti.
 
 ChatGPT e Claude condividono brevi note di progetto su Google Drive. Quando chiedi un secondo parere, il revisore ha istruzioni di aprire solo la domanda neutra. L’accesso condiviso a Drive non garantisce che la prima risposta sia nascosta. Il primo confronta le valutazioni e indica cosa verificare. Decidi tu.
 
 **Per iniziare** servono una cartella Drive privata e due account con skill personalizzate, istruzioni di progetto e accesso a Drive in lettura e creazione.
 
-[Scarica lo ZIP](https://github.com/OyeahStudio/oyeah-relay/archive/refs/heads/main.zip) · [Configurazione](#configurazione) · [Prima prova](#prima-prova) · [Tre casi aziendali](#un-lancio-tre-decisioni) · [English](README.md)
+[Scarica lo ZIP](https://github.com/OyeahStudio/oyeah-relay/archive/refs/heads/prototype/relay-0.4.zip) · [Configurazione](#configurazione) · [Prima prova](#prima-prova) · [Tre casi aziendali](#un-lancio-tre-decisioni) · [English](README.md)
 
 ## Relay 0.3 · Opzione per Mac
 
@@ -37,9 +37,9 @@ In questa prova fermarsi al primo turno avrebbe evitato 13.477 token e 3,84 seco
 2. Estrai lo ZIP e apri **setup.html** nel browser. Seleziona **Italiano**, incolla il link alla cartella e premi **Genera file**. Le due interfacce generano le stesse istruzioni in inglese. La pagina lavora offline e non può verificare i permessi. Tieni privati tutti e quattro i file.
 3. Installa **SKILL.md** in entrambe le app. Su ChatGPT vai in **Plugin → Skill → Aggiungi skill**. Su Claude vai in **Esplora → Aggiungi → Carica plugin**. Le voci possono variare.
 4. Incolla **Project.txt** nelle istruzioni del progetto corrispondente in ciascuna app. Apri una nuova chat di progetto per ciascun assistente. Se l’app non distingue le configurazioni, usa un solo progetto.
-5. Per ridurre i consumi a riposo, conserva **ChatGPT-task.txt** e **Claude-task.txt** per l’uso manuale. Dopo una richiesta di secondo parere, esegui le istruzioni del destinatario nella sua app, poi quelle del primo assistente nella sua. In alternativa, pianifica il contenuto di ciascun file nella rispettiva app. Intervalli più lunghi riducono la frequenza dei controlli, che possono consumare quota anche a vuoto. Le attività seguono solo i casi aperti. Non avviano confronti e non sincronizzano note.
+5. Esegui il file del destinatario dopo la richiesta. Per il confronto finale torna nella chat iniziale ed esegui il file di chi ha aperto il caso. I controlli programmati sono facoltativi, possono consumare quota e segnalano confronti in attesa.
 
-**Passi dalla versione 0.1?** Sostituisci la skill e le eventuali istruzioni delle attività in entrambe le app. Rimuovi le vecchie regole di consulto automatico e inserisci le nuove istruzioni di progetto. Mantieni al massimo un’attività per app. I casi esistenti conservano lo stesso formato. Le vecchie chat non vengono importate.
+**Aggiornamento** Chiudi i casi precedenti col vecchio protocollo. Usa una cartella di prova vuota e privata. Aggiorna entrambe le app e le attività insieme. Non mescolare versioni.
 
 ## Prima prova
 
@@ -51,11 +51,11 @@ Ordiniamo 800 unità a 29 € ciascuna più 800 € di trasporto.
 Servono 750 unità conformi. Quanti scarti possiamo accettare e quanto anticipiamo?
 ```
 
-Per la prova manuale, incolla il contenuto di **Claude-task.txt** nel progetto Claude. Quando ha scritto il parere, incolla **ChatGPT-task.txt** nel progetto ChatGPT. Se hai già attivato le attività programmate, aspetta i due controlli. Con frequenza oraria possono servire due ore più eventuali ritardi.
+Esegui Claude-task.txt in una nuova chat Claude. A parere ricevuto, esegui ChatGPT-task.txt nella chat ChatGPT originale. Se la prima risposta manca, annulla il caso.
 
 **Esempio di accordo.** Entrambi arrivano a **50 scarti e 24.000 €**. La sintesi può limitarsi a confermare il risultato. Verificalo con 800 − 750 e 800 × 29 € + 800 €. Se manca il secondo parere, il confronto è ancora aperto.
 
-Su Drive cerca quattro note con lo stesso codice. Il primo assistente salva la propria valutazione (`first`) e il quesito neutro (`brief`). Il secondo legge solo il quesito e aggiunge `review`. Il primo chiude con `summary`. Controlla i riferimenti. Una prova manuale non verifica l’esecuzione in background.
+Su Drive cerca tre note con lo stesso codice, in ordine brief, review e summary. La prima valutazione datata rimane nella chat iniziale fino al confronto. Questa prova non verifica le attività programmate.
 
 ## Come funziona
 
@@ -130,7 +130,7 @@ Ripartiamo il costo del lotto sulle unità conformi, senza arrotondamenti interm
 
 ## Riservatezza
 
-Entrambi i fornitori possono elaborare le note. Usa solo testo condivisibile. Escludi chat, allegati, dati personali, informazioni riservate e credenziali. Il kit non invia copie a GitHub. La versione 0.3 è sperimentale e conserva il protocollo Drive 0.2. Il consumo effettivo e l’esecuzione dipendono dalle app. [Protocollo](PROTOCOL.md) · [Sicurezza](SECURITY.md) · [English](README.md)
+Entrambi i fornitori possono elaborare le note. Usa solo testo condivisibile. Escludi chat, allegati, dati personali, informazioni riservate e credenziali. Il kit non invia copie a GitHub. La beta 0.4 usa un protocollo separato per i pareri. Il consumo effettivo e l’esecuzione dipendono dalle app. [Protocollo](PROTOCOL.md) · [Sicurezza](SECURITY.md) · [English](README.md)
 
 ## Contesto e verifiche della 0.4
 
@@ -139,3 +139,7 @@ Le 60 parole riguardano il singolo aggiornamento. Conserva decisione, motivo, vi
 Per il marketing usa un solo autore e un formato alla volta. Il convertitore locale descritto nella [guida tecnica](local/README.md#manual-brief) prepara un brief senza inviarlo. Il secondo parere richiede una richiesta esplicita. Per provare un nuovo modello usa solo l’esempio fittizio, in una sessione nuova e senza connettori. Registra eventuali vincoli persi o fatti inventati. Non dare accesso alla cartella di progetto.
 
 Prima del rilascio controlla i permessi di ogni app e attività pianificata. Verifica lettura e correzione di una nota fittizia in entrambe le direzioni su un progetto di prova. Il test locale simula gli assistenti. Le autorizzazioni Drive e il comportamento delle app reali richiedono un controllo separato.
+
+### Misurazione facoltativa
+
+Dalla radice del progetto usa `node benchmarks/pilot.mjs --live claude` oppure `node benchmarks/pilot.mjs --live codex`. Ogni comando invia nove richieste fittizie e può consumare quota. Il rapporto include tempi, token e qualità. Non comprende le chiamate Drive. Senza conteggi completi non viene calcolato il risparmio.

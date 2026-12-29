@@ -1,4 +1,4 @@
-# Relay 0.2 · file protocol
+# Relay 0.4 beta · file protocol
 
 One private folder per configuration. Each document is a new UTF-8 Markdown file, at most 8 KiB. No database or process runs inside the folder. Both assistants see the same files through their own Drive connections.
 
@@ -19,7 +19,7 @@ Use Drive modification time with known file IDs at the boundary, scoped to this 
 
 Only an explicit request for this question authorizes a new case. Scheduled or manual receivers never start cases. Ignore sync notes during review, including when forming an independent opinion.
 
-Example filename: `relay-012345ABCDEF-Claude-brief.md`
+Example filename: `relay04-012345ABCDEF-Claude-brief.md`
 
     Case: 012345ABCDEF
     Author: Claude
@@ -33,12 +33,13 @@ The case key is twelve uppercase hexadecimal digits. It correlates records and d
 
 | Stage | Writer | Preconditions |
 | --- | --- | --- |
-| first | initiator | Explicit request for this question. New ID. Short provisional recommendation. |
-| brief | initiator | Verified first. Neutral question, criteria and constraints only. |
-| review | other assistant | Valid pair and no review. Read brief only. Cite brief ID. |
-| summary | initiator | Verified review for this brief. Link the two positions and identify disagreements. |
+| brief | initiator | Record a dated answer and case ID in the original chat only. Publish just the neutral question and criteria. |
+| review | other assistant | Verify one brief and no first, review, summary or cancellation. Cite the brief ID. Stop on previous answers in context. |
+| summary | initiator | Original chat only. Verify review author, chronology and brief ID. Compare against the recorded assessment. Cite brief and review IDs. |
 | cancel | initiator at user's request | Open case. Stop processing, preserve records. |
 
 Both tasks inspect recent metadata, skipping cases older than seven days. Limit each run to three active cases. Duplicate files, invalid headers, unverified privacy or inconsistent roles must stop that case. Listing, reading and writing are separate operations. Simultaneous runs can race. Inspect ambiguous records manually and use a new case rather than silently selecting a winner.
 
 The instructions describe intended assistant behavior. They are not an enforcement mechanism. Google Drive is the transport and store. GitHub only distributes this kit.
+
+Use a fresh private folder. Reject any first file and any unknown stage. Never place prior judgments in Sync. A scheduled check without the originating chat can only report a pending comparison. This avoids exposing the initial answer through Relay before review. It cannot rule out hints in a brief or access through other services.

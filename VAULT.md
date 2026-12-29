@@ -1,4 +1,4 @@
-# Project Vault · Relay 0.4 preview
+# Project Vault · Relay 0.4 beta
 
 ## Prova in italiano
 
