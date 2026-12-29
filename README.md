@@ -2,7 +2,7 @@
 
 **Pick up a ChatGPT decision in Claude, or the other way around.** The two projects share short notes through your Drive. Try it from a phone without installing anything on a computer.
 
-[Start on a phone](CLOUD.md) · [Download setup](https://github.com/OyeahStudio/oyeah-relay/archive/refs/heads/release/0.5.0.zip) · [Italiano](GUIDA.md)
+[Start on a phone](CLOUD.md) · [Download setup](https://github.com/OyeahStudio/oyeah-relay/archive/refs/heads/main.zip) · [Italiano](GUIDA.md)
 
 Start with **Cloud**. Use the phone guide above or extract the ZIP, open `setup.html` in a browser and paste a private folder link. Copy the same instructions into both projects. The wizard generates both test messages. Choose **Advanced** for skills, Vault and Second Opinion.
 
@@ -16,7 +16,7 @@ Start with **Cloud**. Use the phone guide above or extract the ZIP, open `setup.
 
 ChatGPT and Claude share short project notes through Google Drive. Ask for a second opinion and the reviewer is instructed to open only the neutral brief. Shared Drive access cannot enforce blindness. The first assistant compares both assessments and flags what to check. You decide.
 
-[Download ZIP](https://github.com/OyeahStudio/oyeah-relay/archive/refs/heads/release/0.5.0.zip) · [Set up](#set-up) · [First test](#first-test) · [Three business cases](#a-second-opinion-you-can-check) · [Guida in italiano](GUIDA.md)
+[Download ZIP](https://github.com/OyeahStudio/oyeah-relay/archive/refs/heads/main.zip) · [Set up](#set-up) · [First test](#first-test) · [Three business cases](#a-second-opinion-you-can-check) · [Guida in italiano](GUIDA.md)
 
 ## What you need
 
