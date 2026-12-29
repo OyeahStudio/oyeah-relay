@@ -2,13 +2,13 @@
 
 **Relay non invia alcun dato a Oyeah.** Il configuratore e l’anteprima del Vault funzionano sul dispositivo, senza telemetria. Quando attivi la sincronizzazione, note e pareri vengono salvati nel tuo Google Drive privato. Google, OpenAI e Anthropic elaborano i dati attraverso gli account collegati. Le autorizzazioni dei connettori possono superare l’ambito del progetto. Anche eventuali copie di backup seguono le impostazioni che hai scelto.
 
-**Beta 0.4** · [Prova le cinque sezioni del progetto](VAULT.md). La prova locale lascia inalterate le cartelle Drive esistenti.
+**Relay 0.4.0** · [Prova le cinque sezioni del progetto](VAULT.md). La prova locale lascia inalterate le cartelle Drive esistenti.
 
 ChatGPT e Claude condividono brevi note di progetto su Google Drive. Quando chiedi un secondo parere, il revisore ha istruzioni di aprire solo la domanda neutra. L’accesso condiviso a Drive non garantisce che la prima risposta sia nascosta. Il primo confronta le valutazioni e indica cosa verificare. Decidi tu.
 
 **Per iniziare** servono una cartella Drive privata e due account con skill personalizzate, istruzioni di progetto e accesso a Drive in lettura e creazione.
 
-[Scarica lo ZIP](https://github.com/OyeahStudio/oyeah-relay/archive/refs/heads/prototype/relay-0.4.zip) · [Configurazione](#configurazione) · [Prima prova](#prima-prova) · [Tre casi aziendali](#un-lancio-tre-decisioni) · [English](README.md)
+[Scarica lo ZIP](https://github.com/OyeahStudio/oyeah-relay/archive/refs/tags/v0.4.0.zip) · [Configurazione](#configurazione) · [Prima prova](#prima-prova) · [Tre casi aziendali](#un-lancio-tre-decisioni) · [English](README.md)
 
 ## Configurazione
 
@@ -23,6 +23,10 @@ Estrai lo ZIP e apri **setup.html** nel browser. Il configuratore funziona in lo
 Se un’app non separa le configurazioni, limita la prova a un progetto. Le opzioni avanzate includono i quattro file originali. Per un secondo parere segui la prova qui sotto. I controlli programmati sono facoltativi e possono consumare quota.
 
 **Aggiornamento** Chiudi i casi precedenti col vecchio protocollo. Usa una cartella di prova vuota e privata. Aggiorna entrambe le app e le attività insieme. Non mescolare versioni.
+
+### Prova inversa da telefono
+
+Al passaggio 3 scegli **Inverti e avvia una nuova prova**. Cambiano sia il codice sia l’argomento. Invia il primo messaggio al mittente indicato e attendi il link verificato. Sul telefono apri il progetto corrispondente nell’altra app e invia solo il secondo messaggio in un nuovo thread. Verifica il codice e confronta gli ID dei due link. Ripeti per ogni progetto. Il test richiede accesso cloud a Drive in entrambe le app. Non dimostra che i controlli si avviino automaticamente o che il Mac possa restare spento.
 
 ## Prima prova
 

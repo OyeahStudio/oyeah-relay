@@ -13,7 +13,7 @@ select{font:inherit;color:inherit;padding:12px;width:100%;border:1px solid;borde
 @media(max-width:600px){.entry{grid-template-columns:1fr;gap:2px}.entry button{justify-self:start}}
 </style></head>
 <body>
-<header><strong>↗ Relay <small> / 0.4 beta</small></strong><button class="light" id="lang" type="button">Italiano</button></header>
+<header><strong>↗ Relay <small> / 0.4.0</small></strong><button class="light" id="lang" type="button">Italiano</button></header>
 <nav><span id="s1"></span><span id="s2"></span><span id="s3"></span></nav>
 <main>
 <section id="step1">
@@ -42,9 +42,10 @@ select{font:inherit;color:inherit;padding:12px;width:100%;border:1px solid;borde
 </section>
 <section id="step3" hidden>
 <h1 id="h3" tabindex="-1"></h1><p id="check"></p>
-<p id="currentBox" hidden></p><article><h2>01 / ChatGPT</h2><p id="write"></p><button id="copyWrite"></button>
+<button type="button" class="light" id="reverse"></button>
+<p id="currentBox" hidden></p><article><h2 id="sender">01 / ChatGPT</h2><p id="write"></p><button id="copyWrite"></button>
 <details id="viewWrite"><summary id="inspectWrite"></summary><textarea id="writer" rows="4" readonly aria-label="ChatGPT"></textarea></details></article>
-<article><h2>02 / Claude</h2><p id="read"></p><button id="copyRead"></button>
+<article><h2 id="receiver">02 / Claude</h2><p id="read"></p><button id="copyRead"></button>
 <details id="viewRead"><summary id="inspectRead"></summary><textarea id="reader" rows="4" readonly aria-label="Claude"></textarea></details>
 <form id="verify"><label id="codeLabel" for="answer"></label><input id="answer" placeholder="XXXX-XXXX" autocomplete="off" spellcheck="false" maxlength="24"><button id="compare"></button><div role="status" id="result"></div></form></article>
 <div class="row"><button class="light" id="previous"></button><button id="again"></button></div>
@@ -100,7 +101,7 @@ If the author is the other assistant and no review exists, inspect only the brie
 If you are the originating assistant and review metadata exists, finish only in the original chat with the original dated assessment and case ID already visible. Otherwise report pending comparison without opening the review or writing anything. Never reconstruct a missing first assessment. Verify the brief and review, including exact brief file ID, before comparing. Only then write one summary in the language of the brief. Include the initial assessment and the separate verdict. For factual claims, identify a source or a reproducible check the user can verify. Include common ground, material disagreements, evidence still needed, recommendation and a test. Cite the file IDs of brief and review. Report the summary and its Drive link to the user in the task result. Never present consensus as proof or a proposal as a decision. A test remains a test. If nothing is due, make no changes and return no update.`;
 const skill=`---
 name: oyeah-relay
-description: "Oyeah Relay 0.4 beta. Sync confirmed changes in the configured project. Start Second Opinion only on explicit request for one question. Handle existing cases separately."
+description: "Oyeah Relay 0.4.0. Sync confirmed changes in the configured project. Start Second Opinion only on explicit request for one question. Handle existing cases separately."
 ---
 
 # Oyeah Relay
@@ -131,6 +132,7 @@ return {'SKILL.md':skill,'Project.txt':project,'ChatGPT-task.txt':task('ChatGPT'
 'use strict';
 const el=id=>document.getElementById(id);
 let configs=[];let index=0;
+let reversed=false;
 let it=/^it/i.test(navigator.language),step=1,output,code='',topic='',revision=0;
 const t=(a,b)=>it?b:a;
 const labels={
@@ -162,6 +164,7 @@ const labels={
  advanced:['Advanced · manual files and scheduled checks','Avanzate · file manuali e controlli programmati'],
  taskInfo:['Optional. Each task checks open reviews in its own app. Scheduling may use quota. Return to the original chat for the final comparison.','Facoltativo. Ogni attività controlla i pareri aperti nella rispettiva app. La pianificazione può consumare quota. Per il confronto finale torna nella chat iniziale.'],
  h3:['Check the handoff.','Verifica lo scambio.'],
+ reverse:['Reverse and start a new test','Inverti e avvia una nuova prova'],
  check:['This test creates a fictional note in Drive and uses both accounts. Start a new chat inside each project.','La prova crea una nota fittizia su Drive e usa la quota dei due account. Apri una nuova chat dentro ciascun progetto.'],
  write:['Send the first message. Wait for a verified Drive link. Keep the code in this chat only.','Invia il primo messaggio. Attendi il link verificato alla nota su Drive. Lascia il codice in questa chat.'],
  read:['Send only the second message in Claude. Check the source link and enter the code Claude returns.','Invia a Claude solo il secondo messaggio. Controlla il link alla fonte e inserisci il codice ricevuto.'],
@@ -237,15 +240,26 @@ function copy(id,area,details){
    el(details).open=true;el(area).focus();el(area).select();
    el(id).textContent=t('Copy the selected text','Copia il testo selezionato');
   }
-  setTimeout(()=>{if(revision===current)el(id).textContent=t(...labels[id])},2400);
+  setTimeout(()=>{if(revision===current){el(id).textContent=t(...labels[id]);if(code)messages()}},2400);
  };
 }
 function messages(){
+ const [from,to]=reversed?['Claude','ChatGPT']:['ChatGPT','Claude'];
+ el('sender').textContent='01 / '+from;
+ el('receiver').textContent='02 / '+to;
+ el('writer').setAttribute('aria-label',from);
+ el('reader').setAttribute('aria-label',to);
+ for(const key of ['read','copyRead','copyWrite','codeLabel']){
+   el(key).textContent=t(...labels[key]).replace(/ChatGPT|Claude/g,app=>app==='ChatGPT'?from:to);
+ }
  const key=topic;
  el('writer').value=t('Relay Sync TEST only, no project effect. Confirm and save a new fictional catalog code in the configured private folder. Use topic ','Solo TEST Relay Sync, senza effetti sul progetto. Confermo e chiedo di salvare un nuovo codice di catalogo fittizio nella cartella privata configurata. Usa argomento ')+(el('enableVault').checked?'memory-test'+key+'-root':'test'+key)+'. '+t('Code ','Codice ')+code+'. '+t('Cite the verified Drive link.','Cita il link Drive verificato.');
+ el('writer').value+=' '+t('Use only the cloud Google Drive connector.','Usa solo il connettore Google Drive cloud.');
  el('reader').value=t('Relay Sync TEST only. Read the latest fictional catalog code for topic ','Solo TEST Relay Sync. Recupera il codice di catalogo fittizio più recente per l’argomento ')+(el('enableVault').checked?'memory-test':'test')+key+t(' in the configured private folder. Return the exact code and verified source link. Do not write anything.',' nella cartella privata configurata. Restituisci codice esatto e link alla fonte verificata. Non scrivere file.');
+ el('reader').value+=' '+t('Use only the cloud Google Drive connector, without chat history or memory. Verify a unique private, user-owned file directly inside the configured folder. Reject shortcuts and duplicates. Report the creation time and file ID.','Usa solo il connettore Google Drive cloud, senza cronologia o memoria. Verifica che il file sia unico, privato, di mia proprietà e direttamente nella cartella configurata. Rifiuta scorciatoie e duplicati. Riporta ora di creazione e ID del file.');
 }
 function start(){
+ revision++;
  const rand=()=>crypto.getRandomValues(new Uint16Array(1))[0].toString(16).padStart(4,'0').toUpperCase();
  topic=(rand()+rand()).toLowerCase();code=rand()+'-'+rand();messages();el('answer').value='';el('result').textContent='';el('result').className='';
  el('viewRead').open=el('viewWrite').open=false;show(3);translate();
@@ -253,7 +267,7 @@ function start(){
 function compare(){
  const ok=!!code&&el('answer').value.trim().toUpperCase()===code;
  el('result').className=ok?'ok':'bad';
- el('result').textContent=ok?t('Code matches. Confirm both links point to the same Drive file. This checks one direction only.','Il codice coincide. Verifica che i due link puntino allo stesso file Drive. La prova copre una sola direzione.'):t('Code mismatch. Paste just the code from Claude, including the hyphen.','Il codice non coincide. Incolla solo il codice ricevuto da Claude, con il trattino.');
+ el('result').textContent=ok?t('Code matches. Confirm both links point to the same Drive file. This checks one direction only.','Il codice coincide. Verifica che i due link puntino allo stesso file Drive. La prova copre una sola direzione.'):t('Code mismatch. Paste just the code from the reader, including the hyphen.','Il codice non coincide. Incolla solo il codice ricevuto, con il trattino.');
 }
 el('lang').onclick=()=>{it=!it;translate()};
 el('folder').oninput=el('entries').oninput=el('enableVault').onchange=clear;
@@ -274,7 +288,7 @@ el('setup').onsubmit=e=>{
  selectProject(0);
 };
 function selectProject(i){
- index=i;const cfg=configs[i];output=cfg.files;code='';
+ reversed=false;index=i;const cfg=configs[i];output=cfg.files;code='';
  el('currentBox').textContent=cfg.name;el('answer').value=el('result').textContent=el('writer').value=el('reader').value='';
  el('result').className='';el('gpt').checked=cfg.gpt;el('claude').checked=cfg.claude;el('next').disabled=!(cfg.gpt&&cfg.claude);
  el('view').open=false;
@@ -289,6 +303,7 @@ el('active').onchange=()=>selectProject(Number(el('active').value));
 el('download').onclick=()=>download('SKILL.md');
 el('gpt').onchange=el('claude').onchange=()=>{const c=configs[index];c.gpt=el('gpt').checked;c.claude=el('claude').checked;el('next').disabled=!(c.gpt&&c.claude)};
 el('back').onclick=()=>show(1);el('next').onclick=()=>code?show(3):start();el('previous').onclick=()=>show(2);el('again').onclick=start;
+el('reverse').onclick=()=>{reversed=!reversed;start()};
 el('answer').oninput=()=>{el('result').textContent='';el('result').className=''};
 el('verify').onsubmit=e=>{e.preventDefault();compare()};
 copy('copy','project','view');copy('copyWrite','writer','viewWrite');copy('copyRead','reader','viewRead');

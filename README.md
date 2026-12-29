@@ -2,13 +2,13 @@
 
 **Relay sends no data to Oyeah.** Setup and the Vault preview run locally without telemetry. When you use Sync or request a review, project notes and review records are stored in your private Google Drive. Google, OpenAI and Anthropic process data through the accounts you connect. Connector permissions may extend beyond the selected folder. Any backups you configure follow your own settings.
 
-**0.4 beta** · [Try the five project sections offline](VAULT.md). Optional, with no change to existing Drive folders.
+**0.4.0** · [Try the five project sections offline](VAULT.md). Optional, with no change to existing Drive folders.
 
 **Even AI needs a second opinion.**
 
 ChatGPT and Claude share short project notes through Google Drive. Ask for a second opinion and the reviewer is instructed to open only the neutral brief. Shared Drive access cannot enforce blindness. The first assistant compares both assessments and flags what to check. You decide.
 
-[Download ZIP](https://github.com/OyeahStudio/oyeah-relay/archive/refs/heads/prototype/relay-0.4.zip) · [Set up](#set-up) · [First test](#first-test) · [Three business cases](#a-second-opinion-you-can-check) · [Guida in italiano](GUIDA.md)
+[Download ZIP](https://github.com/OyeahStudio/oyeah-relay/archive/refs/tags/v0.4.0.zip) · [Set up](#set-up) · [First test](#first-test) · [Three business cases](#a-second-opinion-you-can-check) · [Guida in italiano](GUIDA.md)
 
 ## What you need
 
@@ -29,6 +29,10 @@ Extract the ZIP and open **setup.html** locally in your browser. The GitHub prev
 If an app cannot scope different configurations, use only one project. Advanced settings include all four original files. See the example below for a separate review. Scheduled checks are optional and can use quota.
 
 **Upgrading** Finish old cases with their original instructions. Use an empty, private test folder for 0.4 and update both apps and receivers together. Do not mix protocols or migrate historical chats.
+
+### Reverse the test on a phone
+
+In step 3 choose **Reverse and start a new test**. This changes both the topic and the code. Send message 1 to the named writer and wait for its verified link. On your phone open the matching project in the other app and send only message 2 in a fresh thread. Compare the code and both Drive file IDs. Repeat per project. Both apps need cloud Drive access. A successful manual check does not demonstrate background delivery or operation with a computer turned off.
 
 ## First test
 
@@ -158,7 +162,7 @@ If unattended writing is unavailable, run the receiver instructions in each app 
 
 ## Status
 
-Beta 0.4 uses a separate review protocol. Actual invocation, delivery and token usage depend on the apps. This distribution uses a separate file prefix and a single configurable folder. It needs a fresh test on each account. It cannot guarantee delivery, confidentiality between reviewers, exactly-once writes, or correct conclusions.
+Relay 0.4.0 uses a separate review protocol. Actual invocation, delivery and token usage depend on the apps. This distribution uses a separate file prefix and a single configurable folder. It needs a fresh test on each account. It cannot guarantee delivery, confidentiality between reviewers, exactly-once writes, or correct conclusions.
 
 For contributors with Node.js 20+, run `node tests/check.mjs` to check the generator without accessing Drive. These checks do not test provider integrations. See [Contributing](CONTRIBUTING.md).
 

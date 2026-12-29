@@ -1,4 +1,4 @@
-# Relay 0.4 beta · file protocol
+# Relay 0.4.0 · file protocol
 
 One private folder per configuration. Each document is a new UTF-8 Markdown file, at most 8 KiB. No database or process runs inside the folder. Both assistants see the same files through their own Drive connections.
 
