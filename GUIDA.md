@@ -2,7 +2,7 @@
 
 **Continua su Claude una decisione presa in ChatGPT, o viceversa.** I due progetti si scambiano brevi note su Drive. Puoi provare dal telefono senza installare nulla sul computer.
 
-[Inizia dal telefono](CLOUD-IT.md) · [Scarica il configuratore](https://github.com/OyeahStudio/oyeah-relay/archive/refs/heads/release/0.5.0.zip) · [English](README.md)
+[Inizia dal telefono](CLOUD-IT.md) · [Scarica il configuratore](https://github.com/OyeahStudio/oyeah-relay/archive/refs/heads/main.zip) · [English](README.md)
 
 Per iniziare basta **Cloud**. Apri la guida qui sopra oppure estrai lo ZIP, apri `setup.html` in un browser e incolla il link alla cartella privata. Copia lo stesso testo nelle istruzioni dei due progetti. Il configuratore genera anche i due messaggi di prova. Usa **Avanzata** per skill, Vault e secondo parere.
 
@@ -16,7 +16,7 @@ ChatGPT e Claude condividono brevi note di progetto su Google Drive. Quando chie
 
 **Per iniziare** servono una cartella Drive privata e due account con skill personalizzate, istruzioni di progetto e accesso a Drive in lettura e creazione.
 
-[Scarica lo ZIP](https://github.com/OyeahStudio/oyeah-relay/archive/refs/heads/release/0.5.0.zip) · [Configurazione](#configurazione) · [Prima prova](#prima-prova) · [Tre casi aziendali](#un-lancio-tre-decisioni) · [English](README.md)
+[Scarica lo ZIP](https://github.com/OyeahStudio/oyeah-relay/archive/refs/heads/main.zip) · [Configurazione](#configurazione) · [Prima prova](#prima-prova) · [Tre casi aziendali](#un-lancio-tre-decisioni) · [English](README.md)
 
 ## Configurazione
 
