@@ -1,5 +1,7 @@
 # Oyeah Relay
 
+**Relay sends no data to Oyeah.** Setup and the Vault preview run locally without telemetry. When you use Sync or request a review, project notes and review records are stored in your private Google Drive. Google, OpenAI and Anthropic process data through the accounts you connect. Connector permissions may extend beyond the selected folder. Any backups you configure follow your own settings.
+
 **0.4 beta** · [Try the five project sections offline](VAULT.md). Optional, with no change to existing Drive folders.
 
 **Even AI needs a second opinion.**
@@ -15,6 +17,8 @@ ChatGPT and Claude share short project notes through Google Drive. Ask for a sec
 - A browser. No terminal, API key, GitHub account or server is needed to configure Relay. Provider limits, subscriptions, permissions and usage charges still apply.
 
 ## Set up
+
+**This project only** is the default. For several projects choose **Selected projects** and tick the rows to include, or **All projects listed here**. Give each row a unique neutral alias like studio-1 and a separate private folder. Select one project at a time in step two. Install and test each before moving on. Keep each SKILL.md in a separate directory. Future projects require explicit setup. To stop a project, remove its instructions, disable its skill and pause its tasks in both apps. The wizard cannot change existing installations.
 
 Extract the ZIP and open **setup.html** locally in your browser. The GitHub preview cannot run the wizard.
 

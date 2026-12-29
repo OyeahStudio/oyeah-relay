@@ -55,7 +55,7 @@ for(const k of ['SKILL.md','Claude-task.txt','ChatGPT-task.txt']){
 assert.match(skill,/Never upload a first assessment/);
 const wizard=html.split('</script>')[1].split('<script>')[1];
 const controls={};
-const stub=id=>controls[id]??={classList:{toggle(){}},setAttribute(){},removeAttribute(){},focus(){}};
+const stub=id=>controls[id]??={children:[],classList:{toggle(){}},setAttribute(){},removeAttribute(){},focus(){}};
 const ui=runInNewContext(wizard+';({start,compare,translate})',{
  document:{getElementById:stub,documentElement:{}},navigator:{language:'it'},
  window:{scrollTo(){}},crypto:globalThis.crypto
@@ -68,5 +68,25 @@ assert.ok(controls.reader.value.includes(controls.writer.value.match(/memory-tes
 controls.answer.value='wrong';ui.compare();assert.equal(controls.result.className,'bad');
 controls.answer.value=code;ui.compare();assert.equal(controls.result.className,'ok');
 controls.lang.onclick();assert.ok(controls.writer.value.includes(code));
-assert.equal(controls.h1.textContent,'One shared folder.');
+assert.equal(controls.h1.textContent,'Your projects. Your choice.');
 console.log('PASS · bilingual handoff, hidden answer and code verification');
+const plans=runInNewContext(src+';plans',{URL});
+const rows=[{name:'studio',folder:id,checked:true},{name:'shop',folder:'SECOND_ONLY_0123456789',checked:false}];
+assert.equal(JSON.stringify(plans('one',[rows[0]],false)[0].files),JSON.stringify(out));
+const selected=plans('selected',rows,true);
+assert.equal(selected.length,1);
+assert.throws(()=>plans('selected',[rows[1]],true));
+const all=plans('all',rows,true);
+assert.equal(all.length,2);
+for(const [i,c] of all.entries()){
+ for(const file of Object.values(c.files)){
+  assert.ok(file.includes(rows[i].folder)&&file.includes('oyeah-relay-'+rows[i].name));
+  assert.ok(!file.includes(rows[1-i].folder)&&!file.includes('oyeah-relay-'+rows[1-i].name));
+ }
+}
+for(const patch of [{folder:id},{name:'STUDIO'},{name:'bad\nname'},{name:'<script>'},{name:''}]){
+ assert.throws(()=>plans('all',[rows[0],{...rows[1],...patch}],true));
+}
+assert.ok(html.includes('Relay non invia alcun dato a Oyeah.'));
+assert.doesNotMatch(html,/sendBeacon|WebSocket|XMLHttpRequest|fetch\(|localStorage|sessionStorage|document\.cookie/);
+console.log('PASS · scope selection, isolated outputs and privacy checks');

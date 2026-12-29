@@ -1,5 +1,7 @@
 # Oyeah Relay · Guida italiana
 
+**Relay non invia alcun dato a Oyeah.** Il configuratore e l’anteprima del Vault funzionano sul dispositivo, senza telemetria. Quando attivi la sincronizzazione, note e pareri vengono salvati nel tuo Google Drive privato. Google, OpenAI e Anthropic elaborano i dati attraverso gli account collegati. Le autorizzazioni dei connettori possono superare l’ambito del progetto. Anche eventuali copie di backup seguono le impostazioni che hai scelto.
+
 **Beta 0.4** · [Prova le cinque sezioni del progetto](VAULT.md). La prova locale lascia inalterate le cartelle Drive esistenti.
 
 ChatGPT e Claude condividono brevi note di progetto su Google Drive. Quando chiedi un secondo parere, il revisore ha istruzioni di aprire solo la domanda neutra. L’accesso condiviso a Drive non garantisce che la prima risposta sia nascosta. Il primo confronta le valutazioni e indica cosa verificare. Decidi tu.
@@ -9,6 +11,8 @@ ChatGPT e Claude condividono brevi note di progetto su Google Drive. Quando chie
 [Scarica lo ZIP](https://github.com/OyeahStudio/oyeah-relay/archive/refs/heads/prototype/relay-0.4.zip) · [Configurazione](#configurazione) · [Prima prova](#prima-prova) · [Tre casi aziendali](#un-lancio-tre-decisioni) · [English](README.md)
 
 ## Configurazione
+
+Il valore iniziale è **Solo questo progetto**. Per più progetti scegli **Progetti selezionati** e spunta le righe desiderate, oppure **Tutti i progetti elencati qui**. Ogni riga richiede un alias diverso e una cartella privata distinta. Usa un alias neutro come studio-1, senza nomi di clienti. Seleziona un progetto alla volta al secondo passaggio e completane installazione e prova prima di passare al successivo. Ogni file si chiama SKILL.md, quindi tienili in cartelle separate. I progetti futuri vanno aggiunti esplicitamente. Per disattivare un progetto, rimuovi le sue istruzioni, disattiva la skill associata e interrompi le relative attività in entrambe le app. Il configuratore non modifica le installazioni esistenti.
 
 Estrai lo ZIP e apri **setup.html** nel browser. Il configuratore funziona in locale. Per iniziare bastano tre passaggi.
 

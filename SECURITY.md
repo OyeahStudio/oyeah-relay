@@ -1,5 +1,7 @@
 # Privacy and safe use
 
+**Relay sends no data to Oyeah.** Setup and the Vault preview run locally without telemetry. When you use Sync or request a review, project notes and review records are stored in your private Google Drive. Google, OpenAI and Anthropic process data through the accounts you connect. Connector permissions may extend beyond the selected folder. Any backups you configure follow your own settings.
+
 Use a dedicated account or the narrowest connector scope available. Folder checks in the prompts do not restrict the provider's actual account permissions. If an app cannot confirm private ownership or requires permissions you do not accept, stop. A scheduled job may have different access from a chat.
 
 The setup page has no external assets, analytics or network requests. It embeds your folder ID in four local files. Installing them shares that configuration with the respective assistant provider. Drive stores the working records. Both assistant providers may process those records under your account settings. File names and model labels are not proof of authorship.

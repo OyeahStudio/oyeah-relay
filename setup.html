@@ -6,6 +6,11 @@
 <title>Set up Relay — Oyeah Labs</title>
 <style>
 *{box-sizing:border-box}body{margin:0 auto;width:min(90%,900px);font:17px/1.45 "Helvetica Neue",Arial,sans-serif;color:#1b201b;background:#fcfcf9;padding:30px 0 64px}header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header{border-bottom:1px solid;padding-bottom:18px}strong{font-size:21px;letter-spacing:-.04em}small,footer,summary{font-size:14px}small,footer{color:#4b5448}nav{display:flex;gap:6px;margin:32px 0}nav span{flex:1;background:#e8ebe4;font-weight:600;padding:12px;font-size:15px}nav [aria-current]{background:#ceff85}nav .past{background:#1b201b;color:white}h1{font-size:clamp(39px,6.4vw,70px);letter-spacing:-.055em;line-height:1.04;margin:36px 0 18px;overflow-wrap:anywhere}h2{font-size:22px;letter-spacing:-.035em;margin:0}p{max-width:67ch;margin:12px 0 18px}article{background:white;border:1px solid #d5d9d1;padding:clamp(16px,3vw,30px);margin:18px 0}input,button,textarea{font:inherit;color:inherit;padding:13px;border:1px solid;border-radius:4px}input:not([type=checkbox]),textarea{width:100%;margin:8px 0}input[type=checkbox]{width:20px;height:20px;vertical-align:middle;accent-color:#26381c;margin:0 10px 0 0}label{display:block;font-weight:600;margin:12px 0}button{background:#1b201b;color:#ceff85;cursor:pointer;font-weight:600;padding-inline:20px}button:hover{background:#ceff85;color:#1b201b}button.light{background:transparent;color:inherit;border-color:#aaa}button.light:hover{background:#edf0e9}button:disabled{background:#e8ebe4;color:#676e62;cursor:default;border-color:transparent}summary,a{cursor:pointer;color:inherit;text-underline-offset:3px}summary{font-weight:bold}details{margin:18px 0}textarea{font:14px/1.45 monospace;resize:vertical}footer{margin-top:38px;border-top:1px solid #cdd2c7;padding-top:16px}button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #164abd;outline-offset:3px}[role=alert]{color:#a12920}[role=status]{font-weight:bold;margin:10px 0}#result.ok{background:#ceff85;padding:14px}#result.bad{color:#a12920}#folder{font-size:16px}#lang{padding:7px 12px}.actions{display:flex;gap:10px;flex-wrap:wrap}#files button{margin-bottom:6px;font-size:14px}h1:focus{outline:none}@media(max-width:540px){body{font-size:16px;padding-top:16px}nav{margin:20px 0}nav span{font-size:13px;padding:9px 5px;text-align:center}h1{margin-top:22px}.row button,.actions button{flex:auto}header small{display:none}footer{align-items:flex-start}}
+.notice{border-left:4px solid #85b54a;padding:6px 16px;background:#eff7e6}.notice p{font-size:15px;margin:5px 0;max-width:none}.notice b{font-size:17px}
+select{font:inherit;color:inherit;padding:12px;width:100%;border:1px solid;border-radius:4px;background:white}
+.entry{border-top:1px solid #ccc;padding:12px 0;margin-top:12px;display:grid;grid-template-columns:1fr 2fr auto;align-items:end;gap:12px}.entry label{font-size:14px;margin:0;min-width:0}.entry input{font-size:16px;min-width:0}.entry button{margin-bottom:8px;font-size:14px}.entry .pick{grid-column:1/-1}.entry [hidden],[hidden]{display:none!important}
+#activeBox,#currentBox{padding:14px;background:#e8ebe4;overflow-wrap:anywhere}#activeBox label{margin:0 0 6px}#scopeNote{font-size:15px}#privacy{max-width:65ch}
+@media(max-width:600px){.entry{grid-template-columns:1fr;gap:2px}.entry button{justify-self:start}}
 </style></head>
 <body>
 <header><strong>↗ Relay <small> / 0.4 beta</small></strong><button class="light" id="lang" type="button">Italiano</button></header>
@@ -13,16 +18,21 @@
 <main>
 <section id="step1">
 <h1 id="h1" tabindex="-1"></h1><p id="lead"></p>
+<aside class="notice"><b id="privacyHead"></b><p id="privacyBody"></p></aside>
 <form id="setup" novalidate>
-<article><h2 id="drive"></h2><p id="create"></p>
-<label for="folder" id="folderLabel"></label>
+<article><label for="scope" id="scopeLabel"></label>
+<select id="scope"><option value="one" id="one" selected></option><option value="selected" id="selected"></option><option value="all" id="all"></option></select>
+<p id="scopeNote"></p><h2 id="drive"></h2><p id="create"></p>
+<div id="single"><label for="folder" id="folderLabel"></label>
 <input id="folder" required autocomplete="off" spellcheck="false" maxlength="500" placeholder="https://drive.google.com/drive/folders/…" aria-describedby="hint error">
+</div><div id="multiple" hidden><div id="entries"></div><button type="button" class="light" id="add"></button></div>
 <small id="hint"></small><div role="alert" id="error"></div>
 <details><summary id="opts"></summary><label><input id="enableVault" type="checkbox" checked><span id="vaultTitle"></span></label><p id="vaultInfo"></p><a id="vaultDemo" href="vault.html" target="_blank" rel="noopener"></a></details></article>
 <div class="row"><a href="https://drive.google.com/drive/my-drive" rel="noopener noreferrer" target="_blank" id="openDrive"></a><button id="submit"></button></div>
 </form></section>
 <section id="step2" hidden>
 <h1 id="h2" tabindex="-1"></h1><p id="both"></p>
+<div id="activeBox" hidden><label for="active" id="activeLabel"></label><select id="active"></select><p id="activeHelp"></p></div>
 <article><h2 id="install"></h2><p id="how"></p><button id="download"></button><details><summary id="inspect"></summary><textarea id="skill" rows="8" readonly aria-label="SKILL.md"></textarea></details></article>
 <article><h2 id="paste"></h2><p id="where"></p><button id="copy"></button><details id="view"><summary id="see"></summary><textarea id="project" readonly rows="6" aria-label="Project.txt"></textarea></details>
 <label><input type="checkbox" id="gpt">ChatGPT <span id="done1"></span></label>
@@ -32,7 +42,7 @@
 </section>
 <section id="step3" hidden>
 <h1 id="h3" tabindex="-1"></h1><p id="check"></p>
-<article><h2>01 / ChatGPT</h2><p id="write"></p><button id="copyWrite"></button>
+<p id="currentBox" hidden></p><article><h2>01 / ChatGPT</h2><p id="write"></p><button id="copyWrite"></button>
 <details id="viewWrite"><summary id="inspectWrite"></summary><textarea id="writer" rows="4" readonly aria-label="ChatGPT"></textarea></details></article>
 <article><h2>02 / Claude</h2><p id="read"></p><button id="copyRead"></button>
 <details id="viewRead"><summary id="inspectRead"></summary><textarea id="reader" rows="4" readonly aria-label="Claude"></textarea></details>
@@ -51,6 +61,27 @@ function folderID(value) {
   const id=m?m[1]:raw;
   if(!/^[a-zA-Z0-9_-]{16,100}$/.test(id))throw Error();
   return id;
+}
+function plans(mode,rows,vault){
+ if(!['one','selected','all'].includes(mode))throw Error();
+ const used=new Set(),names=new Set();
+ const included=mode==='selected'?rows.filter(r=>r.checked===true):rows;
+ if(!included.length||(mode==='one'&&included.length!==1))throw Error();
+ return included.map(r=>{
+  const id=folderID(r.folder);
+  const name=mode==='one'?'':r.name.trim().toLowerCase();
+  if(used.has(id)||names.has(name)||(mode!=='one'&&!/^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/.test(name))||name.length>32)throw Error();
+  names.add(name);used.add(id);
+  const files=generate(id,vault);
+  if(name){
+   files['SKILL.md']=files['SKILL.md'].replace('name: oyeah-relay\n','name: oyeah-relay-'+name+'\n')
+    .replace('Sync confirmed changes','Only for project configuration oyeah-relay-'+name+'. Sync confirmed changes')
+    .replace('For scheduled or incoming checks,','Require an exact oyeah-relay-'+name+' project binding and matching folder before every action, including Receive. Stop on any mismatch. For scheduled or incoming checks,');
+   files['Project.txt']=files['Project.txt'].replace('the oyeah-relay skill','the oyeah-relay-'+name+' skill');
+   for(const a of ['Claude','ChatGPT'])files[a+'-task.txt']='Only inside the project configured for oyeah-relay-'+name+'. Check the exact project binding and folder before access. Stop if missing or ambiguous.\n'+files[a+'-task.txt'];
+  }
+  return {name,files,gpt:false,claude:false};
+ });
 }
 function generate(value,enabled=false){
 const id=folderID(value);
@@ -99,20 +130,27 @@ return {'SKILL.md':skill,'Project.txt':project,'ChatGPT-task.txt':task('ChatGPT'
 </script><script>
 'use strict';
 const el=id=>document.getElementById(id);
+let configs=[];let index=0;
 let it=/^it/i.test(navigator.language),step=1,output,code='',topic='',revision=0;
 const t=(a,b)=>it?b:a;
 const labels={
+ privacyHead:['Relay sends no data to Oyeah.','Relay non invia alcun dato a Oyeah.'],
+ privacyBody:['Setup runs in your browser without analytics. Notes and reviews are stored in your private Google Drive. Google, OpenAI and Anthropic process data through the accounts you connect.','Il configuratore funziona nel browser, senza tracciamento. Note e pareri vengono salvati nel tuo Google Drive privato. Google, OpenAI e Anthropic elaborano i dati attraverso gli account che colleghi.'],
+ scopeLabel:['Where should Relay work?','Dove vuoi usare Relay?'],
+ one:['This project only','Solo questo progetto'],selected:['Selected projects','Progetti selezionati'],all:['All projects listed here','Tutti i progetti elencati qui'],
+ add:['+ Add project','+ Aggiungi progetto'],activeLabel:['Project to configure','Progetto da configurare'],
+ activeHelp:['Choose each project in turn. Install its own file in both apps and use only its matching instructions. Test each project separately.','Seleziona un progetto alla volta. Installa il suo file in entrambe le app e usa solo le istruzioni abbinate. Ripeti il test per ciascun progetto.'],
  s1:['01 Connect','01 Collega'],s2:['02 Set up','02 Configura'],s3:['03 Test','03 Verifica'],
- h1:['One shared folder.','Una cartella per due app.'],
+ h1:['Your projects. Your choice.','Scegli i tuoi progetti.'],
  lead:['Connect the same Google Drive account in ChatGPT and Claude. Both apps need skills, project instructions and access to read and create files.','Collega lo stesso account Google Drive in ChatGPT e Claude. Entrambe le app devono supportare skill e istruzioni di progetto e poter leggere e creare file.'],
  drive:['Create a private folder','Crea una cartella privata'],
- create:['Create an empty folder in My Drive for one test project. Keep access restricted to you. Copy the address from the browser.','Crea una cartella vuota nel tuo Drive per un progetto di prova. Mantieni l’accesso limitato solo a te. Copia l’indirizzo dalla barra del browser.'],
+ create:['Create a separate empty folder in My Drive for each project. Keep access restricted to you. Copy the address from the browser.','Crea una cartella vuota distinta nel tuo Drive per ogni progetto. Mantieni l’accesso limitato solo a te. Copia l’indirizzo dalla barra del browser.'],
  folderLabel:['Google Drive folder link','Link della cartella Google Drive'],
  hint:['A folder ID works too. Never paste passwords or access tokens. The link does not limit either app’s permissions.','Va bene anche l’ID della cartella. Evita password e token. Il link non limita i permessi delle app.'],
  opts:['Memory settings','Opzioni memoria'],vaultTitle:['Use Project Vault','Usa Project Vault'],
  vaultInfo:['Organize notes by topic and check revisions. Leave on for a new project.','Organizza le note per argomento e controlla le revisioni. Consigliato per i nuovi progetti.'],
  vaultDemo:['See an offline example ↗','Guarda un esempio offline ↗'],openDrive:['Open Google Drive ↗','Apri Google Drive ↗'],submit:['Set up Relay →','Configura Relay →'],
- h2:['One file for both apps.','Un file per entrambe le app.'],
+ h2:['One file per project.','Un file per progetto.'],
  both:['Use a new project in each app. Keep the file and instructions private. Both providers may process notes.','Usa un nuovo progetto in ciascuna app. Tieni privati il file e le istruzioni. Entrambi i fornitori possono elaborare le note.'],
  install:['1. Add the same skill twice','1. Installa la stessa skill nelle due app'],
  how:['In ChatGPT open Plugins → Skills → Add skill. In Claude open Explore → Add → Upload plugin. Choose the file downloaded here in both apps.','In ChatGPT vai su Plugin → Skill → Aggiungi skill. In Claude vai su Esplora → Aggiungi → Carica plugin. In entrambe le app seleziona il file scaricato qui.'],
@@ -136,9 +174,36 @@ function translate(){
  document.documentElement.lang=t('en','it');document.title=t('Set up Relay','Configura Relay');
  for(const [k,v] of Object.entries(labels))el(k).textContent=t(...v);
  el('lang').textContent=t('Italiano','English');el('guide').href=t('README.md','GUIDA.md');
+ scopeText();
  el('feedback').textContent='';
  if(code)messages();
  if(el('result').textContent)compare();
+}
+function scopeText(){
+ const mode=el('scope').value||'one';
+ el('single').hidden=mode!=='one';el('multiple').hidden=mode==='one';
+ el('scopeNote').textContent=mode==='one'?t('Only the project where you paste the instructions.','Solo il progetto in cui incolli le istruzioni.'):
+ (mode==='all'?t('Includes every row below. Future projects require setup.','Include tutte le righe qui sotto. I progetti futuri vanno aggiunti a mano.'):t('Tick the projects to include. Unticked rows are ignored.','Spunta i progetti da includere. Le righe non selezionate vengono ignorate.'))+
+ t(' Use short, unique aliases like studio-1. Removing a row does not disable an existing installation.',' Usa alias brevi e univoci come studio-1. Togliere una riga non disattiva installazioni precedenti.');
+ for(const row of el('entries').children){
+  row.querySelector('.pick').hidden=mode!=='selected';
+  row.querySelector('.pick span').textContent=t('Include project','Includi progetto');
+  row.querySelector('.alias').textContent=t('Project alias','Alias progetto');
+  row.querySelector('.link').textContent=t('Drive folder','Cartella Drive');
+  row.querySelector('button').textContent=t('Remove','Rimuovi');
+ }
+}
+function addRow(){
+ const row=document.createElement('div');row.className='entry';
+ for(const [cls,type] of [['pick','checkbox'],['alias','text'],['link','text']]){
+  const label=document.createElement('label'),input=document.createElement('input'),span=document.createElement('span');
+  input.type=type;input.autocomplete='off';input.spellcheck=false;input.className=cls+'Input';span.className=cls;
+  if(type==='checkbox'){label.className='pick';label.append(input,span)}
+  else{input.maxLength=cls==='alias'?32:500;input.placeholder=cls==='alias'?'studio-1':'https://drive.google.com/…';label.append(span,input)}
+  row.append(label);
+ }
+ const remove=document.createElement('button');remove.type='button';remove.className='light';remove.onclick=()=>{row.remove();clear()};
+ row.append(remove);el('entries').append(row);clear();scopeText();
 }
 function show(n){
  step=n;revision++;for(const id of ["copy","copyWrite","copyRead"])el(id).textContent=t(...labels[id]);
@@ -150,7 +215,7 @@ function show(n){
  el('feedback').textContent='';el('h'+n).focus();window.scrollTo(0,0);
 }
 function clear(){
- output=null;revision++;code='';
+ output=null;revision++;code='';configs=[];index=0;el('active').replaceChildren();el('currentBox').textContent='';
  for(const k of ['skill','project','writer','reader','answer'])el(k).value='';
  for(const k of ['error','result','feedback'])el(k).textContent='';
  el('folder').removeAttribute('aria-invalid');
@@ -191,12 +256,28 @@ function compare(){
  el('result').textContent=ok?t('Code matches. Confirm both links point to the same Drive file. This checks one direction only.','Il codice coincide. Verifica che i due link puntino allo stesso file Drive. La prova copre una sola direzione.'):t('Code mismatch. Paste just the code from Claude, including the hyphen.','Il codice non coincide. Incolla solo il codice ricevuto da Claude, con il trattino.');
 }
 el('lang').onclick=()=>{it=!it;translate()};
-el('folder').oninput=el('enableVault').onchange=clear;
+el('folder').oninput=el('entries').oninput=el('enableVault').onchange=clear;
+el('add').onclick=addRow;
+el('scope').onchange=()=>{clear();if(el('scope').value!=='one'&&!el('entries').children.length)addRow();scopeText()};
 el('setup').onsubmit=e=>{
  e.preventDefault();
- try{output=generate(el('folder').value,el('enableVault').checked)}catch{
-  el('error').textContent=t('Use the Drive folder address or its ID. Remove extra parameters.','Usa l’indirizzo della cartella Drive o il suo ID. Rimuovi i parametri aggiuntivi.');el('folder').setAttribute('aria-invalid','true');el('folder').focus();return;
+ const mode=el('scope').value;
+ const rows=mode==='one'?[{folder:el('folder').value}]:Array.from(el('entries').children,row=>({
+  checked:row.querySelector('.pickInput').checked,name:row.querySelector('.aliasInput').value,folder:row.querySelector('.linkInput').value
+ }));
+ try{configs=plans(mode,rows,el('enableVault').checked)}catch{
+  el('error').textContent=mode==='one'?t('Enter a valid Drive folder link or ID.','Inserisci un link o ID di cartella Drive valido.'):t('Include at least one project. Use distinct folders and unique aliases starting with a letter, using a–z, digits and single hyphens.','Includi almeno un progetto. Usa cartelle distinte e alias univoci che iniziano con una lettera, con caratteri a–z, cifre e trattini singoli.');
+  if(mode==='one'){el('folder').setAttribute('aria-invalid','true');el('folder').focus()}return;
  }
+ el('activeBox').hidden=el('currentBox').hidden=mode==='one';
+ el('active').replaceChildren(...configs.map((c,i)=>new Option(c.name,String(i))));
+ selectProject(0);
+};
+function selectProject(i){
+ index=i;const cfg=configs[i];output=cfg.files;code='';
+ el('currentBox').textContent=cfg.name;el('answer').value=el('result').textContent=el('writer').value=el('reader').value='';
+ el('result').className='';el('gpt').checked=cfg.gpt;el('claude').checked=cfg.claude;el('next').disabled=!(cfg.gpt&&cfg.claude);
+ el('view').open=false;
  el('skill').value=output['SKILL.md'];el('project').value=output['Project.txt'];
  el('files').replaceChildren();
  for(const name of Object.keys(output)){
@@ -204,8 +285,9 @@ el('setup').onsubmit=e=>{
  }
  show(2);translate();
 };
+el('active').onchange=()=>selectProject(Number(el('active').value));
 el('download').onclick=()=>download('SKILL.md');
-el('gpt').onchange=el('claude').onchange=()=>el('next').disabled=!(el('gpt').checked&&el('claude').checked);
+el('gpt').onchange=el('claude').onchange=()=>{const c=configs[index];c.gpt=el('gpt').checked;c.claude=el('claude').checked;el('next').disabled=!(c.gpt&&c.claude)};
 el('back').onclick=()=>show(1);el('next').onclick=()=>code?show(3):start();el('previous').onclick=()=>show(2);el('again').onclick=start;
 el('answer').oninput=()=>{el('result').textContent='';el('result').className=''};
 el('verify').onsubmit=e=>{e.preventDefault();compare()};
