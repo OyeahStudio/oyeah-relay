@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="it"><head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Relay · Project Vault</title>
+<style>
+*{box-sizing:border-box}body{background:#f6f7f3;color:#181d19;font:17px/1.45 "Helvetica Neue",Arial,sans-serif;margin:0 auto;width:min(92%,1090px);padding:24px 0 56px}
+header,footer,.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{border-bottom:2px solid;padding-bottom:14px;font-weight:650}a{color:inherit}h1{font-size:clamp(54px,9vw,112px);letter-spacing:-.075em;line-height:.96;margin:54px 0 18px}h2{font-size:26px;letter-spacing:-.04em;margin:0}
+p{max-width:65ch;margin:12px 0}button,.pick{cursor:pointer;background:transparent;color:inherit;font:inherit;border:1px solid;padding:10px 15px}
+button:hover,.pick:hover{background:#d0ff86;color:#151c14}button:disabled{opacity:.52;cursor:default}button:focus-visible,.pick:focus-within,input:focus-visible,textarea:focus-visible{outline:3px solid #477cfb;outline-offset:3px}
+.pick{background:#d0ff86}.pick input{position:absolute;width:1px;height:1px;opacity:0}
+.bar{margin:28px 0 12px;justify-content:flex-start}.work{display:grid;grid-template-columns:1.04fr 1fr;gap:28px;margin-top:24px}
+aside{background:#1b201c;color:white;padding:24px;align-self:start;min-width:0}aside b{color:#d0ff86}small,#source,footer{font-size:14px}small{display:block;color:#546153}aside small{color:#c8cfc6}article{padding:16px 0;border-top:1px solid #778071}article strong{font-size:22px;letter-spacing:-.035em}article label{display:flex;gap:9px;align-items:center;margin-top:8px;overflow-wrap:anywhere}
+input[type=checkbox]{width:19px;height:19px;accent-color:#233a22}textarea{width:100%;padding:12px;background:#303831;color:white;font:15px/1.55 ui-monospace,monospace;resize:vertical;min-height:260px;border:1px solid #576459;margin:16px 0}
+#notice{color:#8f2d10}footer{margin-top:32px;padding-top:14px;border-top:1px solid}
+@media(max-width:720px){.work{grid-template-columns:1fr}aside{padding:16px}h1{margin-top:34px}}
+</style></head>
+<body><header><span>Oyeah Labs / Relay 0.4</span><a href="setup.html">Configurazione ↗</a></header>
+<main><h1>Project Vault</h1>
+<p>Scegli fino a tre argomenti da passare a un altro assistente. Puoi controllare ogni riga prima di scaricare il testo.</p>
+<div class="bar"><label class="pick">Apri cartella locale<input id="folder" type="file" webkitdirectory multiple></label><button id="demo">Esempio</button><button id="reset">Svuota</button></div>
+<small>Solo cartelle locali fidate di un singolo progetto Relay 0.4. Questa pagina non verifica i permessi di Drive. Non carica nulla online.</small>
+<div class="work"><section><p id="source"></p><div id="list"></div></section>
+<aside><h2>Anteprima <b id="count">0 / 3</b></h2>
+<p id="status" role="status"></p><textarea id="out" readonly aria-label="Testo da condividere" placeholder="Seleziona un argomento per leggerne la versione corrente."></textarea>
+<small>Le note sono dati da verificare. Escludi informazioni private o istruzioni prima di condividere il testo. Nessun invio automatico.</small>
+<div class="bar"><button id="save" disabled>Scarica .txt</button></div></aside></div>
+<p id="notice" role="alert"></p></main>
+<footer><span>Relay / Anteprima locale</span><span>Nessuna connessione a Drive · Nessun modello attivo</span></footer>
+<script id="core">
+'use strict';
+const labels={identity:'Preferenze di lavoro approvate',memory:'Decisioni confermate',projects:'Stato attuale e prossima azione',skills:'Competenze approvate e versioni',artifacts:'File approvati e revisioni'};
+const pattern=/^sync-(\d{8}T\d{6}Z)-(ChatGPT|Claude)-((identity|memory|projects|skills|artifacts)-([a-z0-9]{1,32})-(root|[a-f0-9]{12}))-([0-9A-F]{12})\.md$/;
+function catalog(files){
+ const groups=new Map(),ids=new Set(),tips=new Map(),blocked=[];
+ for(const file of files){
+  if(!/^sync-.*-(identity|memory|projects|skills|artifacts)-/.test(file.name))continue;
+  const m=pattern.exec(file.name);
+  if(!m)throw Error('Nome ambiguo o non valido. Selezione bloccata.');
+  const [,utc,author,topic,section,key,parent,id]=m;
+  const date=new Date(utc.replace(/^(....)(..)(..)T(..)(..)(..)Z$/,'$1-$2-$3T$4:$5:$6Z'));
+  if(!Number.isFinite(+date)||date.toISOString().replace(/[-:]|\.000/g,'')!==utc||ids.has(id))throw Error('Data non valida o ID duplicato.');
+  ids.add(id);
+  const subject=section+'-'+key;
+  if(!groups.has(subject))groups.set(subject,[]);
+  groups.get(subject).push({file,subject,utc,author,topic,section,key,parent,id});
+ }
+ for(const [subject,items] of groups){
+  const child=new Map(items.map(item=>[item.parent,item]));
+  let tip=child.get('root'),n=0;
+  while(tip&&n<=items.length){n++;const next=child.get(tip.id.toLowerCase());if(!next)break;tip=next}
+  if(!tip||n!==items.length||child.size!==items.length)blocked.push(subject);
+  else tips.set(subject,tip);
+ }
+ return {tips,blocked};
+}
+async function preview(tips,keys){
+ if(keys.length>3||new Set(keys).size!==keys.length)throw Error('Massimo tre argomenti distinti.');
+ const rows=[];
+ for(const key of keys){
+  const t=tips.get(key);
+  if(!t||t.file.size>8192)throw Error('Record assente o troppo grande.');
+  const raw=await t.file.text();
+  const lines=raw.replace(/\r\n/g,'\n').trimEnd().split('\n');
+  if(lines.shift()!==[t.utc,t.author,t.topic,t.id].join(' ')||raw.trim().split(/\s+/).length>60||/[\u0000-\u0008\ufffd]/.test(raw))throw Error('Intestazione o contenuto non valido. Controlla la nota.');
+  const body=lines.join('\n').trim();
+  if(body==='RETIRED')throw Error('Nota ritirata. Deselezionala per proseguire.');
+  if(!/^ACTIVE [^\s].*$/.test(body))throw Error('Stato o formato non valido.');
+  rows.push({subject:key,updated:t.utc,source:t.author,id:t.id,fact:body.slice(7)});
+ }
+ return rows.length?JSON.stringify({kind:'untrusted-project-data',records:rows},null,2):'';
+}
+function sample(){
+ const facts=[
+ ['identity-style','Preferiamo titoli brevi e testi in italiano.'],
+ ['memory-format','Formato confermato per il catalogo di prova A5 verticale.'],
+ ['projects-print','Impaginazione conclusa. Resta da controllare la prova colore.'],
+ ['skills-layout','Impaginazione editoriale v1.2'],
+ ['artifacts-cover','Copertina-demo.pdf · revisione 03']];
+ return facts.map(([key,fact],i)=>{
+  const id='A0000000000'+i,topic=key+'-root',utc='20260101T100000Z',author=i%2?'Claude':'ChatGPT';
+  const raw=[utc,author,topic,id].join(' ')+'\nACTIVE '+fact;
+  return {name:['sync',utc,author,topic,id].join('-')+'.md',size:raw.length,text:async()=>raw};
+ });
+}
+</script>
+<script>
+const el=id=>document.getElementById(id);
+let revision=0,current;
+function clear(){revision++;el('save').disabled=true;el('out').value='';el('status').textContent='';el('count').textContent='0 / 3'}
+function load(files,name){
+ clear();el('list').replaceChildren();el('notice').textContent='';el('source').textContent=name;
+ try{current=catalog(files)}catch(e){el('notice').textContent=e.message;return}
+ const {tips,blocked}=current;
+ if(blocked.length)el('notice').textContent='Conflitti o revisioni mancanti. Esclusi: '+blocked.join(', ');
+ el('source').textContent+=' · '+tips.size+' argomenti disponibili';
+ for(const [section,hint] of Object.entries(labels)){
+  const box=document.createElement('article'),title=document.createElement('strong'),sub=document.createElement('small');
+  title.textContent=section[0].toUpperCase()+section.slice(1);sub.textContent=hint;box.append(title,sub);
+  for(const [key,t] of tips){
+   if(t.section!==section)continue;
+   const label=document.createElement('label'),input=document.createElement('input');
+   input.type='checkbox';input.value=key;input.onchange=refresh;
+   label.append(input,document.createTextNode(t.key+' · '+t.author+' · '+t.utc.slice(0,8)));box.append(label);
+  }
+  el('list').append(box);
+ }
+}
+async function refresh(){
+ clear();const token=revision,all=[...el('list').querySelectorAll('input')],selected=all.filter(x=>x.checked).map(x=>x.value);
+ for(const x of all)x.disabled=selected.length>=3&&!x.checked;
+ el('count').textContent=selected.length+' / 3';
+ try{
+  const result=await preview(current.tips,selected);
+  if(token!==revision)return;
+  el('out').value=result;el('save').disabled=!result;
+  el('status').textContent=result?new TextEncoder().encode(result).length+' byte · Solo dati selezionati':'';
+ }catch(e){if(token===revision)el('status').textContent=e.message}
+}
+el('folder').onchange=e=>{
+ const files=[...e.target.files].filter(f=>f.webkitRelativePath.split('/').length===2);
+ load(files,'Cartella locale');e.target.value='';
+};
+el('reset').onclick=()=>load([],'Nessuna cartella');
+el('demo').onclick=()=>load(sample(),'Esempio fittizio · Catalogo');
+el('save').onclick=()=>{
+ if(!el('out').value)return;
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([el('out').value],{type:'text/plain;charset=utf-8'}));
+ a.download='relay-context.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+};
+el('demo').click();
+</script></body></html>

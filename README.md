@@ -1,5 +1,7 @@
 # Oyeah Relay
 
+**0.4 preview** · [Try the five project sections offline](VAULT.md). Optional, with no change to existing Drive folders.
+
 **Even AI needs a second opinion.**
 
 ChatGPT and Claude share short project notes through Google Drive. Ask for a second opinion and the other assistant gets the question without the first answer. The first assistant compares both assessments and flags what to check. You decide.

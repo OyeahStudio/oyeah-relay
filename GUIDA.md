@@ -1,5 +1,7 @@
 # Oyeah Relay · Guida italiana
 
+**Anteprima 0.4** · [Prova le cinque sezioni del progetto](VAULT.md). La prova locale lascia inalterate le cartelle Drive esistenti.
+
 ChatGPT e Claude condividono brevi note di progetto su Google Drive. Quando chiedi un secondo parere, il secondo assistente riceve la domanda senza la prima risposta. Il primo confronta le valutazioni e indica cosa verificare. Decidi tu.
 
 **Per iniziare** servono una cartella Drive privata e due account con skill personalizzate, istruzioni di progetto e accesso a Drive in lettura e creazione.
