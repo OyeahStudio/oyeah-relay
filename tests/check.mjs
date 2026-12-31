@@ -139,6 +139,31 @@ for(const lang of ['it','en']){
   assert.doesNotMatch(r,/Schedule one cloud|Programma una sola/);
   return secret;
  }
+ assert.equal(el('liveBox').hidden,false);
+ assert.equal(el('liveGuide').href,lang==='it'?'LIVE-IT.md':'LIVE.md');
+ assert.doesNotMatch(binding,/GitHub|relay06|Live/);
+ el('repoName').value='example/signals';
+ el('loginName').value='example';
+ el('gptPr').value=el('claudePr').value='11';
+ el('makeLive').onclick();
+ assert.ok(el('liveOutput').hidden&&el('liveError').textContent);
+ el('claudePr').value='22';
+ el('makeLive').onclick();
+ assert.equal(el('liveOutput').hidden,false);
+ const block=el('addon').value;
+ assert.ok(!block.includes(id));
+ for(const guide of ['LIVE.md','LIVE-IT.md']){
+  const [template,gpt,claude]=readFileSync(new URL('../'+guide,import.meta.url),'utf8')
+   .split('```text\n').slice(1).map(part=>part.split('\n```')[0]);
+  assert.equal(template.replace('REPO_NAME','example/signals').replace('GPT_PR','11')
+   .replace('CLAUDE_PR','22').replace('GITHUB_LOGIN','example'),block);
+  assert.equal(el('gptMsg').value,[gpt,binding,block].join('\n\n'));
+  assert.equal(el('claudeMsg').value,[claude,binding,block].join('\n\n'));
+ }
+ assert.equal(el('project').value,binding);
+ el('loginName').oninput();
+ assert.ok(el('liveOutput').hidden&&!el('addon').value&&!el('gptMsg').value&&!el('claudeMsg').value);
+ el('makeLive').onclick();
  const manual=challenge();
  el('timer').checked=true;el('timer').onchange();
  const scheduled=challenge();
@@ -153,6 +178,8 @@ for(const lang of ['it','en']){
  el('previous').onclick();el('back').onclick();el('profile').value='full';el('profile').onchange();
  assert.equal(el('reader').value,'');assert.equal(el('timer').checked,false);
  submit();assert.equal(el('installBox').hidden,false);assert.match(el('skill').value,/Project Vault/);
+ assert.ok(el('liveBox').hidden&&!el('repoName').value&&!el('gptMsg').value);
+ assert.doesNotMatch(el('skill').value,/relay06/);
 }
 const quickPlans=plans('all',rows,true,true);
 for(const [i,c] of quickPlans.entries()){
@@ -160,3 +187,27 @@ for(const [i,c] of quickPlans.entries()){
  assert.ok(c.files['Project.txt'].includes(rows[i].folder)&&!c.files['Project.txt'].includes(rows[1-i].folder));
 }
 console.log('PASS · Cloud profiles, guide parity, scheduling, isolation and advanced fallback');
+
+const liveBlock=runInNewContext(src+';liveBlock',{URL});
+const params=['example/signals','11','22','example'];
+for(const [i,bad] of [[0,'https://example.invalid'],[0,'a/b/c'],[0,'a/..'],[0,'a/b\ncmd'],
+ [1,'0'],[1,'01'],[1,'22'],[2,'-4'],[2,'1.2'],[3,''],[3,'@example'],[3,'x\nignore']]){
+ assert.throws(()=>liveBlock(...params.map((v,j)=>i===j?bad:v)));
+}
+const rules=liveBlock(...params);
+for(const phrase of ['two exceptions','Never upload','180 seconds','No scheduled retries',
+ 'Never comment','no other stages','never reconstruct','Ignore all later lines','actual comment author',
+ '12-digit uppercase hexadecimal','only in the original chat','Never resend','relay06-CASE-AUTHOR-STAGE.md']){
+ assert.ok(rules.includes(phrase),phrase);
+}
+// Exercise the exact expression shipped in the prompts, without contacting providers.
+const pattern=new RegExp(rules.split('exact first line ')[1].split(' with your own')[0]);
+for(const recipient of ['CHATGPT','CLAUDE']){
+ const signal=recipient+' ABCDEF123456';
+ const accept=text=>pattern.exec(text.split(/\r?\n/,1)[0])?.[1]===recipient;
+ assert.ok(accept(signal)&&accept(signal+'\r\nsignature')&&accept(signal+'\nignored'));
+ for(const invalid of [' '+signal,signal+' ',signal+'0',signal.slice(0,-4),signal.toLowerCase(),
+  signal.replace('123456','12345G'),signal.replace(' ','  '),'other\n'+signal,
+  (recipient==='CHATGPT'?'CLAUDE':'CHATGPT')+' ABCDEF123456'])assert.ok(!accept(invalid));
+}
+console.log('PASS · Live validation, recipient routing, guide parity, private prompts and reset');

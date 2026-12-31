@@ -4,7 +4,7 @@ import {readFileSync,lstatSync} from 'node:fs';
 import {join} from 'node:path';
 const root=fileURLToPath(new URL('../',import.meta.url));
 export function check(name,bytes){
- if(!/^(?:\.gitignore|LICENSE|(?:README|GUIDA|PROTOCOL|SECURITY|VAULT|CONTRIBUTING)\.md|(?:setup|vault)\.html|assets\/(?:business-plan|payoff|relay-demo)\.gif|assets\/relay-cover\.png|benchmarks\/(?:exchange-v1\.json|pilot\.mjs)|local\/(?:README|text-mode)\.md|local\/(?:Avvia-Relay|Prova-Relay|Confronta-Consumi|Test-Scambio)\.command|local\/(?:benchmark|brief|compare30|menu|preflight|quality|relay|report|smoke|usage)\.mjs|tests\/(?:check|(?:brief|compare30|launcher|local|preflight|text-mode|usage|vault)\.test)\.mjs)$/.test(name))
+ if(!/^(?:\.gitignore|LICENSE|(?:README|GUIDA|(?:CLOUD|LIVE|ADVANCED)(?:-IT)?|PROTOCOL|SECURITY|VAULT|CONTRIBUTING)\.md|(?:setup|vault)\.html|assets\/(?:business-plan|payoff|relay-demo)\.gif|assets\/relay-cover\.png|benchmarks\/(?:exchange-v1\.json|pilot\.mjs)|local\/(?:README|text-mode)\.md|local\/(?:Avvia-Relay|Prova-Relay|Confronta-Consumi|Test-Scambio)\.command|local\/(?:benchmark|brief|compare30|menu|preflight|quality|relay|report|smoke|usage)\.mjs|tests\/(?:check|(?:brief|compare30|launcher|local|preflight|text-mode|usage|vault)\.test)\.mjs)$/.test(name))
   throw Error('Unexpected release file');
  if(name.startsWith('assets/'))return;
  const s=new TextDecoder('utf-8',{fatal:true}).decode(bytes);

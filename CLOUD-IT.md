@@ -39,4 +39,4 @@ Test Relay Cloud in sola lettura. Cerca solo la nota con argomento testphone nel
 
 Conferma una decisione condivisibile in un progetto, poi chiedi all’altro di controllare l’ultima nota pertinente. Le note tecniche restano escluse. Per ogni nuovo progetto ripeti la configurazione con una cartella diversa. Per interrompere, sospendi eventuali attività e rimuovi le istruzioni da entrambe le app. I file già creati restano nel tuo Drive.
 
-La prova originale ha verificato una scrittura programmata e una lettura richiesta da iPhone a Mac spento nella configurazione dell’autore. Questo percorso semplificato va provato sui tuoi account. Nessuna garanzia di consegna immediata, backup GitHub o lettura automatica. Per Vault e pareri usa la [modalità avanzata](GUIDA.md) separatamente.
+La prova originale ha verificato una scrittura programmata e una lettura richiesta da iPhone a Mac spento su un account. Verifica le tue autorizzazioni. Memoria e storico restano solo su Drive. Nessun backup su GitHub. Se usi già Cloud 0.5, mantieni il blocco qui sopra. Per i pareri su richiesta aggiungi [Live sperimentale](LIVE-IT.md).

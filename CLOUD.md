@@ -39,4 +39,4 @@ Read-only Relay Cloud test. Find only the testphone topic note in the configured
 
 Confirm a shareable decision in one project and ask the other to check the latest relevant note. Test topics stay separate. Repeat setup with a distinct folder for each new project. To stop, pause tasks and remove the instructions in both apps. Existing files remain in Drive.
 
-The original pilot verified a scheduled write and a user-requested iPhone read with the author's Mac off. Test this simplified path on your own accounts. No instant delivery guarantee, GitHub backup or automatic reader. For Vault and reviews, use [advanced mode](README.md) separately.
+The original pilot verified a scheduled write and a user-requested iPhone read with the Mac off on one account. Check your permissions. Memory and history stay on Drive only. No GitHub backup. Keep the Cloud 0.5 block above if already installed. For on-demand reviews add [experimental Live](LIVE.md).
