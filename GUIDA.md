@@ -1,11 +1,11 @@
 # Oyeah Relay 0.6.0 · Cloud
 
-[Inizia dal telefono](CLOUD-IT.md) · [English](README.md)
+[Installa dal telefono con Claude o ChatGPT](START-IT.md) · [English](README.md)
 
 Riprendi in Claude una decisione presa in ChatGPT o viceversa. Durante il lavoro Cloud salva automaticamente le novità confermate in note private di massimo 60 parole. L’altro assistente le consulta quando riprendi il progetto. Memoria e storico restano solo su Google Drive. Nessuna copia delle chat o backup su GitHub.
 
 1. Collega lo stesso account Drive in entrambe le app. Crea una cartella privata e un progetto privato per app.
-2. Segui la [guida Cloud](CLOUD-IT.md) e salva le stesse istruzioni nei due progetti. Puoi farlo senza computer né account GitHub.
+2. Segui la [procedura guidata](START-IT.md) e salva le stesse istruzioni nei due progetti. Puoi farlo senza computer né account GitHub.
 3. Prova una decisione fittizia in entrambe le direzioni. Preferisci il configuratore offline? Estrai lo [ZIP](https://github.com/OyeahStudio/oyeah-relay/archive/refs/heads/main.zip) e apri setup.html.
 
 ## Live facoltativo · sperimentale

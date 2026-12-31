@@ -1,5 +1,7 @@
 # Relay Live 0.6.0 · sperimentale
 
+[Installazione guidata con Claude o ChatGPT](START-IT.md)
+
 [Cloud](CLOUD-IT.md) · [English](LIVE.md)
 
 **Prova iniziale su un solo account con una PR e otto caratteri.** Restano da provare due PR, gli ID di 12 caratteri e l’installazione su account nuovi. Gli avvii a vuoto possono consumare quota. Nessuna garanzia di consegna o di ascolto continuo.
@@ -48,6 +50,6 @@ Configure this dedicated Claude Code thread as the Claude receiver for the attac
 
 ## Prova e arresto
 
-Chiedi in ChatGPT «Usa Live per chiedere a Claude se due pezzi da 8 cm entrano in 18 cm. È una prova senza effetti sul progetto». Poi inverti le app con misure diverse. Verifica un solo commento sulla PR del destinatario, solo nome e codice sulla prima riga. Su Drive cerca domanda, parere e sintesi con lo stesso ID. La prima valutazione resta nella chat originale.
+Nell’app scelta chiedi «Usa Live per chiedere all’altro assistente se due pezzi da 8 cm entrano in 18 cm. È una prova senza effetti sul progetto». Poi inverti le app con misure diverse. Verifica un solo commento sulla PR del destinatario, solo nome e codice sulla prima riga. Su Drive cerca domanda, parere e sintesi con lo stesso ID. La prima valutazione resta nella chat originale.
 
 Dopo al massimo tre minuti di attesa, se il parere manca, torna nella stessa chat e scrivi «controlla il parere». Nessun nuovo avviso. Se la chat è persa, comunica all’iniziatore l’ID per annullare il caso. Per disattivare Live sospendi l’attività, ferma il thread e rimuovi solo il blocco Live da entrambi i progetti. Cloud rimane attivo.

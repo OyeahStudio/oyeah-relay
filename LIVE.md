@@ -1,5 +1,7 @@
 # Relay Live 0.6.0 · experimental
 
+[Guided setup with Claude or ChatGPT](START.md)
+
 [Cloud](CLOUD.md) · [Italiano](LIVE-IT.md)
 
 **Pilot on one account with one PR and eight characters.** Two PRs, 12-character IDs and fresh-account setup remain untested. Unrelated wake-ups can consume quota. Delivery and continuous listening are not guaranteed.
@@ -48,6 +50,6 @@ Configure this dedicated Claude Code thread as the Claude receiver for the attac
 
 ## Test and stop
 
-Ask ChatGPT “Use Live to ask Claude whether two 8 cm pieces fit in 18 cm. This test has no project effect.” Then reverse apps with different measurements. Verify one comment on the recipient PR with only recipient and code on line one. On Drive expect brief, review and summary with the same ID. The first assessment stays in the original chat.
+In your chosen app ask “Use Live to ask the other assistant whether two 8 cm pieces fit in 18 cm. This test has no project effect.” Then reverse apps with different measurements. Verify one comment on the recipient PR with only recipient and code on line one. On Drive expect brief, review and summary with the same ID. The first assessment stays in the original chat.
 
 After at most three minutes, if still pending, return to that chat and say “check the review”. No new signal. If the chat is lost, tell the initiator the ID to cancel the case. To disable Live pause the task, stop the thread and remove only the Live block from both projects. Cloud stays active.

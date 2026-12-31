@@ -233,3 +233,22 @@ for(const recipient of ['CHATGPT','CLAUDE']){
   (recipient==='CHATGPT'?'CLAUDE':'CHATGPT')+' ABCDEF123456'])assert.ok(!accept(invalid));
 }
 console.log('PASS · Live validation, recipient routing, guide parity, private prompts and reset');
+
+// A single, self-contained clipboard payload per language, independent of the starting app.
+const guideText=name=>readFileSync(new URL('../'+name+'.md',import.meta.url),'utf8');
+const codeBlocks=name=>guideText(name).split('```text\n').slice(1).map(s=>s.split(/\n *```/)[0].trim());
+for(const [suffix,home] of [['-IT','GUIDA'],['','README']]){
+ const start='START'+suffix;
+ const [prompt,...extra]=codeBlocks(start);
+ assert.equal(extra.length,0);
+ assert.match(prompt,/Claude o ChatGPT|Claude or ChatGPT/);
+ assert.match(prompt,/Riprendi Relay|Resume Relay/);
+ assert.match(prompt,/Inverti le app|Reverse apps/);
+ assert.match(prompt,/consenso esplicito per ciascuna prova Live|explicit consent for each Live test/);
+ assert.ok(prompt.includes(quickPlans[0].files['Project.txt'].replace(rows[0].folder,'FOLDER_ID')));
+ for(const template of codeBlocks('LIVE'+suffix))assert.equal(prompt.split(template).length,2);
+ for(const page of [home,'CLOUD'+suffix,'LIVE'+suffix])assert.ok(guideText(page).includes('('+start+'.md)'));
+ assert.doesNotMatch(guideText('CLOUD'+suffix),/In the ChatGPT project|Nel progetto ChatGPT|Send this to ChatGPT|Invia questo messaggio a ChatGPT/);
+ assert.doesNotMatch(prompt,/https?:\/\/|EXAMPLE_ONLY|SECOND_ONLY/);
+}
+console.log('PASS · bilingual phone setup, one payload for either app, Cloud and Live template parity');
