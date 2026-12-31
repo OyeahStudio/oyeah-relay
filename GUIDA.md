@@ -4,6 +4,20 @@
 
 Riprendi in Claude una decisione presa in ChatGPT o viceversa. Durante il lavoro Cloud salva automaticamente le novità confermate in note private di massimo 60 parole. L’altro assistente le consulta quando riprendi il progetto. Memoria e storico restano solo su Google Drive. Nessuna copia delle chat o backup su GitHub.
 
+## Confronta Archivio e Live
+
+| Funzione | Archivio | Archivio + Live |
+| --- | :---: | :---: |
+| Decisioni condivise | Sì | Sì |
+| Storico delle note su Drive | Sì | Sì |
+| Sincronizzazione automatica durante il lavoro | Sì | Sì |
+| Secondo parere su richiesta | No | Sì |
+| Delega di lavori | No | Sì |
+| Controllo reciproco | No | Sì |
+| Serve un account GitHub | No | Sì |
+
+Per l’archivio basta Drive. Live è sperimentale e richiede che entrambe le app siano in ascolto. I tempi di risposta possono variare.
+
 [Inizia qui](START-IT.md). Copia il messaggio in ChatGPT o Claude. Ti guiderà a collegare Google Drive e provare l’archivio in entrambe le direzioni. Per l’archivio basta Drive. Se hai già il pacchetto, apri `setup.html`.
 
 ## Live facoltativo · sperimentale

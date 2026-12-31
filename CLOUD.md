@@ -6,7 +6,7 @@
 
 ## 1. Connect Drive
 
-Connect the same Google account in ChatGPT and Claude. Create a private project in each and one new empty folder in My Drive accessible only to you. Copy its link without changing sharing. Both apps need to read and create Markdown and verify permissions. Connector access may be broader than this folder. Providers process shared text.
+Connect the same Google account in ChatGPT and Claude. Check for a private project in each app. If one is missing, use [guided setup](START.md) or create only the missing project. Reuse its counterpart’s verified Relay folder. Only a new pair needs a new empty folder in My Drive accessible only to you. Copy its link without changing sharing. Both apps need to read and create Markdown and verify permissions. Connector access may be broader than this folder. Providers process shared text.
 
 ## 2. Copy once
 

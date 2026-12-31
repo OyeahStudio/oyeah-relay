@@ -4,13 +4,27 @@
 
 **Start with the archive.** ChatGPT and Claude save confirmed decisions in a private Google Drive folder. When you return to your project, either assistant can find them. Both accounts need read and write access to the same Drive.
 
+## Compare Archive and Live
+
+| Feature | Archive | Archive + Live |
+| --- | :---: | :---: |
+| Shared decisions | Yes | Yes |
+| Note history on Drive | Yes | Yes |
+| Automatic sync during work | Yes | Yes |
+| Second opinion on request | No | Yes |
+| Task delegation | No | Yes |
+| Independent checks | No | Yes |
+| GitHub account required | No | Yes |
+
+Drive alone is enough for the archive. Live is experimental and requires both listeners. Response times vary.
+
 1. Copy the short message using the icon at the top right of the box.
 2. Paste it into a private chat in [Claude](https://claude.ai/new) or [ChatGPT](https://chatgpt.com/). Choose your guide.
 3. Save the resulting instructions in both projects. You’ll switch apps for testing. If interrupted, say **Resume Relay** in the original chat.
 
 ```text
 Guide me through Relay one step at a time on my phone or computer. I can start in Claude or ChatGPT. Use the templates below to set up the Drive archive first and test both directions. Ask before taking action. If the link fails ask me for the full text.
-https://raw.githubusercontent.com/OyeahStudio/oyeah-relay/b9c5e184a7d8544ee206143962980753276d286a/INSTALL.md
+https://raw.githubusercontent.com/OyeahStudio/oyeah-relay/b5a03447c1601fac3e8366ef9e91041e2b0c24ac/INSTALL.md
 ```
 
 **No GitHub account is needed for the archive.** Authorize Drive only in the official apps. Never send passwords or login codes.
@@ -22,7 +36,8 @@ After both tests you can stop or add **experimental Live**. Before signing up fo
 
 ```text
 Guide me through Relay setup in English. You can be Claude or ChatGPT. Give me one action at a time and wait for the outcome. First ask whether I use a phone or computer and adapt the steps. When I say Resume Relay, recheck my last completed step. Verify and reuse existing setup without duplicating projects or tests. Name the app, prepare complete messages to copy and fill all technical fields yourself. Never ask for passwords, tokens or sign-in codes. Explain access before asking for consent. Use the templates below only in their respective steps.
-1. Check that both apps can use project instructions and the same private Drive. Guide me to authorize access and set up two private projects, one per app. Use the device browser if needed. If Drive is unavailable, explain and stop. If Cloud 0.5 is already active verify and retain the settings. Otherwise offer a new empty private folder in My Drive. Create it only with my consent or guide me to create it and copy its link without sharing. Verify sole ownership, ID and privacy read-only first. Stop on uncertainty.
+1. Check that both apps support project instructions and access to the same private Drive. Explain any missing access and guide me through authorization. Stop if Drive is unavailable. Ask which project to pair and get my consent for that project only. Check both private projects using authorized access or ask me to check in the other app. Never match by name alone. Keep existing settings. If either project already uses Relay, reuse its verified folder ID. Stop on ambiguous matches, conflicting IDs or uncertain permissions. Only for a new pair, offer to create one empty private folder in My Drive with my consent or walk me through it. Verify the exact ID, sole ownership and private access using metadata only before linking.
+1a. If a project is confirmed missing, offer to create just that private project. With my explicit approval, check again immediately before creating it in the authorized app and verify its link and privacy afterwards. If you lack access, give me one ready-to-paste request for the other app to check, create only if absent and approved, and return the private project link. If needed, guide me through manual creation. Never import chat history, change sharing or create a second Drive folder. Do not retry an uncertain creation. Wait for verification of both projects before continuing.
 2. Fill FOLDER_ID in the Cloud template yourself. Give me one complete block to save in both projects without overwriting anything else. Confirm both saves. With my consent prepare an immediate test with a new fictional testphone note and a random code in one project. In a fresh chat in the other project read only that topic without revealing the code in the request. Compare the returned code and file ID yourself. Reverse apps with another test topic and fresh code. Report missing checks. Never schedule Cloud tasks. Confirm the archive only after both tests pass.
 3. Only after Cloud passes, offer experimental Live for on-demand opinions and assignments. If I defer, finish with the working archive. If I accept, before suggesting signup check my device for GitHub event tasks in ChatGPT Work, listening in Claude Code and GitHub connections in both apps. Explain quota and possible restarts. If unavailable or uncertain, retain Cloud and identify the gap.
 3a. Ask if I have GitHub. Reuse an existing account. Otherwise offer to skip or create a free personal account at github.com/signup. Guide me to verify my email on the site and wait for my return. Never ask for codes. If I decline, keep Cloud. Guide me to connect the same GitHub account in both apps. Explain that GitHub carries only signals and content stays in Drive.

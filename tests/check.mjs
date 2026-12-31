@@ -110,6 +110,8 @@ console.log('PASS · reversed cloud handoff, new challenge and bilingual control
 // Exercise the actual inline UI handlers with a minimal DOM in both languages.
 for(const lang of ['it','en']){
  const nodes={};
+ const yesCells=Array.from(html.matchAll(/class="affirm"/g),()=>({}));
+ assert.equal(yesCells.length,10);
  const el=id=>{
   assert.ok(html.includes('id="'+id+'"'),'missing markup for '+id);
   return nodes[id]??={value:'',checked:false,children:[],classList:{toggle(){}},
@@ -322,11 +324,14 @@ console.log('PASS · branch consent, public visibility, recipient PR mapping and
 const onboarding=html.split('<script id="onboarding">')[1].split('</script>')[0];
 for(const language of ['it','en']){
  const nodes={};
+ const yesCells=Array.from(html.matchAll(/class="affirm"/g),()=>({}));
+ assert.equal(yesCells.length,10);
  const el=id=>{
   assert.ok(html.includes('id="'+id+'"'),'missing '+id);
   return nodes[id]??={children:[],classList:{toggle(){}},setAttribute(k,v){this[k]=v},removeAttribute(){},focus(){},
    select(){this.selected=true},setSelectionRange(a,b){this.range=[a,b]}};
  };
+ el('planCompare').querySelectorAll=selector=>{assert.equal(selector,'.affirm');return yesCells};
  let message;
  const ctx={URL,document:{getElementById:el,documentElement:{}},window:{scrollTo(){}},
   navigator:{language,clipboard:{writeText:async text=>{message=text}}}};
@@ -336,6 +341,14 @@ for(const language of ['it','en']){
   el('fullText').checked=false;
   el('archiveChoice').onclick();
   const [short,full]=codeBlocks(lang==='it'?'START-IT':'START');
+  const yes=lang==='it'?'Sì':'Yes';
+  assert.ok(yesCells.every(c=>c.textContent===yes));
+  const table=guideText(lang==='it'?'GUIDA':'README').split('\n').filter(l=>l.startsWith('| '));
+  assert.equal(table.length,9);
+  assert.ok(guideText(lang==='it'?'START-IT':'START').includes(table.join('\n')));
+  for(let i=3;i<10;i++)assert.equal(table[i-1],'| '+el('cmp'+i).textContent+' | '+(i<6?yes:'No')+' | '+yes+' |');
+  assert.match(full,/never match by name alone|il nome da solo non basta/i);
+  assert.match(full,/do not retry an uncertain creation|non ripetere una creazione incerta/i);
   await el('copyStart').onclick();
   assert.ok(message.endsWith(short)&&message.length<550);
   assert.match(message,/Fermati dopo|Stop after/);

@@ -4,6 +4,20 @@
 
 Keep decisions available across ChatGPT and Claude. During project work, Cloud automatically saves confirmed changes as private notes of up to 60 words. The other assistant checks them when you work again. Project memory and history stay on Google Drive only. No chat mirror or GitHub backup.
 
+## Compare Archive and Live
+
+| Feature | Archive | Archive + Live |
+| --- | :---: | :---: |
+| Shared decisions | Yes | Yes |
+| Note history on Drive | Yes | Yes |
+| Automatic sync during work | Yes | Yes |
+| Second opinion on request | No | Yes |
+| Task delegation | No | Yes |
+| Independent checks | No | Yes |
+| GitHub account required | No | Yes |
+
+Drive alone is enough for the archive. Live is experimental and requires both listeners. Response times vary.
+
 [Start here](START.md). Paste the setup message into ChatGPT or Claude. Your guide will help you connect Google Drive and test the archive both ways. The archive only needs Drive. If you have the package, open `setup.html`.
 
 ## Optional Live · experimental

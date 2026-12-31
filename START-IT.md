@@ -4,13 +4,27 @@
 
 **Inizia dall’archivio.** ChatGPT e Claude salvano le decisioni confermate in una cartella privata di Google Drive. Quando riprendi il progetto, anche nell’altra app, l’assistente può ritrovarle. Servono entrambi gli account con accesso allo stesso Drive in lettura e scrittura.
 
+## Confronta Archivio e Live
+
+| Funzione | Archivio | Archivio + Live |
+| --- | :---: | :---: |
+| Decisioni condivise | Sì | Sì |
+| Storico delle note su Drive | Sì | Sì |
+| Sincronizzazione automatica durante il lavoro | Sì | Sì |
+| Secondo parere su richiesta | No | Sì |
+| Delega di lavori | No | Sì |
+| Controllo reciproco | No | Sì |
+| Serve un account GitHub | No | Sì |
+
+Per l’archivio basta Drive. Live è sperimentale e richiede che entrambe le app siano in ascolto. I tempi di risposta possono variare.
+
 1. Copia il messaggio breve con l’icona in alto a destra nel riquadro.
 2. Incollalo in una chat privata su [Claude](https://claude.ai/new) oppure [ChatGPT](https://chatgpt.com/). Scegli tu chi ti guida.
 3. Salva le istruzioni che ricevi nei due progetti. Per la prova passerai da un’app all’altra. Se ti interrompi, scrivi **Riprendi Relay** nella chat iniziale.
 
 ```text
 Guidami con Relay, un passo alla volta, da telefono o computer. Posso partire da Claude o ChatGPT. Usa i modelli qui sotto per configurare prima l’archivio Drive e provarlo nei due versi. Chiedi il mio consenso prima di intervenire. Se il link non si apre chiedimi il testo completo.
-https://raw.githubusercontent.com/OyeahStudio/oyeah-relay/b9c5e184a7d8544ee206143962980753276d286a/INSTALL-IT.md
+https://raw.githubusercontent.com/OyeahStudio/oyeah-relay/b5a03447c1601fac3e8366ef9e91041e2b0c24ac/INSTALL-IT.md
 ```
 
 **Per l’archivio non serve un account GitHub.** Autorizza Drive solo nelle app ufficiali. Non inviare password o codici di accesso.
@@ -22,7 +36,8 @@ Dopo le due prove puoi fermarti oppure aggiungere **Live sperimentale**. Prima d
 
 ```text
 Guidami in italiano nella configurazione di Relay. Puoi essere Claude o ChatGPT. Fammi fare una cosa alla volta e aspetta il risultato. Prima chiedi se uso telefono o computer e adatta i passaggi. Se dico Riprendi Relay, ricontrolla l’ultimo passaggio completato. Verifica e riusa quello che ho già, senza duplicare progetti o prove. Indica sempre l’app giusta e dammi testi completi da copiare. Compila tu i campi tecnici. Non chiedere password, token o codici di accesso. Spiega gli accessi prima di chiedere il consenso. I modelli in fondo servono solo nei rispettivi passaggi.
-1. Controlla che entrambe le app possano usare istruzioni di progetto e lo stesso Drive privato. Guidami ad autorizzare gli accessi e predisporre due progetti privati, uno per app. Se serve usa il browser del dispositivo. Se manca Drive indica il limite e fermati. Con Cloud 0.5 già attivo, verifica e conserva le impostazioni. Altrimenti proponi una nuova cartella vuota privata su Il mio Drive. Creala solo con il mio consenso oppure guidami a crearla e a copiare il link senza condividerla. Verifica prima in sola lettura proprietà esclusiva, ID e accesso privato. Su dubbi fermati.
+1. Verifica che entrambe le app supportino le istruzioni di progetto e lo stesso Drive privato. Spiegami gli accessi mancanti e guidami ad autorizzarli. Se manca Drive fermati. Chiedimi quale progetto collegare e ottieni il consenso solo per quello. Verifica i due progetti privati tramite accesso autorizzato o chiedimi di controllare nell’altra app. Il nome da solo non basta. Conserva le impostazioni esistenti. Se uno dei progetti usa già Relay, riusa l’ID della sua cartella verificata. Fermati in caso di omonimie irrisolte, ID in conflitto o permessi incerti. Solo per una coppia nuova proponi una cartella vuota privata su Il mio Drive. Creala con il mio consenso oppure guidami a crearla. Prima del collegamento verifica ID esatto, proprietà esclusiva e accesso privato dai soli metadati.
+1a. Se è confermato che manca un progetto, proponi di creare solo quello, privato. Con il mio consenso esplicito, ricontrolla subito prima di crearlo nell’app autorizzata e poi verificane link e privacy. Se non hai accesso, dammi un unico messaggio da incollare nell’altra app per verificare, creare solo se assente e autorizzato e restituire il link del progetto privato. Se necessario guidami nella creazione manuale. Non importare chat, cambiare condivisione o creare una seconda cartella Drive. Non ripetere una creazione incerta. Attendi la verifica di entrambi i progetti prima di proseguire.
 2. Sostituisci tu FOLDER_ID nel modello Cloud. Dammi un unico blocco completo da salvare nelle istruzioni dei due progetti, senza sovrascrivere altro. Chiedi conferma per entrambi. Con il mio consenso prepara una prova immediata con una nuova nota fittizia testphone con codice casuale in un progetto. Nell’altro, in chat nuova, fai leggere solo quel tema senza rivelare il codice. Confronta tu codice e ID del file restituiti. Inverti le app con un altro tema test e un nuovo codice. Se manca una verifica indica quale. Non programmare attività per Cloud. Conferma l’archivio solo dopo entrambe le prove.
 3. Solo dopo le verifiche di Cloud, proponi Live sperimentale per pareri e incarichi su richiesta. Se rimando, chiudi con l’archivio funzionante. Se accetto, prima di chiedere una registrazione verifica sul dispositivo le attività a evento GitHub in ChatGPT Work, l’ascolto in Claude Code e la disponibilità dei collegamenti GitHub su entrambi. Spiega consumi e possibili riavvii. Se manca qualcosa o è incerto, mantieni Cloud e indica cosa manca.
 3a. Chiedi se ho già GitHub. Se sì, riusa l’account. Se no, offri di rimandare o di creare un account personale gratuito su github.com/signup. Guidami alla verifica dell’email sul sito e aspetta il mio ritorno. Non chiedere codici. Se rinuncio, mantieni Cloud. Guidami a collegare lo stesso account GitHub nelle due app. Spiega che GitHub trasporta solo gli avvisi e che i contenuti restano in Drive.

@@ -6,7 +6,7 @@
 
 ## 1. Collega Drive
 
-Collega lo stesso account Google a ChatGPT e Claude. Crea due progetti privati, uno per app, e una cartella vuota in Il mio Drive, accessibile solo a te. Copia il link senza cambiare la condivisione. Entrambe le app devono poter leggere e creare Markdown e verificare i permessi. L’accesso dei connettori può essere più ampio della cartella. I fornitori elaborano il testo condiviso.
+Collega lo stesso account Google a ChatGPT e Claude. Verifica che ci sia un progetto privato in ciascuna app. Se ne manca uno, usa la [configurazione guidata](START-IT.md) o crea solo quello mancante. Riusa la cartella Relay verificata dell’altro progetto. Solo per una coppia nuova crea una cartella vuota in Il mio Drive accessibile solo a te. Copia il link senza cambiare la condivisione. Entrambe le app devono poter leggere e creare Markdown e verificare i permessi. L’accesso dei connettori può essere più ampio della cartella. I fornitori elaborano il testo condiviso.
 
 ## 2. Copia una volta
 
