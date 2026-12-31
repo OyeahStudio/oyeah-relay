@@ -7,7 +7,12 @@
 ## Una volta per progetto
 
 1. Completa Cloud o conserva le istruzioni Cloud 0.5 esistenti. Autorizza personalmente Drive e GitHub in entrambe le app. Usa lo stesso login GitHub per i commenti. Se un’app usa un’identità diversa, fermati.
-2. Chiedi all’assistente in una chat di configurazione separata di preparare un repository privato personale dedicato e due PR aperte verso il ramo principale. Se il connettore non può, crea tu il repository con un README, poi due rami distinti con una piccola modifica neutra ciascuno e apri le PR. Una riceve gli avvisi CHATGPT, l’altra CLAUDE. Lasciale aperte. Usa una coppia diversa per ogni cartella. Verifica proprietà, accessi e numeri.
+2. Usa una coppia di PR diversa per ogni cartella. Copia questo messaggio in una chat di configurazione separata e verifica i valori restituiti.
+
+   ```text
+   Prepara un repository GitHub privato dedicato nel mio account con un README. Apri due pull request da rami distinti verso il ramo predefinito, ciascuna con una piccola modifica neutra. Lasciale aperte, una per CHATGPT e una per CLAUDE. Se il connettore non può completare un passaggio, fermati e spiegami come proseguire manualmente. Verifica proprietà e accesso privato, poi restituisci i quattro valori confermati in ordine: proprietario/repository, login GitHub per i commenti, numero PR CHATGPT, numero PR CLAUDE.
+   ```
+
 3. Dal telefono copia il blocco qui sotto e sostituisci REPO_NAME con proprietario/repository, GPT_PR e CLAUDE_PR con i numeri senza # e GITHUB_LOGIN con il login verificato senza @. Salvalo sotto Cloud in entrambi i progetti. In alternativa apri setup.html in locale, scegli Cloud e al secondo passaggio espandi Live. Il configuratore prepara il blocco e i due messaggi completi. Nessuna migrazione.
 
 ## Blocco comune

@@ -42,6 +42,8 @@ select{font:inherit;color:inherit;padding:12px;width:100%;border:1px solid;borde
 <div class="row"><button class="light" id="back"></button><button id="next" disabled></button></div>
 <details id="liveBox" hidden><summary id="liveTitle"></summary>
 <p id="liveHelp"></p><a id="liveGuide"></a>
+<label><span id="prepLabel"></span><textarea id="prepMsg" readonly rows="6"></textarea></label>
+<button type="button" id="copyPrep"></button>
 <label><span id="repoLabel"></span><input id="repoName" type="text" autocomplete="off"></label>
 <label><span id="loginLabel"></span><input id="loginName" type="text" autocomplete="off"></label>
 <label>ChatGPT PR # <input id="gptPr" inputmode="numeric" type="text"></label>
@@ -87,6 +89,10 @@ During work use only relevant sync-YYYYMMDDTHHMMSSZ-AUTHOR-TOPIC-ID.md notes. UT
 Only for confirmed shareable changes add at most one new UTF-8 note per turn, 60 words total. Respect private, read-only and no-save requests. Never include chat logs, attachments, personal, sensitive, financial or confidential data. No proposals, duplicate notes, automatic reviews or polling. Recheck same topic before writing. Cite superseded ID on corrections. Verify created ID, parent, privacy and exact content by rereading. Return verified link and creation time. Never retry an uncertain upload without checking Drive. If anything is unavailable report the missing capability, never claim success.`;
 }
 function liveBlock(repo,gpt,claude,login){
+ repo=repo.trim().replace(/^https:\/\/github\.com\//i,'').replace(/\/$/,'').replace(/\.git$/,'');
+ login=login.trim().replace(/^@/,'');
+ gpt=gpt.trim().replace(/^#/,'');
+ claude=claude.trim().replace(/^#/,'');
  const account=/^[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,37}[a-zA-Z0-9])?$/;
  const parts=repo.split('/');
  if(parts.length!==2||!account.test(parts[0])||!/^[a-zA-Z0-9_-][a-zA-Z0-9_.-]{0,99}$/.test(parts[1])
@@ -216,6 +222,8 @@ const labels={
  liveTitle:['Optional · Live experiment','Facoltativo · Live sperimentale'],
  liveHelp:['After Cloud setup, use two open PRs in your private repository. Append only the Live block to both projects. Send each private setup message once. This page cannot verify access.','Dopo Cloud usa due PR aperte nel tuo repository privato. Aggiungi solo il blocco Live ai due progetti. Invia una volta ogni messaggio privato di configurazione. Questa pagina non verifica gli accessi.'],
  liveGuide:['Read limits and manual steps','Limiti e passaggi manuali'],
+ prepLabel:['Send this message in a separate chat before filling in the fields.','Invia questo messaggio in una chat separata prima di compilare i campi.'],
+ copyPrep:['Copy GitHub setup message','Copia messaggio per configurare GitHub'],
  repoLabel:['Private owner/repository','Proprietario/repository privato'],
  loginLabel:['Allowed GitHub comment login','Login GitHub autorizzato a commentare'],
  makeLive:['Prepare Live','Prepara Live'],copyAddon:['Copy Live block','Copia blocco Live'],
@@ -227,6 +235,10 @@ function translate(){
  document.documentElement.lang=t('en','it');document.title=t('Set up Relay','Configura Relay');
  for(const [k,v] of Object.entries(labels))el(k).textContent=t(...v);
  el('lang').textContent=t('Italiano','English');el('guide').href=t('README.md','GUIDA.md');
+ el('prepMsg').value=t(
+  "Prepare a dedicated private GitHub repository under my account with a README. Open two pull requests from separate branches into the default branch, each with a small neutral change. Keep both open, one for CHATGPT and one for CLAUDE. If the connector cannot complete a step, stop and explain how to finish manually. Verify ownership and privacy, then return the four confirmed values in order: owner/repository, GitHub login for comments, CHATGPT PR number, CLAUDE PR number.",
+  "Prepara un repository GitHub privato dedicato nel mio account con un README. Apri due pull request da rami distinti verso il ramo predefinito, ciascuna con una piccola modifica neutra. Lasciale aperte, una per CHATGPT e una per CLAUDE. Se il connettore non può completare un passaggio, fermati e spiegami come proseguire manualmente. Verifica proprietà e accesso privato, poi restituisci i quattro valori confermati in ordine: proprietario/repository, login GitHub per i commenti, numero PR CHATGPT, numero PR CLAUDE."
+ );
  el('liveGuide').href=t('LIVE.md','LIVE-IT.md');
  scopeText();
  el('feedback').textContent='';
@@ -309,6 +321,7 @@ el('makeLive').onclick=()=>{
   el('liveError').textContent=t('Check owner/repository, login and two distinct PR numbers.','Verifica proprietario/repository, login e due numeri PR diversi.');
  }
 };
+copy('copyPrep','prepMsg','liveBox');
 copy('copyAddon','addon','liveBox');
 copy('copyGpt','gptMsg','liveBox');
 copy('copyClaude','claudeMsg','liveBox');

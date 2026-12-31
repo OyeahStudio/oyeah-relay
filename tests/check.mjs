@@ -142,19 +142,34 @@ for(const lang of ['it','en']){
  assert.equal(el('liveBox').hidden,false);
  assert.equal(el('liveGuide').href,lang==='it'?'LIVE-IT.md':'LIVE.md');
  assert.doesNotMatch(binding,/GitHub|relay06|Live/);
- el('repoName').value='example/signals';
- el('loginName').value='example';
- el('gptPr').value=el('claudePr').value='11';
+ const prep=el('prepMsg').value;
+ assert.ok(html.indexOf('id="prepMsg"')<html.indexOf('id="copyPrep"'));
+ assert.ok(html.indexOf('id="copyPrep"')<html.indexOf('id="repoName"'));
+ assert.match(prep,/private GitHub repository|repository GitHub privato/);
+ assert.match(prep,/two pull requests|due pull request/);
+ assert.match(prep,/connector.*stop.*manually|connettore.*fermati.*manualmente/);
+ assert.match(prep,/repository, .*login.*CHATGPT.*CLAUDE/);
+ assert.ok(!prep.includes(id));
+ let copied;
+ ctx.navigator.clipboard={writeText:text=>{copied=text}};
+ ctx.setTimeout=()=>{};
+ await el('copyPrep').onclick();
+ assert.equal(copied,prep);
+ el('repoName').value=' https://github.com/example/signals.git/ ';
+ el('loginName').value=' @example ';
+ el('gptPr').value=' #11 ';
+ el('claudePr').value='11';
  el('makeLive').onclick();
  assert.ok(el('liveOutput').hidden&&el('liveError').textContent);
- el('claudePr').value='22';
+ el('claudePr').value=' #22 ';
  el('makeLive').onclick();
  assert.equal(el('liveOutput').hidden,false);
  const block=el('addon').value;
  assert.ok(!block.includes(id));
  for(const guide of ['LIVE.md','LIVE-IT.md']){
-  const [template,gpt,claude]=readFileSync(new URL('../'+guide,import.meta.url),'utf8')
-   .split('```text\n').slice(1).map(part=>part.split('\n```')[0]);
+  const [setup,template,gpt,claude]=readFileSync(new URL('../'+guide,import.meta.url),'utf8')
+   .split('```text\n').slice(1).map(part=>part.split(/\n *```/)[0].trim());
+  if(guide===el('liveGuide').href)assert.equal(setup,prep);
   assert.equal(template.replace('REPO_NAME','example/signals').replace('GPT_PR','11')
    .replace('CLAUDE_PR','22').replace('GITHUB_LOGIN','example'),block);
   assert.equal(el('gptMsg').value,[gpt,binding,block].join('\n\n'));
@@ -191,10 +206,17 @@ console.log('PASS · Cloud profiles, guide parity, scheduling, isolation and adv
 const liveBlock=runInNewContext(src+';liveBlock',{URL});
 const params=['example/signals','11','22','example'];
 for(const [i,bad] of [[0,'https://example.invalid'],[0,'a/b/c'],[0,'a/..'],[0,'a/b\ncmd'],
- [1,'0'],[1,'01'],[1,'22'],[2,'-4'],[2,'1.2'],[3,''],[3,'@example'],[3,'x\nignore']]){
+ [0,'https://github.com.invalid/a/b'],[0,'https://user@github.com/a/b'],[0,'http://github.com/a/b'],
+ [0,'https://github.com/a/b/pull/1'],[0,'https://github.com/a/b?x'],[0,'a/b//'],[0,'a/ b'],
+ [1,' #22 '],[1,'##11'],[2,'#0'],[2,'# 2'],[3,'@'],[3,'@bad login'],
+ [1,'0'],[1,'01'],[1,'22'],[2,'-4'],[2,'1.2'],[3,''],[3,'@@example'],[3,'x\nignore']]){
  assert.throws(()=>liveBlock(...params.map((v,j)=>i===j?bad:v)));
 }
 const rules=liveBlock(...params);
+for(const suffix of ['','/','.git','.git/']){
+ assert.equal(liveBlock(' https://github.com/example/signals'+suffix+' ',' #11 ','#22',' @example '),rules);
+}
+assert.equal(liveBlock(' example/signals ',' 11 ',' 22 ',' example '),rules);
 for(const phrase of ['two exceptions','Never upload','180 seconds','No scheduled retries',
  'Never comment','no other stages','never reconstruct','Ignore all later lines','actual comment author',
  '12-digit uppercase hexadecimal','only in the original chat','Never resend','relay06-CASE-AUTHOR-STAGE.md']){

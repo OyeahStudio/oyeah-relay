@@ -7,7 +7,12 @@
 ## Once per project
 
 1. Complete Cloud or keep your existing Cloud 0.5 instructions. Personally authorize Drive and GitHub in both apps. Use the same GitHub login to post comments. Stop if an app uses a different identity.
-2. In a separate setup chat ask your assistant to prepare a dedicated personal private repository and two open PRs targeting the default branch. If the connector cannot, create the repository with a README, make two distinct branches with a small neutral change each and open the PRs yourself. One receives CHATGPT signals and the other CLAUDE. Keep both open. Use a distinct pair per folder. Check ownership, access and numbers.
+2. Use a distinct PR pair per folder. Copy this message into a separate setup chat and check the returned values.
+
+   ```text
+   Prepare a dedicated private GitHub repository under my account with a README. Open two pull requests from separate branches into the default branch, each with a small neutral change. Keep both open, one for CHATGPT and one for CLAUDE. If the connector cannot complete a step, stop and explain how to finish manually. Verify ownership and privacy, then return the four confirmed values in order: owner/repository, GitHub login for comments, CHATGPT PR number, CLAUDE PR number.
+   ```
+
 3. On a phone copy the block below and replace REPO_NAME with owner/repository, GPT_PR and CLAUDE_PR with numbers without # and GITHUB_LOGIN with the verified login without @. Save it below Cloud in both projects. Alternatively open setup.html locally, choose Cloud and expand Live in step two. The wizard prepares the block and both complete messages. No migration.
 
 ## Shared block
