@@ -1,4 +1,4 @@
-# Relay Cloud · Dal telefono
+# Relay Cloud · Da telefono e computer
 
 [Installazione guidata con Claude o ChatGPT](START-IT.md)
 

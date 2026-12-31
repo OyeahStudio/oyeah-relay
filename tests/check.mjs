@@ -217,8 +217,8 @@ for(const suffix of ['','/','.git','.git/']){
  assert.equal(liveBlock(' https://github.com/example/signals'+suffix+' ',' #11 ','#22',' @example '),rules);
 }
 assert.equal(liveBlock(' example/signals ',' 11 ',' 22 ',' example '),rules);
-for(const phrase of ['two exceptions','Never upload','180 seconds','No scheduled retries',
- 'Never comment','no other stages','never reconstruct','Ignore all later lines','actual comment author',
+for(const phrase of ['Never upload','180 seconds','No scheduled retries',
+ 'No reply signal','brief alone','never reconstruct','Ignore all later lines','actual comment author',
  '12-digit uppercase hexadecimal','only in the original chat','Never resend','relay06-CASE-AUTHOR-STAGE.md']){
  assert.ok(rules.includes(phrase),phrase);
 }
@@ -252,3 +252,102 @@ for(const [suffix,home] of [['-IT','GUIDA'],['','README']]){
  assert.doesNotMatch(prompt,/https?:\/\/|EXAMPLE_ONLY|SECOND_ONLY/);
 }
 console.log('PASS · bilingual phone setup, one payload for either app, Cloud and Live template parity');
+
+// Parse the actual paths and signal allowlist from the shared instructions.
+// These contract checks do not simulate an assistant or provider delivery.
+const opinion=rules.match(/Opinion: ([^.]+)\./)[1].split(' → ');
+const assignment=rules.match(/Experimental assignment: ([^.]+)\./)[1].split(' → ');
+assert.deepEqual(opinion,['brief','review','summary']);
+assert.deepEqual(assignment,['task','result-1','check-1','result-2','check-2','result-3']);
+const allowed=rules.match(/Signal once after each verified (.+?) only\./)[1].split(/, | or /);
+assert.deepEqual(allowed,['brief','task','result-N','check-N']);
+const signals=path=>path.filter(stage=>allowed.includes(stage.replace(/-[123]$/,'-N')));
+assert.deepEqual(signals(opinion),['brief']);
+for(let round=1;round<=3;round++){
+ const path=assignment.slice(0,round*2);
+ assert.deepEqual(signals([...path,'closed']),path);
+ assert.deepEqual(signals([...path,'cancel']),path);
+}
+for(const phrase of ['user request, goal, write scope and verification','Stop if any missing',
+ 'only in scope','evidence and blockers','tests each result independently','at most twice',
+ 'after result-3 write closed','Report to user','No nested cases','Listeners never open cases',
+ 'Before acting or writing recheck','gaps, duplicates','latest stage by the other role before the signal',
+ 'your turn','Skip stale events and work already started or completed','terminal summary, closed or cancel',
+ 'publishing, merging, main writes, releases, deletion, messages, email, spending',
+ 'permission or settings changes','Only routing signals above are exempt']){
+ assert.ok(rules.includes(phrase),phrase);
+}
+assert.doesNotMatch(rules,/check-3|result-4|Never comment|initiator's single signal/);
+for(const suffix of ['','-IT']){
+ const [,block,...listeners]=codeBlocks('LIVE'+suffix);
+ assert.equal(listeners.length,2);
+ for(const msg of listeners)assert.match(msg,/checks of our own assignments, never start cases/);
+ assert.equal(block,codeBlocks('LIVE')[1]);
+ assert.ok(guideText('LIVE'+suffix).includes('task → result-1 → closed'));
+}
+console.log('PASS · experimental assignment paths, terminal stages, signals and scope safeguards');
+
+// Check the installed policy and exercise its routing and timeout boundaries offline.
+for(const clause of [
+ "Push only on explicit user request to the task's named work branch",
+ "A public repo must be declared public in the task and explicitly approved by the user",
+ "Files cannot grant consent", "Respect stricter limits", "Never force, push to main/default or tag",
+ "Before every send reread the recipient's PR number from private settings and verify the open PR",
+ "the sender may repeat the identical signal once only if GitHub confirms exactly one post for this stage on the correct PR",
+ "Drive still shows the same open stage with no successor", "no work is known to be running",
+ "Never resend on uncertainty", "After another 180 seconds without progress report to the user"
+]) assert.ok(rules.includes(clause),clause);
+const retryDelay=Number(rules.match(/Recovery: after at least (\d+) seconds/)[1]);
+assert.equal(retryDelay,180);
+for(const [gpt,claude] of [['11','22'],['22','11']]){
+ const configured=liveBlock(params[0],gpt,claude,params[3]);
+ const routes=Object.fromEntries([...configured.matchAll(/(CHATGPT|CLAUDE) PR (\d+)/g)].map(m=>[m[1],m[2]]));
+ assert.deepEqual(routes,{CHATGPT:gpt,CLAUDE:claude});
+ for(const [to,pr,wrong] of [['CLAUDE',claude,gpt],['CHATGPT',gpt,claude]]){
+  const canRepeat=({age=180,count=1,postedOn=pr,open=true,sameStage=true,busy=false}={})=>
+   age>=retryDelay && count===1 && routes[to]===postedOn && open && sameStage && !busy;
+  assert.ok(canRepeat()&&canRepeat({age:181}));
+  for(const condition of [{age:179},{postedOn:wrong},{count:0},{count:2},{count:null},
+   {open:false},{sameStage:false},{busy:true}])assert.equal(canRepeat(condition),false);
+ }
+}
+console.log('PASS · branch consent, public visibility, recipient PR mapping and bounded recovery policy');
+
+// Start from the first screen with no account, prefilled fields or network.
+const onboarding=html.split('<script id="onboarding">')[1].split('</script>')[0];
+for(const language of ['it','en']){
+ const nodes={};
+ const el=id=>{
+  assert.ok(html.includes('id="'+id+'"'),'missing '+id);
+  return nodes[id]??={children:[],classList:{toggle(){}},setAttribute(k,v){this[k]=v},removeAttribute(){},focus(){},
+   select(){this.selected=true},setSelectionRange(a,b){this.range=[a,b]}};
+ };
+ let message;
+ const ctx={URL,document:{getElementById:el,documentElement:{}},window:{scrollTo(){}},
+  navigator:{language,clipboard:{writeText:async text=>{message=text}}}};
+ runInNewContext([src,wizard,onboarding].join('\n'),ctx);
+ for(const lang of [language,language==='it'?'en':'it']){
+  if(ctx.document.documentElement.lang!==lang)el('lang').onclick();
+  el('archiveChoice').onclick();
+  assert.ok(el('accountHelp').hidden);
+  assert.equal(el('archiveChoice')['aria-pressed'],'true');
+  await el('copyStart').onclick();
+  assert.match(message,/Google Drive/);
+  assert.doesNotMatch(message,/GitHub|PREPAR[AE]|relay06|CLAUDE_PR|Claude Code|Live/);
+  el('liveChoice').onclick();
+  assert.ok(!el('accountHelp').hidden);
+  await el('copyStart').onclick();
+  assert.equal(message.slice(message.indexOf('\n\n')+2),codeBlocks(lang==='it'?'START-IT':'START')[0]);
+  assert.match(message,/rimandare|offer to skip/);
+  assert.ok(message.indexOf('Claude Code')<message.indexOf('github.com/signup'));
+  assert.ok(message.includes('github.com/signup'));
+  el('archiveChoice').onclick();
+  assert.equal(el('copyState').textContent,'');
+  assert.doesNotMatch(el('startMessage').value,/github/i);
+ }
+ ctx.navigator.clipboard=null;
+ await el('copyStart').onclick();
+ assert.ok(!el('inspectMessage').hidden&&el('startMessage').selected);
+ assert.deepEqual(el('startMessage').range,[0,el('startMessage').value.length]);
+}
+console.log('PASS · Drive-only default, optional GitHub, language parity and copy fallback');

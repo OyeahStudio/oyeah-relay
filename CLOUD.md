@@ -1,4 +1,4 @@
-# Relay Cloud · Phone setup
+# Relay Cloud · Phone and desktop setup
 
 [Guided setup with Claude or ChatGPT](START.md)
 
