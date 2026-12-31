@@ -239,7 +239,12 @@ const guideText=name=>readFileSync(new URL('../'+name+'.md',import.meta.url),'ut
 const codeBlocks=name=>guideText(name).split('```text\n').slice(1).map(s=>s.split(/\n *```/)[0].trim());
 for(const [suffix,home] of [['-IT','GUIDA'],['','README']]){
  const start='START'+suffix;
- const [prompt,...extra]=codeBlocks(start);
+ const [short,prompt,...extra]=codeBlocks(start);
+ assert.ok(short.length<460);
+ assert.match(short,/Claude o ChatGPT|Claude or ChatGPT/);
+ assert.ok(short.endsWith('/INSTALL'+suffix+'.md'));
+ assert.match(short,/raw\.githubusercontent\.com\/OyeahStudio\/oyeah-relay\/[a-f0-9]{40}\//);
+ assert.equal(prompt,codeBlocks('INSTALL'+suffix)[0]);
  assert.equal(extra.length,0);
  assert.match(prompt,/Claude o ChatGPT|Claude or ChatGPT/);
  assert.match(prompt,/Riprendi Relay|Resume Relay/);
@@ -328,6 +333,18 @@ for(const language of ['it','en']){
  runInNewContext([src,wizard,onboarding].join('\n'),ctx);
  for(const lang of [language,language==='it'?'en':'it']){
   if(ctx.document.documentElement.lang!==lang)el('lang').onclick();
+  el('fullText').checked=false;
+  el('archiveChoice').onclick();
+  const [short,full]=codeBlocks(lang==='it'?'START-IT':'START');
+  await el('copyStart').onclick();
+  assert.ok(message.endsWith(short)&&message.length<550);
+  assert.match(message,/Fermati dopo|Stop after/);
+  el('liveChoice').onclick();
+  await el('copyStart').onclick();
+  assert.ok(message.endsWith(short)&&message.length<550);
+  assert.match(message,/Live/);
+  el('fullText').checked=true;
+  el('fullText').onchange();
   el('archiveChoice').onclick();
   assert.ok(el('accountHelp').hidden);
   assert.equal(el('archiveChoice')['aria-pressed'],'true');
@@ -337,7 +354,7 @@ for(const language of ['it','en']){
   el('liveChoice').onclick();
   assert.ok(!el('accountHelp').hidden);
   await el('copyStart').onclick();
-  assert.equal(message.slice(message.indexOf('\n\n')+2),codeBlocks(lang==='it'?'START-IT':'START')[0]);
+  assert.equal(message.slice(message.indexOf('\n\n')+2),full);
   assert.match(message,/rimandare|offer to skip/);
   assert.ok(message.indexOf('Claude Code')<message.indexOf('github.com/signup'));
   assert.ok(message.includes('github.com/signup'));
@@ -351,3 +368,18 @@ for(const language of ['it','en']){
  assert.deepEqual(el('startMessage').range,[0,el('startMessage').value.length]);
 }
 console.log('PASS · Drive-only default, optional GitHub, language parity and copy fallback');
+
+// Validate recipient directions and the exact supported labels in the installed instructions.
+for(const [sender,target,oldTitle] of [['ChatGPT','CLAUDE','Claude'],['Claude','CHATGPT','ChatGPT']]){
+ assert.ok(rules.includes(sender+' sends '+target+' to the '+target+' PR.'));
+ assert.ok(rules.includes('Relay '+target+' or Campanello '+oldTitle+' for '+target));
+}
+for(const clause of ['fetch both PRs by configured number','Never fall back to another PR',
+ 'On mismatch or missing settings stop before posting or processing','A post is not a receipt',
+ 'verify the returned comment URL belongs to the expected PR'])assert.ok(rules.includes(clause));
+for(const file of ['LIVE','LIVE-IT']){
+ const [prep,,...listeners]=codeBlocks(file);
+ for(const name of ['CHATGPT','CLAUDE'])assert.ok(prep.includes('Relay '+name));
+ for(const listener of listeners)assert.ok(listener.includes('Stop on any mismatch'));
+}
+console.log('PASS · fixed recipient checks, title compatibility and delivery evidence');

@@ -4,16 +4,21 @@
 
 **Inizia dall’archivio.** ChatGPT e Claude salvano le decisioni confermate in una cartella privata di Google Drive. Quando riprendi il progetto, anche nell’altra app, l’assistente può ritrovarle. Servono entrambi gli account con accesso allo stesso Drive in lettura e scrittura.
 
-1. Apri il messaggio qui sotto e copialo per intero.
-2. Incollalo in una chat privata su [ChatGPT](https://chatgpt.com/) o [Claude](https://claude.ai/new). Scegli tu chi ti guida.
-3. Segui un passaggio alla volta. Se ti interrompi, torna nella stessa chat e scrivi **Riprendi Relay**.
+1. Copia il messaggio breve con l’icona in alto a destra nel riquadro.
+2. Incollalo in una chat privata su [Claude](https://claude.ai/new) oppure [ChatGPT](https://chatgpt.com/). Scegli tu chi ti guida.
+3. Salva le istruzioni che ricevi nei due progetti. Per la prova passerai da un’app all’altra. Se ti interrompi, scrivi **Riprendi Relay** nella chat iniziale.
 
-**Live è facoltativo.** Dopo la prova dell’archivio puoi chiedere un confronto o delegare un lavoro. Prima di aprire un account GitHub, la guida verifica se le tue app supportano Live. Se serve, puoi [creare un account gratuito](https://github.com/signup). Puoi anche rimandare e continuare a usare l’archivio.
+```text
+Guidami con Relay, un passo alla volta, da telefono o computer. Posso partire da Claude o ChatGPT. Usa i modelli qui sotto per configurare prima l’archivio Drive e provarlo nei due versi. Chiedi il mio consenso prima di intervenire. Se il link non si apre chiedimi il testo completo.
+https://raw.githubusercontent.com/OyeahStudio/oyeah-relay/b9c5e184a7d8544ee206143962980753276d286a/INSTALL-IT.md
+```
 
-Autorizza gli accessi nelle app ufficiali. Tieni per te password e codici di verifica.
+**Per l’archivio non serve un account GitHub.** Autorizza Drive solo nelle app ufficiali. Non inviare password o codici di accesso.
+
+Dopo le due prove puoi fermarti oppure aggiungere **Live sperimentale**. Prima di registrarti su GitHub verifica con la guida che il tuo dispositivo supporti le attività di ChatGPT Work e l’ascolto di Claude Code. Se manca una funzione puoi continuare con il solo archivio.
 
 <details>
-<summary><strong>Apri il messaggio da copiare</strong></summary>
+<summary><strong>Testo completo se l’assistente non apre il link</strong></summary>
 
 ```text
 Guidami in italiano nella configurazione di Relay. Puoi essere Claude o ChatGPT. Fammi fare una cosa alla volta e aspetta il risultato. Prima chiedi se uso telefono o computer e adatta i passaggi. Se dico Riprendi Relay, ricontrolla l’ultimo passaggio completato. Verifica e riusa quello che ho già, senza duplicare progetti o prove. Indica sempre l’app giusta e dammi testi completi da copiare. Compila tu i campi tecnici. Non chiedere password, token o codici di accesso. Spiega gli accessi prima di chiedere il consenso. I modelli in fondo servono solo nei rispettivi passaggi.

@@ -4,16 +4,21 @@
 
 **Start with the archive.** ChatGPT and Claude save confirmed decisions in a private Google Drive folder. When you return to your project, either assistant can find them. Both accounts need read and write access to the same Drive.
 
-1. Open the message below and copy it in full.
-2. Paste it into a private chat with [ChatGPT](https://chatgpt.com/) or [Claude](https://claude.ai/new). Either can guide you.
-3. Follow one step at a time. If interrupted, return to that chat and say **Resume Relay**.
+1. Copy the short message using the icon at the top right of the box.
+2. Paste it into a private chat in [Claude](https://claude.ai/new) or [ChatGPT](https://chatgpt.com/). Choose your guide.
+3. Save the resulting instructions in both projects. You’ll switch apps for testing. If interrupted, say **Resume Relay** in the original chat.
 
-**Live is optional.** After testing the archive, you can request a second opinion or delegate work. Your guide checks whether both apps support Live before suggesting a GitHub account. If needed, [create a free account](https://github.com/signup). You can also skip this step and keep using the archive.
+```text
+Guide me through Relay one step at a time on my phone or computer. I can start in Claude or ChatGPT. Use the templates below to set up the Drive archive first and test both directions. Ask before taking action. If the link fails ask me for the full text.
+https://raw.githubusercontent.com/OyeahStudio/oyeah-relay/b9c5e184a7d8544ee206143962980753276d286a/INSTALL.md
+```
 
-Only authorize access in official apps. Keep passwords and verification codes private.
+**No GitHub account is needed for the archive.** Authorize Drive only in the official apps. Never send passwords or login codes.
+
+After both tests you can stop or add **experimental Live**. Before signing up for GitHub, check with your guide that ChatGPT Work event tasks and Claude Code listening are available on your device. If either is missing, keep the archive alone.
 
 <details>
-<summary><strong>Open the message to copy</strong></summary>
+<summary><strong>Full text if the assistant cannot open the link</strong></summary>
 
 ```text
 Guide me through Relay setup in English. You can be Claude or ChatGPT. Give me one action at a time and wait for the outcome. First ask whether I use a phone or computer and adapt the steps. When I say Resume Relay, recheck my last completed step. Verify and reuse existing setup without duplicating projects or tests. Name the app, prepare complete messages to copy and fill all technical fields yourself. Never ask for passwords, tokens or sign-in codes. Explain access before asking for consent. Use the templates below only in their respective steps.

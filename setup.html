@@ -58,6 +58,7 @@ body:has(#intro:not([hidden])){max-width:760px}#intro{max-width:760px;margin:0 a
 <div class="steps"><h2><span>1</span><span id="copyTitle"></span></h2>
 <div class="cta"><button id="copyStart" type="button"></button><button id="inspectStart" type="button" class="subtle" aria-expanded="false" aria-controls="inspectMessage"></button></div>
 <div id="inspectMessage" hidden><textarea readonly id="startMessage" rows="7" aria-labelledby="copyTitle"></textarea></div>
+<label><input id="fullText" type="checkbox"> <span id="fullTextLabel"></span></label>
 <div id="copyState" role="status"></div>
 </div>
 <div class="steps"><h2><span>2</span><span id="guideTitle"></span></h2>
@@ -515,6 +516,7 @@ const startCopy={
  noAccountTitle:['New to GitHub?','Non hai GitHub?'],
  noAccountBody:['Wait for the compatibility check. Then create a free account, verify your email on GitHub and return to the same chat. You can also add Live later.','Aspetta la verifica di compatibilità. Poi puoi creare un account gratuito, verificare l’email su GitHub e tornare nella stessa chat. Puoi anche aggiungere Live più avanti.'],
  signup:['Create a free GitHub account','Crea un account GitHub gratuito'],
+ fullTextLabel:['Include the full text if your assistant cannot read the link','Includi il testo completo se l’assistente non apre il link'],
  copyTitle:['Copy the setup message','Copia il messaggio di configurazione'],
  copyStart:['Copy message','Copia messaggio'],
  guideTitle:['Paste it in a private chat in either app','Incollalo in una chat privata a scelta'],
@@ -523,6 +525,7 @@ const startCopy={
  toGuided:['Guided setup','Configurazione guidata']
 };
 let withLive=false;
+const shortSetup=["Guide me through Relay one step at a time on my phone or computer. I can start in Claude or ChatGPT. Use the templates below to set up the Drive archive first and test both directions. Ask before taking action. If the link fails ask me for the full text.\nhttps://raw.githubusercontent.com/OyeahStudio/oyeah-relay/b9c5e184a7d8544ee206143962980753276d286a/INSTALL.md", "Guidami con Relay, un passo alla volta, da telefono o computer. Posso partire da Claude o ChatGPT. Usa i modelli qui sotto per configurare prima l’archivio Drive e provarlo nei due versi. Chiedi il mio consenso prima di intervenire. Se il link non si apre chiedimi il testo completo.\nhttps://raw.githubusercontent.com/OyeahStudio/oyeah-relay/b9c5e184a7d8544ee206143962980753276d286a/INSTALL-IT.md"];
 function setupMessage(isItalian,includeLive){
  const [first,extra]=guideSteps[Number(isItalian)];
  const scope=includeLive
@@ -549,9 +552,13 @@ function renderStart(){
  el('accountHelp').hidden=!withLive;
  el('noAccount').open=false;
  el('copyState').textContent='';
- el('startMessage').value=setupMessage(it,withLive);
+ const short=shortSetup[Number(it)];
+ const mode=withLive?t('I am interested in Live after both tests.','Mi interessa Live dopo entrambe le prove.')
+  :t('Stop after testing the archive.','Fermati dopo la prova dell’archivio.');
+ el('startMessage').value=el('fullText').checked?setupMessage(it,withLive):mode+'\n'+short;
  inspectStart(false);
 }
+el('fullText').onchange=renderStart;
 el('archiveChoice').onclick=()=>{withLive=false;renderStart()};
 el('liveChoice').onclick=()=>{withLive=true;renderStart()};
 el('inspectStart').onclick=()=>inspectStart(el('inspectMessage').hidden);
