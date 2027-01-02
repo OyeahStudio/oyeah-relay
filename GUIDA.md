@@ -26,6 +26,6 @@ Per l’archivio basta Drive. Live è sperimentale e richiede che entrambe le ap
 
 Serve anche GitHub. La guida controlla prima la compatibilità delle app, poi ti aiuta a usare il tuo account o a crearne uno gratuito. Puoi rimandare senza perdere l’archivio.
 
-La prova iniziale ha usato un account e una PR. Restano da verificare due PR, ID di 12 caratteri e installazione su account nuovi. L’ascolto può interrompersi o consumare quota.
+Abbiamo provato due PR e codici di 12 caratteri su un solo account. Restano da verificare gli account nuovi e la configurazione completa da telefono. L’ascolto può interrompersi o consumare quota.
 
 [Esempi, benchmark, configurazione avanzata e script Mac](ADVANCED-IT.md) · [Protocollo](PROTOCOL.md) · [Privacy](SECURITY.md) · [Contributi](CONTRIBUTING.md) · [MIT](LICENSE)

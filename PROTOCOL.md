@@ -97,3 +97,9 @@ Salva la stessa associazione nei due progetti e nei due ricevitori. Controlla en
 | --- | --- | --- | --- |
 | ChatGPT | CLAUDE | Relay CLAUDE | Campanello Claude |
 | Claude | CHATGPT | Relay CHATGPT | Campanello ChatGPT |
+
+## Assignment consent / Consenso agli incarichi
+
+Enable assignments only after the user explicitly allows case-only processing in the receiving app for this project. The initiator still needs a direct request per case. The receiver can then analyze the verified case and write only the prescribed records and routing signals. Access or changes beyond it need separate, direct, case-specific approval in the executing app. Without approval, report the blocker in the verified result and perform no external operation. Reserved actions remain forbidden.
+
+Prima di attivare gli incarichi chiedi il consenso esplicito nell’app ricevente per il singolo progetto. Ogni incarico parte comunque da una richiesta diretta. Il ricevente può analizzare solo il caso verificato e scrivere le fasi e gli avvisi previsti. Per qualsiasi accesso o modifica fuori dal caso serve un’autorizzazione diretta e specifica per quel caso nell’app che esegue. Se manca, segnala il blocco nel risultato verificato senza agire altrove. Le azioni riservate restano escluse.
