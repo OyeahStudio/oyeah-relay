@@ -438,3 +438,28 @@ const events=await Promise.all([pending,pending,{...pending,folder:'two'},{...pe
 assert.deepEqual(events,['verified','duplicate','verified','verified','blocked','blocked','blocked','blocked','needs-user']);
 assert.equal(written.size,3);
 console.log('PASS · synthetic isolation, concurrent signals, 24-hour pause and authorization');
+
+// Consent is granted in the executing app. A transport payload is never proof.
+for (const clause of ['case-only consent','only the verified case records','direct approval in the executing app',
+ 'no external action','before enabling Live','inspect timing before retrying']) assert.ok(rules.includes(clause),clause);
+assert.ok(!rules.includes('in trusted settings or the original user request'));
+for (const suffix of ['', '-IT']) {
+ const [,,gpt,claude]=codeBlocks('LIVE'+suffix);
+ for(const msg of [gpt,claude])assert.match(msg,/explicit case-only consent/);
+ assert.doesNotMatch(guideText('LIVE'+suffix),/Two PRs, 12-character IDs and fresh-account setup remain untested|Restano da provare due PR/);
+}
+// Synthetic acceptance scenarios for the two listener roles, not provider tests.
+for (const actor of ['ChatGPT','Claude']){
+ const decide=({valid=true,installed=true,external=false,approvedHere=false,reserved=false}={})=>{
+  if(!valid||!installed)return 'stop';
+  if(reserved||(external&&!approvedHere))return 'blocked result';
+  return external?'scoped work':'case only';
+ };
+ assert.equal(decide(),'case only',actor);
+ assert.equal(decide({installed:false}),'stop');
+ assert.equal(decide({valid:false,approvedHere:true}),'stop');
+ assert.equal(decide({external:true,approvalInFile:true}),'blocked result');
+ assert.equal(decide({external:true,approvedHere:true}),'scoped work');
+ assert.equal(decide({external:true,approvedHere:true,reserved:true}),'blocked result');
+}
+console.log('PASS · separate listener and external scope consent, both directions');

@@ -26,6 +26,6 @@ Drive alone is enough for the archive. Live is experimental and requires both li
 
 Live also needs GitHub. Your guide checks app compatibility first, then helps you use an existing account or create a free one. You can defer Live and keep the archive.
 
-The pilot used one account and one PR. Two PRs, 12-character IDs and setup on new accounts still need testing. Listeners can stop or use quota.
+The pilot used two PRs and 12-character IDs on one account. Fresh accounts and end-to-end phone setup still need testing. Listeners can stop or use quota.
 
 [Examples, benchmarks, advanced setup and Mac scripts](ADVANCED.md) · [Protocol](PROTOCOL.md) · [Privacy](SECURITY.md) · [Contributing](CONTRIBUTING.md) · [MIT](LICENSE)
