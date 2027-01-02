@@ -1,6 +1,6 @@
 # Configura Relay dal telefono o dal computer
 
-[English](START.md) · Anteprima 0.6.0
+[English](START.md) · 0.6.0
 
 **Inizia dall’archivio.** ChatGPT e Claude salvano le decisioni confermate in una cartella privata di Google Drive. Quando riprendi il progetto, anche nell’altra app, l’assistente può ritrovarle. Servono entrambi gli account con accesso allo stesso Drive in lettura e scrittura.
 

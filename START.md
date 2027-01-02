@@ -1,6 +1,6 @@
 # Set up Relay on your phone or computer
 
-[Italiano](START-IT.md) · 0.6.0 preview
+[Italiano](START-IT.md) · 0.6.0
 
 **Start with the archive.** ChatGPT and Claude save confirmed decisions in a private Google Drive folder. When you return to your project, either assistant can find them. Both accounts need read and write access to the same Drive.
 
