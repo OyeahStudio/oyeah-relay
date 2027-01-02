@@ -24,7 +24,7 @@ Drive alone is enough for the archive. Live is experimental and requires both li
 
 ```text
 Guide me through Relay one step at a time on my phone or computer. I can start in Claude or ChatGPT. Use the templates below to set up the Drive archive first and test both directions. Ask before taking action. If the link fails ask me for the full text.
-https://raw.githubusercontent.com/OyeahStudio/oyeah-relay/b5a03447c1601fac3e8366ef9e91041e2b0c24ac/INSTALL.md
+https://raw.githubusercontent.com/OyeahStudio/oyeah-relay/aca37bccff1590a3e087e95fa5bd2fd46923e62e/INSTALL.md
 ```
 
 **No GitHub account is needed for the archive.** Authorize Drive only in the official apps. Never send passwords or login codes.

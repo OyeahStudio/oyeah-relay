@@ -24,7 +24,7 @@ Per l’archivio basta Drive. Live è sperimentale e richiede che entrambe le ap
 
 ```text
 Guidami con Relay, un passo alla volta, da telefono o computer. Posso partire da Claude o ChatGPT. Usa i modelli qui sotto per configurare prima l’archivio Drive e provarlo nei due versi. Chiedi il mio consenso prima di intervenire. Se il link non si apre chiedimi il testo completo.
-https://raw.githubusercontent.com/OyeahStudio/oyeah-relay/b5a03447c1601fac3e8366ef9e91041e2b0c24ac/INSTALL-IT.md
+https://raw.githubusercontent.com/OyeahStudio/oyeah-relay/aca37bccff1590a3e087e95fa5bd2fd46923e62e/INSTALL-IT.md
 ```
 
 **Per l’archivio non serve un account GitHub.** Autorizza Drive solo nelle app ufficiali. Non inviare password o codici di accesso.
