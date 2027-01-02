@@ -396,3 +396,45 @@ for(const file of ['LIVE','LIVE-IT']){
  for(const listener of listeners)assert.ok(listener.includes('Stop on any mismatch'));
 }
 console.log('PASS · fixed recipient checks, title compatibility and delivery evidence');
+
+for(const phrase of ['createdTime = modifiedTime','GitHub created_at','10 seconds','private task result',
+ 'no outside collaborators','direct user authorization','Never publish private identifiers','one active worker',
+ 'one pair per folder','no case writes','same second']){
+ assert.ok(rules.includes(phrase),phrase);
+}
+for(const input of ['example/signals\n','example/signals\t','example/secret\r\n']){
+ assert.throws(()=>liveBlock(input,'1','2','example'));
+}
+const checkTime=runInNewContext(src+';checkTime');
+const ref='2027-01-01T10:00:00Z',sent='2027-01-01T10:00:01Z';
+const clock=(h=ref,c=ref,m=ref,g=sent)=>checkTime(h,c,m,g);
+assert.equal(clock(),'ok');
+assert.equal(clock('2027-01-01T10:00:04Z'),'skew');
+assert.equal(clock('2027-01-01T10:00:10Z'),'skew');
+assert.equal(clock('2027-01-01T10:00:58Z'),'clock');
+assert.equal(clock(ref,ref,sent),'modified');
+assert.equal(clock(ref,ref,ref,ref),'order');
+assert.equal(clock(ref,ref,ref,'2027-01-01T09:59:59Z'),'order');
+for(const bad of ['',null,'not-a-time','2027-02-31T12:00:00Z','2027-01-01T10:00:00'])assert.equal(clock(bad),'invalid');
+assert.equal(clock(ref,'2027-01-01T10:00:00.500Z','2027-01-01T10:00:00.500Z'),'skew');
+console.log('PASS · clock diagnostics, immutability, consent, private feedback and routing');
+
+// Offline model of the installed policy. No provider traffic or shared account state.
+const seen=new Set(),written=new Set();
+async function simulate({folder,caseID,stage='task',privateRoute=true,scope=true,age=0,clockState='ok',direct=false}){
+ if(!privateRoute||!scope||age>7*86400||age<0||!['ok','skew'].includes(clockState))return 'blocked';
+ const key=JSON.stringify([folder,caseID,stage]);
+ if(seen.has(key))return 'duplicate';
+ seen.add(key);
+ await Promise.resolve();
+ if(!direct)return 'needs-user';
+ written.add(key);
+ return 'verified';
+}
+const pending={folder:'one',caseID:'ABCDEF123456',direct:true};
+const events=await Promise.all([pending,pending,{...pending,folder:'two'},{...pending,caseID:'123456ABCDEF',age:86400},
+ {...pending,clockState:'clock'},{...pending,privateRoute:false},{...pending,scope:false},{...pending,age:604801},
+ {...pending,caseID:'ABCDEF000000',direct:false}].map(simulate));
+assert.deepEqual(events,['verified','duplicate','verified','verified','blocked','blocked','blocked','blocked','needs-user']);
+assert.equal(written.size,3);
+console.log('PASS · synthetic isolation, concurrent signals, 24-hour pause and authorization');

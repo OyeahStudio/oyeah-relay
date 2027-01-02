@@ -8,6 +8,8 @@ export function check(name,bytes){
   throw Error('Unexpected release file');
  if(name.startsWith('assets/'))return;
  const s=new TextDecoder('utf-8',{fatal:true}).decode(bytes);
+ if(/Drive folder\s+[\w-]{16,}|Private GitHub [\w-]+\/[\w.-]+ \| CHATGPT PR \d+|docs\.google\.com\/(?:document|spreadsheets|presentation)\/d\/[\w-]{16,}|drive\.google\.com\/open\?id=[\w-]{16,}/i.test(s))
+  throw Error('Possible personalized configuration in '+name);
  if(/\x00|\/Users\/[^/\s]+\/|drive\.google\.com\/(?:drive\/(?:u\/\d+\/)?folders|file\/d)\/[\w-]{16,}|-----BEGIN (?:RSA |OPENSSH )?PRIVATE KEY-----|\b(?:ghp_|github_pat_|sk-)[\w-]{16,}/i.test(s))
   throw Error('Possible private data in '+name);
 }
